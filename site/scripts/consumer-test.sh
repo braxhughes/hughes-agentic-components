@@ -6,6 +6,9 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 WORK="${1:-$(mktemp -d)}"
 PORT=8765
+mkdir -p "$WORK"
+# In GitHub Actions, surface the failing command as an annotation.
+trap 'rc=$?; [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error::consumer-test failed (exit $rc) at line $LINENO: $BASH_COMMAND"' ERR
 
 cd "$REPO"
 npm pack --pack-destination "$WORK" >/dev/null
