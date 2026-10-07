@@ -4,6 +4,6 @@
 - Never hand-edit generated files: `css/`, `js/`, `tokens/brax.tokens.json`, `swift/BraxTokens.swift`, `android/src/main/kotlin/dev/brax/design/BraxTheme.kt`. Change Figma, re-export to `tokens/figma-export.json`, run `python3 scripts/build.py`.
 - To change generated output itself (naming, a new platform detail), edit `scripts/build.py` and regenerate.
 - CI (`.github/workflows/ci.yml`) must stay green: generated files match the export, the packed npm package installs and compiles with Tailwind v4 and TypeScript, Swift builds for macOS and iOS, Compose compiles.
-- Every change: bump `version` in `package.json`, open a PR, merge when green, tag `vX.Y.Z`. Projects pin tags.
+- Every change: bump `version` in `package.json`, open a PR, merge when green. `.github/workflows/release.yml` creates the `vX.Y.Z` tag and GitHub release. Projects pin tags.
 - `figma/figma-map.json` and the `[code]` blocks in Figma component descriptions must agree. Update both together.
 - Plain language in docs, no em dashes.
