@@ -1,0 +1,29 @@
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: [package.json, .github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    name: Tag and release the package.json version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - name: Create the tag and release if they do not exist yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          if git rev-parse -q --verify "refs/tags/$v" >/dev/null; then
+            echo "$v already exists"; exit 0
+          fi
+          git tag "$v" "$GITHUB_SHA"
+          git push origin "$v"
+          gh release create "$v" --title "$v" --generate-notes \
+            --notes "Install: npm i github:${GITHUB_REPOSITORY}#$v  |  Swift Package Manager: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY} from ${v#v}"

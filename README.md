@@ -116,6 +116,6 @@ Rule for building components in code: **prop names and values match the Figma pr
 1. Change the variables in Figma, then republish the library (Assets, Libraries, Publish).
 2. Re-export with the Figma MCP (ask Claude: "re-export the Brax Design System tokens to tokens/figma-export.json").
 3. Run `python3 scripts/build.py`, bump `version` in `package.json`, open a PR. CI fails if the generated files don't match the export.
-4. After merging, tag the release (`git tag v1.2.1 && git push --tags`) and bump the pin in each project when you want the change there.
+4. Merge. The Release workflow tags and releases the new `package.json` version automatically. Bump the pin in each project when you want the change there.
 
 Licenses: Lucide (ISC) and Phosphor (MIT) icons and the Geist and Inter fonts (OFL) are referenced as dependencies, not bundled here.
