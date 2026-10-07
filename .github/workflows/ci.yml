@@ -39,7 +39,11 @@ jobs:
       - name: Build for macOS
         run: swift build
       - name: Build for iOS
-        run: xcodebuild -scheme BraxTokens -destination 'generic/platform=iOS' -quiet build
+        run: |
+          set -o pipefail
+          xcodebuild -showdestinations -scheme BraxTokens | head -20
+          xcodebuild -scheme BraxTokens -destination 'generic/platform=iOS' build 2>&1 | tee ios.log | tail -5 || {
+            grep -E "error|xcodebuild:" ios.log | head -15 | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
 
   android:
     name: Compose (Android library)
