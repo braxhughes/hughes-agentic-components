@@ -1,0 +1,709 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "brax",
+  "homepage": "https://github.com/braxhughes/brax-design-system",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Brax cn + shared class helpers",
+      "description": "cn() that understands Brax theme classes, plus focusRing, pressable, disabledLook, popupMotion and scrim.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Brax Design System: Dialog. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/button",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Brax Design System: Alert. Matches the Figma component of the same name.",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Brax Design System: Avatar. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Brax Design System: Badge. Matches the Figma component of the same name.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Brax Design System: Breadcrumb. Matches the Figma component of the same name.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button (md, sm, icon)",
+      "description": "Brax Design System: Button (md, sm, icon). Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Brax Design System: Card. Matches the Figma component of the same name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Brax Design System: Checkbox. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Disclosure",
+      "description": "Brax Design System: Disclosure. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "Brax Design System: Command Palette. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react",
+        "cmdk",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/kbd",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Menu + Menu Item",
+      "description": "Brax Design System: Menu + Menu Item. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Brax Design System: Field. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Brax Design System: Input. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/field",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Brax Design System: Kbd. Matches the Figma component of the same name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress Bar",
+      "description": "Brax Design System: Progress Bar. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Brax Design System: Radio. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Brax Design System: Select. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/field",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Brax Design System: Sheet. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar Item",
+      "description": "Brax Design System: Sidebar Item. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Brax Design System: Skeleton. Matches the Figma component of the same name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Brax Design System: Slider. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Brax Design System: Spinner. Matches the Figma component of the same name.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Brax Design System: Switch. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table + Table Row",
+      "description": "Brax Design System: Table + Table Row. Matches the Figma component of the same name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs + Tab",
+      "description": "Brax Design System: Tabs + Tab. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Brax Design System: Textarea. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/field",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Brax Design System: Toast. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Brax Design System: Segmented Control. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Brax Design System: Tooltip. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "Brax Design System: Code Block. Matches the Figma component of the same name.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/code-block.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:component",
+      "title": "Composer",
+      "description": "Brax Design System: Composer. Matches the Figma component of the same name.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/button",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/composer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "decision-card",
+      "type": "registry:component",
+      "title": "Decision Card",
+      "description": "Brax Design System: Decision Card. Matches the Figma component of the same name.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/button",
+        "@brax/status-badge",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/decision-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "diff-block",
+      "type": "registry:component",
+      "title": "Diff Block",
+      "description": "Brax Design System: Diff Block. Matches the Figma component of the same name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/code-block",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/diff-block.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "Brax Design System: Empty State. Matches the Figma component of the same name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/empty-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:component",
+      "title": "Message",
+      "description": "Brax Design System: Message. Matches the Figma component of the same name.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/message.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:component",
+      "title": "Meter",
+      "description": "Brax Design System: Meter. Matches the Figma component of the same name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/meter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:component",
+      "title": "Status Badge",
+      "description": "Brax Design System: Status Badge. Matches the Figma component of the same name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/status-badge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "task-row",
+      "type": "registry:component",
+      "title": "Task Row",
+      "description": "Brax Design System: Task Row. Matches the Figma component of the same name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/status-badge",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/task-row.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

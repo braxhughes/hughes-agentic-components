@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "Brax Design System: Textarea. Matches the Figma component of the same name.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@brax/field",
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/textarea.tsx",
+      "content": "import * as React from \"react\"\nimport { Field as FieldPrimitive } from \"@base-ui/react/field\"\n\nimport { cn } from \"@/lib/utils\"\nimport { fieldControl } from \"@/components/ui/field\"\n\n// Figma: Textarea. Wrap in <Field label=\"Brief\">.\nfunction Textarea({ className, rows = 4, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <FieldPrimitive.Control\n      data-slot=\"textarea\"\n      render={<textarea rows={rows} />}\n      className={cn(fieldControl, \"min-h-24 resize-y\", className)}\n      {...(props as FieldPrimitive.Control.Props)}\n    />\n  )\n}\n\nexport { Textarea }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

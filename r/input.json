@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "Brax Design System: Input. Matches the Figma component of the same name.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@brax/field",
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/input.tsx",
+      "content": "import { Input as InputPrimitive } from \"@base-ui/react/input\"\n\nimport { cn } from \"@/lib/utils\"\nimport { fieldControl } from \"@/components/ui/field\"\n\n// Figma: Input. Wrap in <Field label=\"Goal\"> for the label and error hint.\nfunction Input({ className, ...props }: InputPrimitive.Props) {\n  return <InputPrimitive data-slot=\"input\" className={cn(fieldControl, className)} {...props} />\n}\n\nexport { Input }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

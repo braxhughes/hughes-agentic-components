@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "Brax Design System: Spinner. Matches the Figma component of the same name.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/spinner.tsx",
+      "content": "import * as React from \"react\"\nimport { LoaderCircle } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Spinner. Size -> size. Use only where there is no real progress to show.\nconst sizes = { sm: \"size-(--icon-sm)\", md: \"size-(--icon-md)\", lg: \"size-(--icon-xl)\" } as const\n\ntype SpinnerProps = React.ComponentProps<\"svg\"> & { size?: keyof typeof sizes; label?: string }\n\nfunction Spinner({ size = \"md\", label = \"Loading\", className, ...props }: SpinnerProps) {\n  return (\n    <LoaderCircle\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label={label}\n      className={cn(\"shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none\", sizes[size], className)}\n      {...props}\n    />\n  )\n}\n\nexport { Spinner, type SpinnerProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

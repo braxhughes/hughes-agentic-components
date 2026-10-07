@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs + Tab",
+  "description": "Brax Design System: Tabs + Tab. Matches the Figma component of the same name.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/tabs.tsx",
+      "content": "import { Tabs as TabsPrimitive } from \"@base-ui/react/tabs\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\n\n// Figma: Tabs + Tab. The accent indicator slides between tabs (fast duration, standard ease).\nfunction Tabs({ className, ...props }: TabsPrimitive.Root.Props) {\n  return <TabsPrimitive.Root data-slot=\"tabs\" className={cn(\"flex flex-col gap-brax-4\", className)} {...props} />\n}\n\nfunction TabsList({ className, children, ...props }: TabsPrimitive.List.Props) {\n  return (\n    <TabsPrimitive.List\n      data-slot=\"tabs-list\"\n      className={cn(\"relative flex items-end gap-brax-1 border-b-(length:--border-hairline) border-border\", className)}\n      {...props}\n    >\n      {children}\n      <TabsPrimitive.Indicator\n        className={cn(\n          \"absolute bottom-[-1px] left-(--active-tab-left) h-(--border-focus) w-(--active-tab-width) bg-accent\",\n          \"transition-[left,width] duration-(--duration-fast) ease-standard\"\n        )}\n      />\n    </TabsPrimitive.List>\n  )\n}\n\nfunction TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {\n  return (\n    <TabsPrimitive.Tab\n      data-slot=\"tabs-trigger\"\n      className={cn(\n        \"mb-brax-half rounded-control px-brax-3 py-brax-2 whitespace-nowrap text-muted-foreground select-none type-label-base\",\n        \"transition-colors duration-(--duration-fast) ease-standard hover:bg-muted hover:text-foreground data-active:text-foreground data-active:hover:bg-transparent\",\n        \"data-disabled:pointer-events-none data-disabled:opacity-(--opacity-disabled)\",\n        focusRing,\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {\n  return <TabsPrimitive.Panel data-slot=\"tabs-content\" className={cn(\"outline-none\", className)} {...props} />\n}\n\nexport { Tabs, TabsList, TabsTrigger, TabsContent }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

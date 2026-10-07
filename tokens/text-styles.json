@@ -1,0 +1,16 @@
+{
+  "_source": "Figma text styles in DrhKpTvm61wOCmS26pJDN4, exported 2026-10-06. family/size name the bound variables; size 11 on Label/Mono is unbound in Figma.",
+  "styles": {
+    "display-large": {"family": "display", "size": "3xl", "weight": 800, "lineHeight": 40, "letterSpacing": -1},
+    "heading-h1":    {"family": "display", "size": "2xl", "weight": 700, "lineHeight": 34, "letterSpacing": -0.6},
+    "heading-h2":    {"family": "display", "size": "xl",  "weight": 700, "lineHeight": 28, "letterSpacing": -0.4},
+    "heading-h3":    {"family": "display", "size": "lg",  "weight": 600, "lineHeight": 24, "letterSpacing": -0.2},
+    "body-base":     {"family": "sans", "size": "base", "weight": 500, "lineHeight": 22, "letterSpacing": 0},
+    "body-strong":   {"family": "sans", "size": "base", "weight": 600, "lineHeight": 22, "letterSpacing": 0},
+    "body-small":    {"family": "sans", "size": "sm",   "weight": 500, "lineHeight": 20, "letterSpacing": 0},
+    "label-base":    {"family": "sans", "size": "sm",   "weight": 600, "lineHeight": 16, "letterSpacing": 0},
+    "label-small":   {"family": "sans", "size": "xs",   "weight": 600, "lineHeight": 16, "letterSpacing": 0.1},
+    "label-mono":    {"family": "mono", "sizePx": 11,   "weight": 600, "lineHeight": 14, "letterSpacing": 0.6, "uppercase": true},
+    "code-base":     {"family": "mono", "size": "sm",   "weight": 500, "lineHeight": 20, "letterSpacing": 0}
+  }
+}

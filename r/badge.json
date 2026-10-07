@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "Brax Design System: Badge. Matches the Figma component of the same name.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/badge.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Badge. Tone -> tone. Tinted tones keep foreground text and show the tone on a dot,\n// because green, blue and amber are too light for small text in light mode.\nconst badgeVariants = cva(\n  \"inline-flex w-fit shrink-0 items-center gap-brax-1 rounded-full px-brax-2 py-brax-half whitespace-nowrap type-label-small\",\n  {\n    variants: {\n      tone: {\n        neutral: \"bg-secondary text-secondary-foreground\",\n        accent: \"bg-accent text-accent-foreground\",\n        success: \"bg-success-subtle text-foreground\",\n        warning: \"bg-warning-subtle text-foreground\",\n        destructive: \"bg-destructive-subtle text-foreground\",\n        info: \"bg-info-subtle text-foreground\",\n        outline: \"border-(length:--border-hairline) border-border text-foreground\",\n      },\n    },\n    defaultVariants: { tone: \"neutral\" },\n  }\n)\n\nconst dotColor = {\n  success: \"bg-success\",\n  warning: \"bg-warning\",\n  destructive: \"bg-destructive\",\n  info: \"bg-info\",\n} as const\n\ntype BadgeProps = React.ComponentProps<\"span\"> & VariantProps<typeof badgeVariants>\n\nfunction Badge({ className, tone, children, ...props }: BadgeProps) {\n  const dot = tone && tone in dotColor ? dotColor[tone as keyof typeof dotColor] : null\n  return (\n    <span data-slot=\"badge\" data-tone={tone ?? \"neutral\"} className={cn(badgeVariants({ tone }), className)} {...props}>\n      {dot && <span aria-hidden className={cn(\"size-1.5 shrink-0 rounded-full\", dot)} />}\n      {children}\n    </span>\n  )\n}\n\nexport { Badge, badgeVariants, type BadgeProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

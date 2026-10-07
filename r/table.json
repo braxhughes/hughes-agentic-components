@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "title": "Table + Table Row",
+  "description": "Brax Design System: Table + Table Row. Matches the Figma component of the same name.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/table.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Table + Table Row. Header row is muted mono labels; a selected row gets an accent bar.\nfunction Table({ className, ...props }: React.ComponentProps<\"table\">) {\n  return (\n    <div data-slot=\"table-container\" className=\"overflow-x-auto rounded-container border-(length:--border-hairline) border-border bg-card\">\n      <table data-slot=\"table\" className={cn(\"w-full border-collapse text-left\", className)} {...props} />\n    </div>\n  )\n}\n\nfunction TableHeader({ className, ...props }: React.ComponentProps<\"thead\">) {\n  return <thead data-slot=\"table-header\" className={cn(\"bg-muted\", className)} {...props} />\n}\n\nfunction TableBody({ className, ...props }: React.ComponentProps<\"tbody\">) {\n  return <tbody data-slot=\"table-body\" className={cn(\"[&_tr:last-child]:border-b-0\", className)} {...props} />\n}\n\nfunction TableRow({ className, ...props }: React.ComponentProps<\"tr\">) {\n  return (\n    <tr\n      data-slot=\"table-row\"\n      className={cn(\n        \"border-b-(length:--border-hairline) border-border transition-colors duration-(--duration-fast) ease-standard\",\n        \"[tbody_&]:hover:bg-muted data-[state=selected]:bg-secondary data-[state=selected]:hover:bg-secondary\",\n        \"data-[state=selected]:[&>*:first-child]:shadow-[inset_3px_0_0_var(--accent)]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction TableHead({ className, ...props }: React.ComponentProps<\"th\">) {\n  return <th data-slot=\"table-head\" className={cn(\"px-brax-3 py-brax-2 font-normal text-muted-foreground type-label-mono\", className)} {...props} />\n}\n\nfunction TableCell({ className, mono, ...props }: React.ComponentProps<\"td\"> & { mono?: boolean }) {\n  return (\n    <td\n      data-slot=\"table-cell\"\n      className={cn(\"px-brax-3 py-brax-2 text-foreground\", mono ? \"type-code-base\" : \"type-body-small\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Table, TableHeader, TableBody, TableRow, TableHead, TableCell }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

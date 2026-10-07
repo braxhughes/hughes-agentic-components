@@ -1,0 +1,15 @@
+{
+  "_source": "Figma effect styles in DrhKpTvm61wOCmS26pJDN4, exported 2026-10-06. Offsets/blur bound to variables are named in 'bind'.",
+  "styles": {
+    "subtle": [{"type": "drop", "x": 0, "y": 1, "blur": 2, "spread": 0, "rgba": [0, 0, 0, 0.06]}],
+    "raised": [
+      {"type": "drop", "x": 0, "y": 2, "blur": 6, "spread": -1, "rgba": [0, 0, 0, 0.08], "bind": {"y": "elevation-raised-y", "blur": "elevation-raised-blur"}},
+      {"type": "drop", "x": 0, "y": 1, "blur": 2, "spread": 0, "rgba": [0, 0, 0, 0.05]}
+    ],
+    "overlay": [
+      {"type": "drop", "x": 0, "y": 12, "blur": 32, "spread": -8, "rgba": [0, 0, 0, 0.18], "bind": {"y": "elevation-overlay-y", "blur": "elevation-overlay-blur"}},
+      {"type": "drop", "x": 0, "y": 4, "blur": 8, "spread": -2, "rgba": [0, 0, 0, 0.06]}
+    ],
+    "press": [{"type": "inner", "x": 0, "y": 1, "blur": 2, "spread": 0, "rgba": [0, 0, 0, 0.22], "bind": {"y": "press-inset-y", "blur": "press-inset-blur"}}]
+  }
+}

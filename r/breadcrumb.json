@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Brax Design System: Breadcrumb. Matches the Figma component of the same name.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/breadcrumb.tsx",
+      "content": "import * as React from \"react\"\nimport { ChevronRight } from \"lucide-react\"\n\n// Figma: Breadcrumb. The last crumb is the current page (foreground, Label/Base).\ntype Crumb = string | { label: React.ReactNode; href?: string }\n\ntype BreadcrumbProps = React.ComponentProps<\"nav\"> & { items: Crumb[] }\n\nfunction Breadcrumb({ items, className, ...props }: BreadcrumbProps) {\n  return (\n    <nav data-slot=\"breadcrumb\" aria-label=\"Breadcrumb\" className={className} {...props}>\n      <ol className=\"flex flex-wrap items-center gap-brax-1\">\n        {items.map((item, i) => {\n          const last = i === items.length - 1\n          const { label, href } = typeof item === \"string\" ? { label: item, href: undefined } : item\n          return (\n            <li key={i} className=\"flex items-center gap-brax-1\">\n              {last ? (\n                <span aria-current=\"page\" className=\"text-foreground type-label-base\">\n                  {label}\n                </span>\n              ) : href ? (\n                <a href={href} className=\"text-muted-foreground type-label-small hover:text-foreground\">\n                  {label}\n                </a>\n              ) : (\n                <span className=\"text-muted-foreground type-label-small\">{label}</span>\n              )}\n              {!last && <ChevronRight aria-hidden className=\"size-(--icon-sm) text-muted-foreground\" />}\n            </li>\n          )\n        })}\n      </ol>\n    </nav>\n  )\n}\n\nexport { Breadcrumb, type BreadcrumbProps, type Crumb }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

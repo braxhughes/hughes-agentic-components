@@ -51,6 +51,10 @@
   --spacing-brax-7: var(--space-7);
   --spacing-brax-8: var(--space-8);
   --spacing-brax-half: var(--space-half);
+  --shadow-brax-subtle: var(--shadow-subtle);
+  --shadow-brax-raised: var(--shadow-raised);
+  --shadow-brax-overlay: var(--shadow-overlay);
+  --inset-shadow-brax-press: var(--shadow-press);
 }
 
 @theme {
@@ -80,4 +84,84 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
+}
+
+/* Figma text styles as utilities: type-label-mono, type-body-small, type-heading-h3... */
+@utility type-display-large {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+@utility type-heading-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+@utility type-heading-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+@utility type-heading-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+@utility type-body-base {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+@utility type-body-strong {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0px;
+}
+@utility type-body-small {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+@utility type-label-base {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0px;
+}
+@utility type-label-small {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+@utility type-label-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+@utility type-code-base {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0px;
 }

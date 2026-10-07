@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "Brax Design System: Tooltip. Matches the Figma component of the same name.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/tooltip.tsx",
+      "content": "import * as React from \"react\"\nimport { Tooltip as TooltipPrimitive } from \"@base-ui/react/tooltip\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Tooltip. <Tooltip content=\"Copy SHA\" shortcut=\"⌘⇧C\"><Button .../></Tooltip>\n// Put one <TooltipProvider> near the app root so neighbouring tooltips open instantly.\nfunction TooltipProvider({ delay = 400, ...props }: TooltipPrimitive.Provider.Props) {\n  return <TooltipPrimitive.Provider delay={delay} {...props} />\n}\n\ntype TooltipProps = Omit<TooltipPrimitive.Root.Props, \"children\"> & {\n  content: React.ReactNode\n  shortcut?: React.ReactNode\n  side?: TooltipPrimitive.Positioner.Props[\"side\"]\n  children: React.ReactElement\n  className?: string\n}\n\nfunction Tooltip({ content, shortcut, side = \"top\", children, className, ...props }: TooltipProps) {\n  return (\n    <TooltipPrimitive.Root {...props}>\n      <TooltipPrimitive.Trigger render={children} />\n      <TooltipPrimitive.Portal>\n        <TooltipPrimitive.Positioner side={side} sideOffset={6} className=\"z-50\">\n          <TooltipPrimitive.Popup\n            data-slot=\"tooltip\"\n            className={cn(\n              \"flex items-center gap-brax-2 rounded-control bg-primary px-brax-2 py-brax-1 text-primary-foreground type-label-small\",\n              \"origin-(--transform-origin) transition-[transform,opacity] duration-(--duration-fast) ease-standard data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:opacity-0 data-instant:transition-none\",\n              className\n            )}\n          >\n            {content}\n            {shortcut && <span className=\"text-muted-foreground type-label-mono\">{shortcut}</span>}\n          </TooltipPrimitive.Popup>\n        </TooltipPrimitive.Positioner>\n      </TooltipPrimitive.Portal>\n    </TooltipPrimitive.Root>\n  )\n}\n\nexport { Tooltip, TooltipProvider, type TooltipProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

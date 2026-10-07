@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress Bar",
+  "description": "Brax Design System: Progress Bar. Matches the Figma component of the same name.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/progress.tsx",
+      "content": "import * as React from \"react\"\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Progress Bar. Real values only. Accent while running, success at 100%.\ntype ProgressProps = ProgressPrimitive.Root.Props & { label?: React.ReactNode; showValue?: boolean }\n\nfunction Progress({ label, showValue = true, className, ...props }: ProgressProps) {\n  return (\n    <ProgressPrimitive.Root data-slot=\"progress\" className={cn(\"group/progress flex w-full flex-col gap-brax-2\", className)} {...props}>\n      {(label || showValue) && (\n        <div className=\"flex items-center justify-between\">\n          {label && <ProgressPrimitive.Label className=\"text-muted-foreground type-label-mono\">{label}</ProgressPrimitive.Label>}\n          {showValue && <ProgressPrimitive.Value className=\"ml-auto text-foreground type-label-mono\" />}\n        </div>\n      )}\n      <ProgressPrimitive.Track className=\"h-1.5 w-full overflow-hidden rounded-full bg-muted\">\n        <ProgressPrimitive.Indicator\n          className={cn(\n            \"block h-full rounded-full bg-accent transition-[width] duration-(--duration-base) ease-standard\",\n            \"group-data-complete/progress:bg-success\"\n          )}\n        />\n      </ProgressPrimitive.Track>\n    </ProgressPrimitive.Root>\n  )\n}\n\nexport { Progress, type ProgressProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar",
+  "title": "Sidebar Item",
+  "description": "Brax Design System: Sidebar Item. Matches the Figma component of the same name.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/sidebar.tsx",
+      "content": "import * as React from \"react\"\nimport { useRender } from \"@base-ui/react/use-render\"\nimport { mergeProps } from \"@base-ui/react/merge-props\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\n\n// Figma: Sidebar Item. A light sidebar: Sidebar > SidebarGroup > SidebarMenu > SidebarMenuButton.\nfunction Sidebar({ className, ...props }: React.ComponentProps<\"nav\">) {\n  return <nav data-slot=\"sidebar\" className={cn(\"flex h-full w-60 flex-col gap-brax-5 bg-background p-brax-3\", className)} {...props} />\n}\n\nfunction SidebarGroup({ label, className, children, ...props }: React.ComponentProps<\"div\"> & { label?: React.ReactNode }) {\n  return (\n    <div data-slot=\"sidebar-group\" className={cn(\"flex flex-col gap-brax-1\", className)} {...props}>\n      {label && <div className=\"px-brax-2 py-brax-1 text-muted-foreground type-label-mono\">{label}</div>}\n      {children}\n    </div>\n  )\n}\n\nfunction SidebarMenu({ className, ...props }: React.ComponentProps<\"ul\">) {\n  return <ul data-slot=\"sidebar-menu\" className={cn(\"flex flex-col gap-brax-half\", className)} {...props} />\n}\n\ntype SidebarMenuButtonProps = useRender.ComponentProps<\"button\"> & {\n  isActive?: boolean\n  icon?: React.ReactNode\n  count?: React.ReactNode\n}\n\n/** Renders a <button>; pass render={<a href=\"...\" />} (or your router's Link) for navigation. */\nfunction SidebarMenuButton({ isActive, icon, count, className, children, render, ...props }: SidebarMenuButtonProps) {\n  const content = (\n    <>\n      {isActive && <span aria-hidden className=\"absolute left-0 h-4 w-[3px] rounded-xs bg-accent\" />}\n      {icon}\n      <span className=\"min-w-0 flex-1 truncate text-left\">{children}</span>\n      {count !== undefined && <span className=\"text-muted-foreground type-label-mono\">{count}</span>}\n    </>\n  )\n  const element = useRender({\n    defaultTagName: \"button\",\n    render,\n    props: mergeProps<\"button\">(\n      {\n        \"aria-current\": isActive ? \"page\" : undefined,\n        className: cn(\n          \"relative flex w-full items-center gap-brax-2 rounded-control-lg p-brax-2 text-muted-foreground type-label-base\",\n          \"[&_svg]:size-(--icon-md) [&_svg]:shrink-0\",\n          \"transition-colors duration-(--duration-fast) ease-standard hover:bg-muted\",\n          isActive && \"bg-secondary text-foreground hover:bg-secondary\",\n          focusRing,\n          className\n        ),\n        children: content,\n      },\n      props\n    ),\n  })\n  return (\n    <li data-slot=\"sidebar-menu-item\" data-active={isActive || undefined} className=\"list-none\">\n      {element}\n    </li>\n  )\n}\n\nexport { Sidebar, SidebarGroup, SidebarMenu, SidebarMenuButton, type SidebarMenuButtonProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

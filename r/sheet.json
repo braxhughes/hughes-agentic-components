@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "title": "Sheet",
+  "description": "Brax Design System: Sheet. Matches the Figma component of the same name.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/sheet.tsx",
+      "content": "import * as React from \"react\"\nimport { Dialog as DialogPrimitive } from \"@base-ui/react/dialog\"\nimport { X } from \"lucide-react\"\n\nimport { cn, focusRing, scrim } from \"@/lib/utils\"\n\n// Figma: Sheet. Side panel for inspection (terminals, worktrees, logs).\n// <Sheet trigger={<Button>Inspect</Button>}><SheetContent title=\"Inspect\">...</SheetContent></Sheet>\ntype SheetSide = \"right\" | \"left\"\nconst SideContext = React.createContext<SheetSide>(\"right\")\n\ntype SheetProps = Omit<DialogPrimitive.Root.Props, \"children\"> & { side?: SheetSide; trigger?: React.ReactElement; children?: React.ReactNode }\n\nfunction Sheet({ side = \"right\", trigger, children, ...props }: SheetProps) {\n  return (\n    <SideContext.Provider value={side}>\n      <DialogPrimitive.Root {...props}>\n        {trigger && <DialogPrimitive.Trigger render={trigger} />}\n        {children}\n      </DialogPrimitive.Root>\n    </SideContext.Provider>\n  )\n}\n\nconst SheetTrigger = DialogPrimitive.Trigger\nconst SheetClose = DialogPrimitive.Close\n\ntype SheetContentProps = DialogPrimitive.Popup.Props & { title?: React.ReactNode; description?: React.ReactNode }\n\nfunction SheetContent({ title, description, className, children, ...props }: SheetContentProps) {\n  const side = React.useContext(SideContext)\n  return (\n    <DialogPrimitive.Portal>\n      <DialogPrimitive.Backdrop className={scrim} />\n      <DialogPrimitive.Popup\n        data-slot=\"sheet\"\n        data-side={side}\n        className={cn(\n          \"fixed inset-y-0 z-50 flex w-[400px] max-w-full flex-col gap-brax-4 border-border bg-popover p-brax-5 text-popover-foreground shadow-brax-overlay outline-none\",\n          side === \"right\" ? \"right-0 border-l-(length:--border-hairline)\" : \"left-0 border-r-(length:--border-hairline)\",\n          \"transition-transform duration-(--duration-base) ease-standard\",\n          side === \"right\" ? \"data-starting-style:translate-x-full data-ending-style:translate-x-full\" : \"data-starting-style:-translate-x-full data-ending-style:-translate-x-full\",\n          className\n        )}\n        {...props}\n      >\n        <div className=\"flex items-center gap-brax-2\">\n          {title && <DialogPrimitive.Title className=\"flex-1 text-foreground type-heading-h3\">{title}</DialogPrimitive.Title>}\n          <DialogPrimitive.Close\n            aria-label=\"Close\"\n            className={cn(\"ml-auto flex rounded-control text-muted-foreground hover:text-foreground [&_svg]:size-(--icon-md)\", focusRing)}\n          >\n            <X aria-hidden />\n          </DialogPrimitive.Close>\n        </div>\n        {description && <DialogPrimitive.Description className=\"text-muted-foreground type-body-small\">{description}</DialogPrimitive.Description>}\n        <div className=\"min-h-0 flex-1 overflow-y-auto\">{children}</div>\n      </DialogPrimitive.Popup>\n    </DialogPrimitive.Portal>\n  )\n}\n\nexport { Sheet, SheetTrigger, SheetClose, SheetContent, type SheetProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
