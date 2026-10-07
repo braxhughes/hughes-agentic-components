@@ -9,33 +9,37 @@ jobs:
     name: Web (tokens regenerate cleanly, CSS, Tailwind, TS)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with: { node-version: "22" }
       - name: Regenerate outputs and check they match the commit
         run: |
           python3 scripts/build.py
           git diff --exit-code -- css js tokens swift android
-      - name: Compile with Tailwind v4 and type-check
+          test -z "$(git status --porcelain -- css js tokens swift android)"
+      - name: Install the packed package in a fresh project (the real consumer path)
         run: |
-          mkdir -p /tmp/t && cd /tmp/t
+          npm pack --pack-destination /tmp >/dev/null
+          mkdir -p /tmp/consumer && cd /tmp/consumer
           npm init -y >/dev/null
-          npm i tailwindcss@4 @tailwindcss/cli@4 typescript lightningcss-cli >/dev/null
-          cp -r $GITHUB_WORKSPACE/css $GITHUB_WORKSPACE/js .
-          printf '@import "tailwindcss";\n@import "./css/brax.css";\n@import "./css/tailwind.css";\n@source "./i.html";\n' > in.css
-          echo '<div class="bg-accent text-accent-foreground rounded-control-lg p-brax-4 text-sm font-display ease-standard bg-chart-3"></div>' > i.html
-          npx @tailwindcss/cli -i in.css -o out.css
+          npm i /tmp/brax-design-system-*.tgz tailwindcss@4 @tailwindcss/cli@4 typescript lightningcss-cli >/dev/null
+          printf '@import "tailwindcss";\n@import "@brax/design-system/css/brax.css";\n@import "@brax/design-system/css/tailwind.css";\n' > app.css
+          echo '<div class="bg-accent text-accent-foreground rounded-control-lg p-brax-4 text-sm font-display ease-standard bg-chart-3"></div>' > index.html
+          npx @tailwindcss/cli -i app.css -o out.css
           grep -q 'var(--radius-control-lg)' out.css
-          npx lightningcss css/brax.css -o /dev/null
-          npx tsc --noEmit --strict --target es2020 js/tokens.ts
+          npx lightningcss node_modules/@brax/design-system/css/brax.css -o /dev/null
+          printf 'import { motionPrecise, accents } from "@brax/design-system/js/tokens";\nconst s: number = motionPrecise.spring.default.stiffness;\nconst a: "orange" = accents[0];\nconsole.log(s, a);\n' > t.ts
+          printf '{"compilerOptions":{"module":"nodenext","moduleResolution":"nodenext","strict":true,"noEmit":true,"target":"es2022"}}' > tsconfig.json
+          npx tsc -p .
+          node --input-type=module -e 'import { motionPrecise } from "@brax/design-system/js/tokens"; if (motionPrecise.duration.fast !== 0.14) process.exit(1)'
 
   swift:
     name: SwiftUI (macOS + iOS)
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build for macOS
         run: swift build
       - name: Build for iOS
@@ -52,8 +56,8 @@ jobs:
     name: Compose (Android library)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.10.2" }

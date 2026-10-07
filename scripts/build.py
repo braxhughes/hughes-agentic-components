@@ -159,6 +159,9 @@ def build_ts():
         L += [f"export const expression{mode} = {{ pressScale: {g('press/scale'):g}, hoverLiftY: {g('hover/lift-y'):g} }} as const;"]
     L += ['', "export const accents = " + json.dumps([m.lower().replace(' ', '-') for m in MODES['Accent']]) + ' as const;', '']
     out('js/tokens.ts', '\n'.join(L))
+    # Plain JS twin so bundlers that do not compile TS in node_modules (Next.js, Node) can import it.
+    js = '\n'.join(L).replace(' as const;', ';').replace('Do not edit by hand.', 'Do not edit by hand. Types: tokens.ts.')
+    out('js/tokens.js', js)
 
 
 # ---------------------------------------------------------------- DTCG
@@ -197,7 +200,7 @@ def build_swift():
          'extension Color {', '    init(hex: UInt32, alpha: Double = 1) {',
          '        self.init(.sRGB, red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255, opacity: alpha)', '    }',
          '    /// Resolves per appearance (light/dark) at render time.',
-         '    static func brax(light: Color, dark: Color) -> Color {', '        #if canImport(UIKit)',
+         '    public static func brax(light: Color, dark: Color) -> Color {', '        #if canImport(UIKit)',
          '        return Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(dark) : UIColor(light) })', '        #elseif canImport(AppKit)',
          '        return Color(NSColor(name: nil) { $0.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(dark) : NSColor(light) })', '        #else', '        return light', '        #endif', '    }', '}', '',
          'public enum BraxPalette {']
@@ -311,4 +314,4 @@ def build_kotlin():
 
 if __name__ == '__main__':
     build_css(); build_tailwind(); build_ts(); build_dtcg(); build_swift(); build_kotlin()
-    print(f'built from {len(ROWS)} tokens: css/brax.css css/tailwind.css js/tokens.ts tokens/brax.tokens.json swift/BraxTokens.swift android/.../BraxTheme.kt')
+    print(f'built from {len(ROWS)} tokens: css/brax.css css/tailwind.css js/tokens.ts js/tokens.js tokens/brax.tokens.json swift/BraxTokens.swift android/.../BraxTheme.kt')
