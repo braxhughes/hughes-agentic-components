@@ -16,7 +16,7 @@ One design system for every project. Figma is the source of truth; this repo tur
 | `css/tailwind.css` | Tailwind v4 theme mapping (`bg-accent`, `rounded-control`, `p-brax-4`, `text-sm`, `ease-standard`...) |
 | `js/tokens.ts` | Motion timing, eases and springs for the Motion library, plus accent names |
 | `swift/BraxTokens.swift` | SwiftUI: `BraxColor.card`, `BraxSpace.s4`, `BraxRadius.control`, `BraxMotion.spring`... |
-| `android/BraxTheme.kt` | Compose: `BraxTheme { }`, `BraxTheme.colors.card`, `BraxTheme.space.s4`... |
+| `android/src/main/kotlin/dev/brax/design/BraxTheme.kt` | Compose: `BraxTheme { }`, `BraxTheme.colors.card`, `BraxTheme.space.s4`... |
 | `figma/figma-map.json` | Every Figma component mapped to its web, SwiftUI and Compose counterpart and props |
 | `scripts/build.py` | Regenerates every output from `tokens/figma-export.json` |
 
@@ -76,7 +76,7 @@ Colors use `BraxColor.*`, not `Color.*`, because SwiftUI already owns `Color.pri
 
 ### Android Compose
 
-Copy `android/BraxTheme.kt` into your app module (package `dev.brax.design`).
+Copy `android/src/main/kotlin/dev/brax/design/BraxTheme.kt` into your app module (package `dev.brax.design`).
 
 ```kotlin
 BraxTheme(accent = BraxAccent.Canary, density = BraxDensity.Compact) {
