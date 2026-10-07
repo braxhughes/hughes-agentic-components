@@ -41,9 +41,7 @@ jobs:
       - name: Build for iOS
         shell: bash
         run: |
-          xcodebuild -list 2>&1 | tr '\n' ' ' | sed 's/^/::notice::list: /'; echo
-          xcodebuild -scheme BraxTokens -destination 'generic/platform=iOS' build > ios.log 2>&1
-          code=$?
+          xcodebuild -scheme BraxDesignSystem -destination 'generic/platform=iOS' build > ios.log 2>&1 && code=0 || code=$?
           if [ $code -ne 0 ]; then
             grep -E "error|xcodebuild:|Unable|not installed|platform" ios.log | sort -u | head -15 | while IFS= read -r l; do echo "::error::$l"; done
             tail -3 ios.log | while IFS= read -r l; do echo "::error::tail: $l"; done
