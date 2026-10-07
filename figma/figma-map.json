@@ -1,0 +1,498 @@
+[
+ {
+  "name": "Button",
+  "id": "14:158",
+  "web_import": "@/components/ui/button",
+  "web": "<Button variant=\"accent\" size=\"md\" icon={<Plus />}>Label</Button>",
+  "props": {
+   "Style": "variant: primary|accent|secondary|outline|ghost|destructive",
+   "Label": "children",
+   "Show icon + Icon": "icon",
+   "State": "runtime (hover, active, focus-visible, disabled)"
+  },
+  "swift": "BraxButton(\"Label\", style: .accent, size: .medium, icon: \"plus\")",
+  "compose": "BraxButton(text = \"Label\", style = BraxButtonStyle.Accent, size = BraxButtonSize.Medium)"
+ },
+ {
+  "name": "Button · Small",
+  "id": "14:309",
+  "web_import": "@/components/ui/button",
+  "web": "<Button variant=\"secondary\" size=\"sm\">Label</Button>",
+  "props": {
+   "Style": "variant",
+   "Label": "children",
+   "Show icon + Icon": "icon"
+  },
+  "swift": "BraxButton(\"Label\", style: .secondary, size: .small)",
+  "compose": "BraxButton(text = \"Label\", size = BraxButtonSize.Small)"
+ },
+ {
+  "name": "Icon Button",
+  "id": "14:410",
+  "web_import": "@/components/ui/button",
+  "web": "<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\"><Ellipsis /></Button>",
+  "props": {
+   "Style": "variant: primary|secondary|outline|ghost",
+   "Icon": "children (lucide-react icon)"
+  },
+  "swift": "BraxIconButton(\"ellipsis\", label: \"More\", style: .ghost)",
+  "compose": "BraxIconButton(icon = BraxIcons.Ellipsis, contentDescription = \"More\")"
+ },
+ {
+  "name": "Status Badge",
+  "id": "4:329",
+  "web_import": "@/components/status-badge",
+  "web": "<StatusBadge state=\"needs-you\" />",
+  "props": {
+   "State": "state: queued|working|checking|in-review|needs-you|done|failed|cancelled"
+  },
+  "swift": "BraxStatusBadge(.needsYou)",
+  "compose": "BraxStatusBadge(state = TaskState.NeedsYou)"
+ },
+ {
+  "name": "Badge",
+  "id": "15:16",
+  "web_import": "@/components/ui/badge",
+  "web": "<Badge tone=\"success\">Passed</Badge>",
+  "props": {
+   "Tone": "tone: neutral|accent|success|warning|destructive|info|outline",
+   "Label": "children"
+  },
+  "swift": "BraxBadge(\"Passed\", tone: .success)",
+  "compose": "BraxBadge(text = \"Passed\", tone = BadgeTone.Success)"
+ },
+ {
+  "name": "Input",
+  "id": "4:347",
+  "web_import": "@/components/ui/input",
+  "web": "<Field label=\"Goal\"><Input value={goal} /></Field>",
+  "props": {
+   "Label": "label",
+   "Value": "value / placeholder",
+   "State": "runtime (focus, aria-invalid, disabled)"
+  },
+  "swift": "BraxTextField(\"Goal\", text: $goal)",
+  "compose": "BraxTextField(label = \"Goal\", value = goal, onValueChange = {})"
+ },
+ {
+  "name": "Textarea",
+  "id": "17:45",
+  "web_import": "@/components/ui/textarea",
+  "web": "<Field label=\"Brief\"><Textarea /></Field>",
+  "props": {
+   "Label": "label",
+   "Value": "value"
+  },
+  "swift": "BraxTextEditor(\"Brief\", text: $brief)",
+  "compose": "BraxTextArea(label = \"Brief\", value = brief, onValueChange = {})"
+ },
+ {
+  "name": "Select",
+  "id": "17:32",
+  "web_import": "@/components/ui/select",
+  "web": "<Select><SelectTrigger label=\"Worker model\" /><SelectContent>...</SelectContent></Select>",
+  "props": {
+   "Label": "label",
+   "Value": "value",
+   "State": "runtime (open, focus, disabled)"
+  },
+  "swift": "BraxPicker(\"Worker model\", selection: $model)",
+  "compose": "BraxSelect(label = \"Worker model\", selected = model, options = models)"
+ },
+ {
+  "name": "Checkbox",
+  "id": "16:41",
+  "web_import": "@/components/ui/checkbox",
+  "web": "<Checkbox checked={true | false | \"indeterminate\"}>Run checks</Checkbox>",
+  "props": {
+   "Checked": "checked: false|true|\"indeterminate\"",
+   "Label": "children"
+  },
+  "swift": "BraxCheckbox(\"Run checks\", state: .on)",
+  "compose": "BraxCheckbox(checked = ToggleableState.On, label = \"Run checks\")"
+ },
+ {
+  "name": "Switch",
+  "id": "16:66",
+  "web_import": "@/components/ui/switch",
+  "web": "<Switch checked={on}>Allow paid usage</Switch>",
+  "props": {
+   "On": "checked",
+   "Label": "children"
+  },
+  "swift": "Toggle(\"Allow paid usage\", isOn: $on).toggleStyle(.brax)",
+  "compose": "BraxSwitch(checked = on, label = \"Allow paid usage\")"
+ },
+ {
+  "name": "Segmented Control",
+  "id": "17:115",
+  "web_import": "@/components/ui/toggle-group",
+  "web": "<ToggleGroup type=\"single\" value=\"system\"><ToggleGroupItem value=\"light\">Light</ToggleGroupItem>...</ToggleGroup>",
+  "props": {
+   "Selected": "value"
+  },
+  "swift": "Picker(\"Theme\", selection: $theme) { ... }.pickerStyle(.segmented)",
+  "compose": "BraxSegmented(options = listOf(\"Light\",\"Dark\",\"System\"), selected = 2)"
+ },
+ {
+  "name": "Menu Item",
+  "id": "17:146",
+  "web_import": "@/components/ui/dropdown-menu",
+  "web": "<DropdownMenuItem variant=\"destructive\"><Trash2 />Delete<DropdownMenuShortcut>⌫</DropdownMenuShortcut></DropdownMenuItem>",
+  "props": {
+   "State": "variant=\"destructive\" or disabled; hover is runtime",
+   "Label": "children",
+   "Shortcut": "DropdownMenuShortcut",
+   "Icon": "leading icon"
+  },
+  "swift": "Button(role: .destructive) { Label(\"Delete\", systemImage: \"trash\") }",
+  "compose": "DropdownMenuItem(text = { Text(\"Delete\") }, onClick = {})"
+ },
+ {
+  "name": "Menu",
+  "id": "17:147",
+  "web_import": "@/components/ui/dropdown-menu",
+  "web": "<DropdownMenu><DropdownMenuTrigger /><DropdownMenuContent>...</DropdownMenuContent></DropdownMenu>",
+  "props": {},
+  "swift": "Menu { ... }",
+  "compose": "DropdownMenu(expanded = open, onDismissRequest = {}) { ... }"
+ },
+ {
+  "name": "Tooltip",
+  "id": "17:181",
+  "web_import": "@/components/ui/tooltip",
+  "web": "<Tooltip content=\"Copy SHA\" shortcut=\"⌘⇧C\">{trigger}</Tooltip>",
+  "props": {
+   "Text": "content"
+  },
+  "swift": ".help(\"Copy SHA\")",
+  "compose": "PlainTooltip { Text(\"Copy SHA\") }"
+ },
+ {
+  "name": "Toast",
+  "id": "18:80",
+  "web_import": "@/components/ui/toast",
+  "web": "toast({ tone: \"error\", title: \"Worker crashed\", body: \"...\" })",
+  "props": {
+   "Tone": "tone: neutral|success|error|warning",
+   "Title": "title",
+   "Body": "body"
+  },
+  "swift": "BraxToast(.error, title: \"Worker crashed\")",
+  "compose": "BraxSnackbar(tone = Tone.Error, title = \"Worker crashed\")"
+ },
+ {
+  "name": "Dialog",
+  "id": "18:81",
+  "web_import": "@/components/ui/alert-dialog",
+  "web": "<AlertDialog title=\"Merge into main?\" description=\"...\" confirm=\"Merge\" />",
+  "props": {
+   "Title": "title",
+   "Body": "description"
+  },
+  "swift": ".confirmationDialog(\"Merge into main?\", isPresented: $show) { ... }",
+  "compose": "AlertDialog(title = { Text(\"Merge into main?\") }, ...)"
+ },
+ {
+  "name": "Tab",
+  "id": "19:14",
+  "web_import": "@/components/ui/tabs",
+  "web": "<TabsTrigger value=\"results\">Results</TabsTrigger>",
+  "props": {
+   "State": "runtime (data-state=active, hover)",
+   "Label": "children"
+  },
+  "swift": "BraxTab(\"Results\", isSelected: true)",
+  "compose": "Tab(selected = true, text = { Text(\"Results\") })"
+ },
+ {
+  "name": "Tabs",
+  "id": "19:15",
+  "web_import": "@/components/ui/tabs",
+  "web": "<Tabs value=\"results\"><TabsList>...</TabsList></Tabs>",
+  "props": {},
+  "swift": "BraxTabBar(selection: $tab)",
+  "compose": "TabRow(selectedTabIndex = 2) { ... }"
+ },
+ {
+  "name": "Sidebar Item",
+  "id": "19:48",
+  "web_import": "@/components/ui/sidebar",
+  "web": "<SidebarMenuButton isActive icon={<Folder />} count={3}>ade-spike</SidebarMenuButton>",
+  "props": {
+   "State": "isActive (hover runtime)",
+   "Label": "children",
+   "Count + Show count": "count",
+   "Icon": "icon"
+  },
+  "swift": "BraxSidebarItem(\"ade-spike\", icon: \"folder\", count: 3)",
+  "compose": "NavigationDrawerItem(label = { Text(\"ade-spike\") }, selected = true, ...)"
+ },
+ {
+  "name": "Breadcrumb",
+  "id": "19:49",
+  "web_import": "@/components/ui/breadcrumb",
+  "web": "<Breadcrumb items={[\"Projects\",\"ade-spike\",\"ui/foundation\"]} />",
+  "props": {},
+  "swift": "BraxBreadcrumb([\"Projects\",\"ade-spike\"])",
+  "compose": "BraxBreadcrumb(items = listOf(\"Projects\",\"ade-spike\"))"
+ },
+ {
+  "name": "Task Row",
+  "id": "5:23",
+  "web_import": "@/components/task-row",
+  "web": "<TaskRow title=\"...\" meta=\"branch · worker · sha\" state=\"working\" selected />",
+  "props": {
+   "Title": "title",
+   "Meta": "meta",
+   "Status": "state (StatusBadge)",
+   "State": "selected (hover runtime)"
+  },
+  "swift": "BraxTaskRow(title:, meta:, state: .working)",
+  "compose": "BraxTaskRow(title = \"...\", meta = \"...\", state = TaskState.Working)"
+ },
+ {
+  "name": "Card",
+  "id": "5:24",
+  "web_import": "@/components/ui/card",
+  "web": "<Card><CardTitle>Needs you</CardTitle><CardContent>...</CardContent></Card>",
+  "props": {
+   "Heading": "CardTitle",
+   "Body": "CardContent"
+  },
+  "swift": "BraxCard { ... }",
+  "compose": "BraxCard { ... }"
+ },
+ {
+  "name": "Decision Card",
+  "id": "20:8",
+  "web_import": "@/components/decision-card",
+  "web": "<DecisionCard title what evidence={[...]} options={[...]} recommended={0} onConfirm />",
+  "props": {
+   "Title": "title",
+   "What": "what"
+  },
+  "swift": "BraxDecisionCard(decision: d)",
+  "compose": "BraxDecisionCard(decision = d)"
+ },
+ {
+  "name": "Message",
+  "id": "21:30",
+  "web_import": "@/components/message",
+  "web": "<Message role=\"manager\">{text}</Message>",
+  "props": {
+   "Role": "role: you|manager|system",
+   "Body": "children (plain text only)"
+  },
+  "swift": "BraxMessage(role: .manager, text: text)",
+  "compose": "BraxMessage(role = Role.Manager, text = text)"
+ },
+ {
+  "name": "Composer",
+  "id": "21:69",
+  "web_import": "@/components/composer",
+  "web": "<Composer onSend={send} sending={false} />",
+  "props": {
+   "State": "focus runtime; sending prop"
+  },
+  "swift": "BraxComposer(text: $draft, onSend: send)",
+  "compose": "BraxComposer(value = draft, onSend = {})"
+ },
+ {
+  "name": "Code Block",
+  "id": "22:2",
+  "web_import": "@/components/code-block",
+  "web": "<CodeBlock file=\"globals.css\" code={src} />",
+  "props": {
+   "File": "file"
+  },
+  "swift": "BraxCodeBlock(file:, code:)",
+  "compose": "BraxCodeBlock(file = \"...\", code = src)"
+ },
+ {
+  "name": "Diff Block",
+  "id": "22:27",
+  "web_import": "@/components/diff-block",
+  "web": "<DiffBlock file=\"style.css\" diff={unified} />",
+  "props": {
+   "File": "file"
+  },
+  "swift": "BraxDiffBlock(file:, diff:)",
+  "compose": "BraxDiffBlock(file = \"...\", diff = unified)"
+ },
+ {
+  "name": "Progress Bar",
+  "id": "22:81",
+  "web_import": "@/components/ui/progress",
+  "web": "<Progress value={50} label=\"Checks\" />",
+  "props": {
+   "Value": "value (0-100)",
+   "Label": "label"
+  },
+  "swift": "BraxProgress(value: 0.5, label: \"Checks\")",
+  "compose": "BraxProgress(progress = 0.5f, label = \"Checks\")"
+ },
+ {
+  "name": "Meter",
+  "id": "22:138",
+  "web_import": "@/components/meter",
+  "web": "<Meter level={8} label=\"Quota\" />",
+  "props": {
+   "Level": "level (0-10)"
+  },
+  "swift": "BraxMeter(level: 8, label: \"Quota\")",
+  "compose": "BraxMeter(level = 8, label = \"Quota\")"
+ },
+ {
+  "name": "Alert",
+  "id": "30:80",
+  "web_import": "@/components/ui/alert",
+  "web": "<Alert tone=\"error\" title=\"Blocked: auth failed\" action={<Button size=\"sm\" variant=\"outline\">Retry</Button>}>...</Alert>",
+  "props": {
+   "Tone": "tone: info|success|warning|error",
+   "Title": "title",
+   "Body": "children",
+   "Show action": "action"
+  },
+  "swift": "BraxAlert(.error, title: \"Blocked\", message: \"...\")",
+  "compose": "BraxAlert(tone = Tone.Error, title = \"Blocked\", body = \"...\")"
+ },
+ {
+  "name": "Spinner",
+  "id": "30:90",
+  "web_import": "@/components/ui/spinner",
+  "web": "<Spinner size=\"md\" />",
+  "props": {
+   "Size": "size: sm|md|lg"
+  },
+  "swift": "ProgressView().controlSize(.small)",
+  "compose": "BraxSpinner(size = SpinnerSize.Medium)"
+ },
+ {
+  "name": "Skeleton",
+  "id": "30:94",
+  "web_import": "@/components/ui/skeleton",
+  "web": "<Skeleton className=\"h-3 w-60\" />",
+  "props": {
+   "Shape": "shape: line|block|circle"
+  },
+  "swift": "BraxSkeleton(.line)",
+  "compose": "BraxSkeleton(shape = SkeletonShape.Line)"
+ },
+ {
+  "name": "Empty State",
+  "id": "30:95",
+  "web_import": "@/components/empty-state",
+  "web": "<EmptyState icon={<GitBranch />} title=\"No tasks yet\" action={<Button variant=\"accent\">Write a goal</Button>}>...</EmptyState>",
+  "props": {
+   "Title": "title",
+   "Body": "children",
+   "Show action": "action",
+   "Icon": "icon"
+  },
+  "swift": "ContentUnavailableView(\"No tasks yet\", systemImage: \"arrow.triangle.branch\")",
+  "compose": "BraxEmptyState(title = \"No tasks yet\", body = \"...\")"
+ },
+ {
+  "name": "Avatar",
+  "id": "30:132",
+  "web_import": "@/components/ui/avatar",
+  "web": "<Avatar kind=\"agent\" size=\"md\" initials=\"BH\" />",
+  "props": {
+   "Kind": "kind: person|agent",
+   "Size": "size: sm|md"
+  },
+  "swift": "BraxAvatar(.agent, size: .medium)",
+  "compose": "BraxAvatar(kind = AvatarKind.Agent)"
+ },
+ {
+  "name": "Kbd",
+  "id": "30:133",
+  "web_import": "@/components/ui/kbd",
+  "web": "<Kbd>⌘K</Kbd>",
+  "props": {
+   "Key": "children"
+  },
+  "swift": "BraxKbd(\"⌘K\")",
+  "compose": "BraxKbd(text = \"⌘K\")"
+ },
+ {
+  "name": "Radio",
+  "id": "30:205",
+  "web_import": "@/components/ui/radio-group",
+  "web": "<RadioGroup value=\"codex\"><RadioGroupItem value=\"codex\">Codex implements</RadioGroupItem></RadioGroup>",
+  "props": {
+   "Selected": "value match",
+   "Label": "children"
+  },
+  "swift": "Picker(selection:) { ... }.pickerStyle(.radioGroup)",
+  "compose": "BraxRadio(selected = true, label = \"...\")"
+ },
+ {
+  "name": "Slider",
+  "id": "30:229",
+  "web_import": "@/components/ui/slider",
+  "web": "<Slider value={[2]} min={1} max={3} label=\"Max workers\" />",
+  "props": {
+   "Value": "value",
+   "Label": "label"
+  },
+  "swift": "Slider(value: $workers, in: 1...3)",
+  "compose": "BraxSlider(value = 2f, valueRange = 1f..3f)"
+ },
+ {
+  "name": "Command Palette",
+  "id": "31:58",
+  "web_import": "@/components/ui/command",
+  "web": "<CommandDialog><CommandInput /><CommandList>...</CommandList></CommandDialog>",
+  "props": {
+   "Query": "input value"
+  },
+  "swift": "BraxCommandPalette(isPresented: $open)",
+  "compose": "BraxCommandPalette(open = open, onDismiss = {})"
+ },
+ {
+  "name": "Sheet",
+  "id": "31:113",
+  "web_import": "@/components/ui/sheet",
+  "web": "<Sheet side=\"right\"><SheetContent title=\"Inspect\">...</SheetContent></Sheet>",
+  "props": {
+   "Title": "title"
+  },
+  "swift": ".inspector(isPresented: $show) { ... }",
+  "compose": "ModalDrawerSheet { ... }"
+ },
+ {
+  "name": "Disclosure",
+  "id": "32:31",
+  "web_import": "@/components/ui/collapsible",
+  "web": "<Collapsible title=\"Inspect\" meta=\"events · worktrees · logs\">...</Collapsible>",
+  "props": {
+   "State": "open",
+   "Title": "title",
+   "Meta": "meta"
+  },
+  "swift": "DisclosureGroup(\"Inspect\") { ... }",
+  "compose": "BraxDisclosure(title = \"Inspect\", expanded = open) { ... }"
+ },
+ {
+  "name": "Table Row",
+  "id": "32:77",
+  "web_import": "@/components/ui/table",
+  "web": "<TableRow data-state=\"selected\"><TableCell>...</TableCell></TableRow>",
+  "props": {
+   "Type": "header|default|hover(runtime)|selected"
+  },
+  "swift": "Table(rows) { TableColumn(...) }",
+  "compose": "BraxTableRow(cells = ..., selected = false)"
+ },
+ {
+  "name": "Table",
+  "id": "32:78",
+  "web_import": "@/components/ui/table",
+  "web": "<Table><TableHeader>...</TableHeader><TableBody>...</TableBody></Table>",
+  "props": {},
+  "swift": "Table(rows) { ... }",
+  "compose": "BraxTable(rows = rows)"
+ }
+]

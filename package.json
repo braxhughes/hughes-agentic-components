@@ -1,0 +1,16 @@
+{
+  "name": "@brax/design-system",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Brax Design System tokens: CSS variables, Tailwind v4 theme, Motion timing, SwiftUI and Compose. Source of truth: Figma file DrhKpTvm61wOCmS26pJDN4.",
+  "type": "module",
+  "exports": {
+    "./css/brax.css": "./css/brax.css",
+    "./css/tailwind.css": "./css/tailwind.css",
+    "./js/tokens": "./js/tokens.ts",
+    "./tokens/brax.tokens.json": "./tokens/brax.tokens.json",
+    "./figma/figma-map.json": "./figma/figma-map.json"
+  },
+  "files": ["css", "js", "tokens", "figma", "swift", "android", "docs", "README.md"],
+  "scripts": { "build": "python3 scripts/build.py" }
+}
