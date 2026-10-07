@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button (md, sm, icon)",
+  "description": "Brax Design System: Button (md, sm, icon). Matches the Figma component of the same name.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/button.tsx",
+      "content": "import * as React from \"react\"\nimport { Button as ButtonPrimitive } from \"@base-ui/react/button\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn, disabledLook, focusRing, pressable } from \"@/lib/utils\"\n\n// Figma: Button (md), Button · Small (sm), Icon Button (icon).\n// Style -> variant. State is runtime (hover, active, focus-visible, disabled).\nconst buttonVariants = cva(\n  [\n    \"group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap select-none\",\n    \"[&_svg]:pointer-events-none [&_svg]:shrink-0\",\n    focusRing,\n    pressable,\n    disabledLook,\n  ],\n  {\n    variants: {\n      variant: {\n        primary: \"bg-primary text-primary-foreground hover:opacity-(--opacity-hover)\",\n        accent: \"bg-accent text-accent-foreground hover:opacity-(--opacity-hover)\",\n        secondary: \"bg-secondary text-secondary-foreground hover:opacity-(--opacity-hover)\",\n        outline: \"border-(length:--border-hairline) border-border bg-transparent text-foreground hover:bg-muted\",\n        ghost: \"bg-transparent text-foreground hover:bg-muted\",\n        destructive: \"bg-destructive text-primary-foreground hover:opacity-(--opacity-hover)\",\n      },\n      size: {\n        md: \"gap-brax-2 rounded-control-lg px-brax-4 py-brax-3 type-label-base [&_svg]:size-(--icon-md)\",\n        sm: \"gap-brax-1 rounded-control px-brax-3 py-brax-2 type-label-small [&_svg]:size-(--icon-sm)\",\n        icon: \"rounded-control-lg p-brax-2 [&_svg]:size-(--icon-md)\",\n      },\n    },\n    defaultVariants: { variant: \"primary\", size: \"md\" },\n  }\n)\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    /** Leading icon (Figma: Show icon + Icon). */\n    icon?: React.ReactNode\n  }\n\nfunction Button({ className, variant, size, icon, children, ...props }: ButtonProps) {\n  return (\n    <ButtonPrimitive\n      data-slot=\"button\"\n      data-variant={variant ?? \"primary\"}\n      className={cn(buttonVariants({ variant, size }), className)}\n      {...props}\n    >\n      {icon}\n      {children}\n    </ButtonPrimitive>\n  )\n}\n\nexport { Button, buttonVariants, type ButtonProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

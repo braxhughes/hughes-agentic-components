@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "title": "Field",
+  "description": "Brax Design System: Field. Matches the Figma component of the same name.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/ui/field.tsx",
+      "content": "import * as React from \"react\"\nimport { Field as FieldPrimitive } from \"@base-ui/react/field\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Label + control + hint, used by Input, Textarea, Select and Slider (Figma: the Label text layer).\n// Errors always get a text hint, never just a red border.\ntype FieldProps = Omit<FieldPrimitive.Root.Props, \"children\"> & {\n  label?: React.ReactNode\n  /** Helper text under the control. */\n  description?: React.ReactNode\n  /** Error text. Marks the field invalid when set. */\n  error?: React.ReactNode\n  children: React.ReactNode\n}\n\nfunction Field({ label, description, error, invalid, className, children, ...props }: FieldProps) {\n  return (\n    <FieldPrimitive.Root\n      data-slot=\"field\"\n      invalid={invalid ?? Boolean(error)}\n      className={cn(\"flex w-full flex-col gap-brax-2 data-disabled:opacity-(--opacity-muted)\", className)}\n      {...props}\n    >\n      {label && <FieldLabel>{label}</FieldLabel>}\n      {children}\n      {description && !error && <FieldDescription>{description}</FieldDescription>}\n      {error && <FieldError match>{error}</FieldError>}\n    </FieldPrimitive.Root>\n  )\n}\n\nfunction FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {\n  return <FieldPrimitive.Label data-slot=\"field-label\" className={cn(\"text-foreground type-label-small\", className)} {...props} />\n}\n\nfunction FieldDescription({ className, ...props }: FieldPrimitive.Description.Props) {\n  return (\n    <FieldPrimitive.Description\n      data-slot=\"field-description\"\n      className={cn(\"text-muted-foreground type-body-small\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction FieldError({ className, ...props }: FieldPrimitive.Error.Props) {\n  return <FieldPrimitive.Error data-slot=\"field-error\" className={cn(\"text-destructive-text type-body-small\", className)} {...props} />\n}\n\n/** Shared control look: Input, Textarea and Select trigger. */\nconst fieldControl = [\n  \"w-full rounded-control-lg border-(length:--border-hairline) border-input bg-card px-brax-3 py-brax-2 text-foreground type-body-small\",\n  \"placeholder:text-muted-foreground transition-[border-color,outline-color] duration-(--duration-fast) ease-standard\",\n  \"outline-none focus:outline-(length:--border-focus) focus:-outline-offset-1 focus:outline-ring focus:outline-solid\",\n  \"aria-invalid:border-destructive data-invalid:border-destructive\",\n  \"disabled:cursor-not-allowed disabled:bg-muted data-disabled:cursor-not-allowed data-disabled:bg-muted\",\n].join(\" \")\n\nexport { Field, FieldLabel, FieldDescription, FieldError, fieldControl, type FieldProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

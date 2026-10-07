@@ -346,6 +346,27 @@
   --elevation-overlay-blur: 48px;
 }
 
+/* Figma text styles as classes (Tailwind users get the same as type-* utilities). */
+.brax-type-display-large { font-family: var(--font-display); font-size: var(--text-3xl); line-height: 40px; font-weight: 800; letter-spacing: -1px; }
+.brax-type-heading-h1 { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 34px; font-weight: 700; letter-spacing: -0.6px; }
+.brax-type-heading-h2 { font-family: var(--font-display); font-size: var(--text-xl); line-height: 28px; font-weight: 700; letter-spacing: -0.4px; }
+.brax-type-heading-h3 { font-family: var(--font-display); font-size: var(--text-lg); line-height: 24px; font-weight: 600; letter-spacing: -0.2px; }
+.brax-type-body-base { font-family: var(--font-sans); font-size: var(--text-base); line-height: 22px; font-weight: 500; letter-spacing: 0px; }
+.brax-type-body-strong { font-family: var(--font-sans); font-size: var(--text-base); line-height: 22px; font-weight: 600; letter-spacing: 0px; }
+.brax-type-body-small { font-family: var(--font-sans); font-size: var(--text-sm); line-height: 20px; font-weight: 500; letter-spacing: 0px; }
+.brax-type-label-base { font-family: var(--font-sans); font-size: var(--text-sm); line-height: 16px; font-weight: 600; letter-spacing: 0px; }
+.brax-type-label-small { font-family: var(--font-sans); font-size: var(--text-xs); line-height: 16px; font-weight: 600; letter-spacing: 0.1px; }
+.brax-type-label-mono { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; }
+.brax-type-code-base { font-family: var(--font-mono); font-size: var(--text-sm); line-height: 20px; font-weight: 500; letter-spacing: 0px; }
+
+/* Shadows from the Figma effect styles. Re-declared where data-expression is set, since they read expression variables. */
+:root, [data-expression] {
+  --shadow-subtle: 0px 1px 2px 0px rgb(0 0 0 / 0.06);
+  --shadow-raised: 0px var(--elevation-raised-y) var(--elevation-raised-blur) -1px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(0 0 0 / 0.05);
+  --shadow-overlay: 0px var(--elevation-overlay-y) var(--elevation-overlay-blur) -8px rgb(0 0 0 / 0.18), 0px 4px 8px -2px rgb(0 0 0 / 0.06);
+  --shadow-press: inset 0px var(--press-inset-y) var(--press-inset-blur) 0px rgb(0 0 0 / 0.22);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { --duration-instant: 0ms; --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; --press-scale: 1; --hover-lift-y: 0px; }
 }

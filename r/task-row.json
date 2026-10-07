@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-row",
+  "title": "Task Row",
+  "description": "Brax Design System: Task Row. Matches the Figma component of the same name.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@brax/status-badge",
+    "@brax/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/brax/components/task-row.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\nimport { StatusBadge, type TaskState } from \"@/components/status-badge\"\n\n// Figma: Task Row. Title (Body/Strong), meta line in mono, status badge on the right.\n// Pass onClick (or render it inside a link) to make it interactive.\ntype TaskRowProps = Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  title: React.ReactNode\n  meta?: React.ReactNode\n  state: TaskState\n  selected?: boolean\n}\n\nfunction TaskRow({ title, meta, state, selected, className, onClick, ...props }: TaskRowProps) {\n  const interactive = Boolean(onClick)\n  return (\n    <div\n      data-slot=\"task-row\"\n      data-selected={selected || undefined}\n      role={interactive ? \"button\" : undefined}\n      tabIndex={interactive ? 0 : undefined}\n      aria-pressed={interactive ? Boolean(selected) : undefined}\n      onClick={onClick}\n      onKeyDown={interactive ? (e) => (e.key === \"Enter\" || e.key === \" \") && (e.preventDefault(), e.currentTarget.click()) : undefined}\n      className={cn(\n        \"flex items-center gap-brax-4 rounded-container border-(length:--border-hairline) border-border bg-card px-brax-4 py-brax-3\",\n        \"transition-colors duration-(--duration-fast) ease-standard\",\n        interactive && \"cursor-default hover:bg-muted\",\n        selected && \"border-(length:--border-strong) border-ring hover:bg-card\",\n        focusRing,\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-1 flex-col gap-brax-1\">\n        <div className=\"truncate text-foreground type-body-strong\">{title}</div>\n        {meta && <div className=\"truncate text-muted-foreground type-code-base\">{meta}</div>}\n      </div>\n      <StatusBadge state={state} />\n    </div>\n  )\n}\n\nexport { TaskRow, type TaskRowProps }\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -74,6 +74,32 @@ def hex_to_css(h):
     return h
 
 
+# ---------------------------------------------------------------- Effects (Figma effect styles)
+EFFECTS = json.load(open(os.path.join(ROOT, 'tokens', 'effects.json')))['styles']
+
+def shadow_css(name):
+    parts = []
+    for e in EFFECTS[name]:
+        b = e.get('bind', {})
+        y = f"var(--{b['y']})" if 'y' in b else f"{e['y']:g}px"
+        blur = f"var(--{b['blur']})" if 'blur' in b else f"{e['blur']:g}px"
+        r, g, bl, a = e['rgba']
+        parts.append(f"{'inset ' if e['type'] == 'inner' else ''}{e['x']:g}px {y} {blur} {e['spread']:g}px rgb({r} {g} {bl} / {a:g})")
+    return ', '.join(parts)
+
+TEXT_STYLES = json.load(open(os.path.join(ROOT, 'tokens', 'text-styles.json')))['styles']
+
+def type_decls(t):
+    size = f"var(--text-{t['size']})" if 'size' in t else f"{t['sizePx']}px"
+    d = [f"font-family: var(--font-{t['family']})", f"font-size: {size}", f"line-height: {t['lineHeight']}px",
+         f"font-weight: {t['weight']}", f"letter-spacing: {t['letterSpacing']:g}px"]
+    if t.get('uppercase'): d.append('text-transform: uppercase')
+    return d
+
+def shadow_block():
+    return [f"  --shadow-{n}: {shadow_css(n)};" for n in EFFECTS]
+
+
 # ---------------------------------------------------------------- CSS
 def build_css():
     L = [f'/* {HEADER} */', '/* Brax Design System tokens. Import once at the app root. */', '']
@@ -111,6 +137,11 @@ def build_css():
     for col, attr in (('Spacing', 'density'), ('Motion', 'motion'), ('Expression', 'expression')):
         for mode in MODES[col][1:]:
             L += ['', f'[data-{attr}="{mode.lower()}"] {{'] + [f"  --{r['css']}: {css_val(r, r['values'][mode])};" for r in rows(col)] + ['}']
+    L += ['', '/* Figma text styles as classes (Tailwind users get the same as type-* utilities). */']
+    for n, t in TEXT_STYLES.items():
+        L.append(f'.brax-type-{n} {{ ' + '; '.join(type_decls(t)) + '; }')
+    L += ['', '/* Shadows from the Figma effect styles. Re-declared where data-expression is set, since they read expression variables. */',
+          ':root, [data-expression] {'] + shadow_block() + ['}']
     L += ['', '@media (prefers-reduced-motion: reduce) {', '  :root { --duration-instant: 0ms; --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; --press-scale: 1; --hover-lift-y: 0px; }', '}', '']
     out('css/brax.css', '\n'.join(L))
 
@@ -127,6 +158,9 @@ def build_tailwind():
         L.append(f"  --color-{r['css']}: var(--{r['css']});")
     for r in rows('Spacing'):
         L.append(f"  --spacing-brax-{r['name'].split('/')[1]}: var(--{r['css']});")
+    for n in EFFECTS:
+        key = 'inset-shadow' if EFFECTS[n][0]['type'] == 'inner' else 'shadow'
+        L.append(f"  --{key}-brax-{n}: var(--shadow-{n});")
     L += ['}', '', '@theme {']
     for r in rows('Radius'):
         L.append(f"  --{r['css']}: {css_val(r, r['values']['Value'])};")
@@ -138,7 +172,10 @@ def build_tailwind():
     for r in rows('Dimension'):
         if r['name'].startswith('breakpoint/'):
             L.append(f"  --{r['css']}: {r['values']['Value']:g}px;")
-    L += ['}', '']
+    L += ['}', '', '/* Figma text styles as utilities: type-label-mono, type-body-small, type-heading-h3... */']
+    for n, t in TEXT_STYLES.items():
+        L += [f'@utility type-{n} {{'] + [f'  {d};' for d in type_decls(t)] + ['}']
+    L += ['']
     out('css/tailwind.css', '\n'.join(L))
 
 

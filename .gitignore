@@ -6,3 +6,4 @@ node_modules/
 build/
 android/build/
 local.properties
+site/dist/

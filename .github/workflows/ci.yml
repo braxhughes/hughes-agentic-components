@@ -35,6 +35,35 @@ jobs:
           npx tsc -p .
           node --input-type=module -e 'import { motionPrecise } from "@brax/design-system/js/tokens"; if (motionPrecise.duration.fast !== 0.14) process.exit(1)'
 
+  components:
+    name: Components (registry builds, installs with shadcn, gallery renders)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: "22", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Typecheck registry and gallery
+        run: npx tsc -p .
+      - name: Built registry files match the sources
+        run: |
+          npx shadcn build registry.json -o r
+          git diff --exit-code -- r registry.json
+          test -z "$(git status --porcelain -- r)"
+      - name: Install every component into a fresh project and build it
+        run: ./site/scripts/consumer-test.sh "$RUNNER_TEMP/consumer"
+      - name: Render the gallery in Chromium (fails on any page error)
+        run: |
+          npx vite build --config site/vite.config.ts
+          npx playwright-core install chromium
+          OVERLAYS=light node site/scripts/shoot.mjs "$RUNNER_TEMP/shots" theme=light theme=dark "theme=light&accent=racing-green&density=compact&expression=expressive"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gallery-screenshots
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
+
   swift:
     name: SwiftUI (macOS + iOS)
     runs-on: macos-latest
