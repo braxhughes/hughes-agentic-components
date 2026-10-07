@@ -93,7 +93,7 @@ function ModeBar() {
     </label>
   )
   return (
-    <div className="sticky top-0 z-40 flex flex-wrap items-center gap-brax-4 border-b-(length:--border-hairline) border-border bg-background/90 px-brax-6 py-brax-3 backdrop-blur">
+    <div className="sticky top-[env(safe-area-inset-top,0px)] z-40 flex flex-wrap items-center gap-brax-4 border-b-(length:--border-hairline) border-border bg-background/90 px-brax-6 py-brax-3 backdrop-blur">
       <span className="text-foreground type-heading-h3">Brax Design System</span>
       {opt("theme", ["light", "dark"])}
       {opt("accent", ["orange", "canary", "racing-green", "baby-blue"])}
