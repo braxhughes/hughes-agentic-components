@@ -306,9 +306,9 @@ def build_kotlin():
           '        LocalSpace provides if (density == BraxDensity.Compact) braxCompactSpace else braxComfortableSpace,',
           '        LocalMotion provides if (motion == BraxMotionPersonality.Fluid) braxFluidMotion else braxPreciseMotion,',
           '        LocalExpression provides if (expression == BraxExpressionLevel.Expressive) braxExpressiveExpression else braxTactileExpression,', '        LocalAccent provides BraxAccentPalettes.of(accent),', '        content = content,', '    )', '}', '']
-    out('android/BraxTheme.kt', '\n'.join(L))
+    out('android/src/main/kotlin/dev/brax/design/BraxTheme.kt', '\n'.join(L))
 
 
 if __name__ == '__main__':
     build_css(); build_tailwind(); build_ts(); build_dtcg(); build_swift(); build_kotlin()
-    print(f'built from {len(ROWS)} tokens: css/brax.css css/tailwind.css js/tokens.ts tokens/brax.tokens.json swift/BraxTokens.swift android/BraxTheme.kt')
+    print(f'built from {len(ROWS)} tokens: css/brax.css css/tailwind.css js/tokens.ts tokens/brax.tokens.json swift/BraxTokens.swift android/.../BraxTheme.kt')
