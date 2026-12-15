@@ -2,11 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-group",
   "title": "Segmented Control",
-  "description": "Brax Design System: Segmented Control. Matches the Figma component of the same name.",
+  "description": "Use as a segmented control: a compact choice between two to four options, such as Light / Dark / System.",
   "dependencies": [
     "@base-ui/react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -15,6 +16,15 @@
       "content": "import { Toggle as TogglePrimitive } from \"@base-ui/react/toggle\"\nimport { ToggleGroup as ToggleGroupPrimitive } from \"@base-ui/react/toggle-group\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\n\n// Figma: Segmented Control. Selected -> value. Single selection by default (type=\"single\").\ntype ToggleGroupProps = Omit<ToggleGroupPrimitive.Props, \"value\" | \"defaultValue\" | \"onValueChange\" | \"multiple\"> & {\n  type?: \"single\" | \"multiple\"\n  value?: string | string[]\n  defaultValue?: string | string[]\n  onValueChange?: (value: string | string[]) => void\n}\n\nconst toArray = (v?: string | string[]) => (v === undefined ? undefined : Array.isArray(v) ? v : [v])\n\nfunction ToggleGroup({ type = \"single\", value, defaultValue, onValueChange, className, ...props }: ToggleGroupProps) {\n  return (\n    <ToggleGroupPrimitive\n      data-slot=\"toggle-group\"\n      multiple={type === \"multiple\"}\n      value={toArray(value)}\n      defaultValue={toArray(defaultValue)}\n      onValueChange={(next) => onValueChange?.(type === \"multiple\" ? next : (next[0] ?? \"\"))}\n      className={cn(\"inline-flex w-fit items-center gap-brax-half rounded-control-lg bg-muted p-brax-half\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction ToggleGroupItem({ className, ...props }: TogglePrimitive.Props) {\n  return (\n    <TogglePrimitive\n      data-slot=\"toggle-group-item\"\n      className={cn(\n        \"inline-flex items-center gap-brax-1 rounded-control px-brax-3 py-brax-1 whitespace-nowrap text-muted-foreground select-none type-label-small [&_svg]:size-(--icon-sm) [&_svg]:shrink-0\",\n        \"transition-[background-color,color,box-shadow] duration-(--duration-fast) ease-standard hover:text-foreground\",\n        \"data-pressed:bg-card data-pressed:text-foreground data-pressed:shadow-brax-subtle\",\n        \"data-disabled:pointer-events-none data-disabled:opacity-(--opacity-disabled)\",\n        focusRing,\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { ToggleGroup, ToggleGroupItem, type ToggleGroupProps }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/toggle-group.md",
+    "figma": [
+      "Segmented Control"
+    ]
+  },
+  "categories": [
+    "forms"
   ],
   "type": "registry:ui"
 }

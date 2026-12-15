@@ -2,11 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "textarea",
   "title": "Textarea",
-  "description": "Brax Design System: Textarea. Matches the Figma component of the same name.",
+  "description": "Use for multi-line text entry such as a brief or a comment. Wrap it in Field.",
   "dependencies": [
     "@base-ui/react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/field",
     "@brax/utils"
   ],
@@ -16,6 +17,15 @@
       "content": "import * as React from \"react\"\nimport { Field as FieldPrimitive } from \"@base-ui/react/field\"\n\nimport { cn } from \"@/lib/utils\"\nimport { fieldControl } from \"@/components/ui/field\"\n\n// Figma: Textarea. Wrap in <Field label=\"Brief\">.\nfunction Textarea({ className, rows = 4, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <FieldPrimitive.Control\n      data-slot=\"textarea\"\n      render={<textarea rows={rows} />}\n      className={cn(fieldControl, \"min-h-24 resize-y\", className)}\n      {...(props as FieldPrimitive.Control.Props)}\n    />\n  )\n}\n\nexport { Textarea }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/textarea.md",
+    "figma": [
+      "Textarea"
+    ]
+  },
+  "categories": [
+    "forms"
   ],
   "type": "registry:ui"
 }

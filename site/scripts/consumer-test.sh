@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Installs every registry item into a fresh Vite + React project the way a real project would
-# (shadcn add @brax/<name>), adds the packed token package, then typechecks and builds the gallery there.
+# Installs every registry item into a fresh Vite + React project the way a real project would:
+# the project starts with shadcn's default theme CSS and no Brax imports, then `shadcn add @brax/...`
+# must bring the tokens, fonts and components by itself. Then it typechecks, builds the gallery there
+# and compares it pixel by pixel with the reference gallery (site/dist).
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -11,8 +13,6 @@ mkdir -p "$WORK"
 trap 'rc=$?; [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error::consumer-test failed (exit $rc) at line $LINENO: $BASH_COMMAND"' ERR
 
 cd "$REPO"
-npm pack --pack-destination "$WORK" >/dev/null
-TGZ="$(ls "$WORK"/brax-design-system-*.tgz)"
 
 python3 -m http.server "$PORT" --directory "$REPO/r" >/dev/null 2>&1 &
 SERVER=$!
@@ -26,7 +26,7 @@ cat > package.json <<'EOF'
 EOF
 cat > tsconfig.json <<'EOF'
 { "compilerOptions": { "target": "ES2022", "lib": ["DOM", "DOM.Iterable", "ES2022"], "jsx": "react-jsx", "module": "ESNext",
-  "moduleResolution": "bundler", "strict": true, "noEmit": true, "skipLibCheck": true, "types": [], "paths": { "@/*": ["./src/*"] } },
+  "moduleResolution": "bundler", "resolveJsonModule": true, "strict": true, "noEmit": true, "skipLibCheck": true, "types": [], "paths": { "@/*": ["./src/*"] } },
   "include": ["src"] }
 EOF
 cat > components.json <<EOF
@@ -41,11 +41,7 @@ cat > components.json <<EOF
   "registries": { "@brax": "http://localhost:$PORT/{name}.json" }
 }
 EOF
-cat > src/index.css <<'EOF'
-@import "tailwindcss";
-@import "@brax/design-system/css/brax.css";
-@import "@brax/design-system/css/tailwind.css";
-EOF
+cp "$REPO/site/scripts/stock-shadcn.css" src/index.css
 printf 'declare module "*.css"\n' > src/env.d.ts
 cat > vite.config.ts <<'EOF'
 import { fileURLToPath } from "node:url"
@@ -56,7 +52,7 @@ export default defineConfig({ plugins: [react(), tailwindcss()], resolve: { alia
 EOF
 printf '<!doctype html><html><head><meta charset="utf-8"></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>\n' > index.html
 
-npm i --no-audit --no-fund react@19 react-dom@19 @types/react@19 @types/react-dom@19 typescript vite@8 @vitejs/plugin-react@6 tailwindcss@4 @tailwindcss/vite@4 "$TGZ" >/dev/null
+npm i --no-audit --no-fund react@19 react-dom@19 @types/react@19 @types/react-dom@19 typescript vite@8 @vitejs/plugin-react@6 tailwindcss@4 @tailwindcss/vite@4 "shadcn@$(node -p 'require(process.argv[1]).devDependencies.shadcn' "$REPO/package.json")" >/dev/null
 
 NAMES=$(node -e 'console.log(require(process.argv[1]).items.map(i => "@brax/" + i.name).join(" "))' "$REPO/registry.json")
 # shellcheck disable=SC2086
@@ -73,9 +69,13 @@ for f in $(cd "$REPO/registry/brax" && find ui components lib -type f); do
 done
 
 sed 's#import "./app.css"#import "./index.css"#' "$REPO/site/main.tsx" > src/main.tsx
+cp "$REPO/site/catalog.json" src/catalog.json
 npx tsc -p .
 npx vite build
-for cls in type-label-mono shadow-brax-overlay inset-shadow-brax-press rounded-control-lg; do
+for cls in type-label-mono shadow-brax-overlay inset-shadow-brax-press rounded-control-lg accent-fill-light; do
   grep -q "$cls" dist/assets/*.css || { echo "Missing $cls in built CSS"; exit 1; }
 done
+for f in .claude/skills/brax-ui/SKILL.md .agents/skills/brax-ui/SKILL.md; do test -s "$f" || { echo "Missing $f"; exit 1; }; done
+# The installed project must look like the reference gallery in every mode.
+cd "$REPO" && node site/scripts/compare.mjs site/dist "$APP/dist"
 echo "consumer test passed: $(echo $NAMES | wc -w) items installed, typechecked and built"

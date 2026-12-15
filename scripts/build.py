@@ -62,7 +62,11 @@ def css_val(r, v):
             return f'{v:g}'
         return f'{v:g}px'
     if r['type'] == 'S' and r['col'] == 'Typography':
-        fallback = {'Geist': "'Geist', 'Inter', system-ui, sans-serif", 'Inter': "'Inter', system-ui, sans-serif", 'Geist Mono': "'Geist Mono', ui-monospace, Menlo, monospace"}
+        # Each family is followed by its Fontsource variable name ("Inter Variable"), which is what
+        # @fontsource-variable/* registers, so the registry's brax-tokens item works without @font-face.
+        fallback = {'Geist': "'Geist', 'Geist Variable', 'Inter', 'Inter Variable', system-ui, sans-serif",
+                    'Inter': "'Inter', 'Inter Variable', system-ui, sans-serif",
+                    'Geist Mono': "'Geist Mono', 'Geist Mono Variable', ui-monospace, Menlo, monospace"}
         return fallback.get(v, v)
     return css_ref(v)
 

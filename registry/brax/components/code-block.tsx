@@ -52,7 +52,7 @@ function CodeBlock({ code, file, lineNumbers = true, className, ...props }: Code
       {...props}
     >
       <BlockHeader file={file} text={code} />
-      <pre className="overflow-x-auto p-brax-3">
+      <pre tabIndex={0} aria-label={typeof file === "string" ? `Code from ${file}` : "Code"} className={cn("overflow-x-auto p-brax-3", focusRing)}>
         <code className="flex flex-col gap-brax-half type-code-base">
           {lines.map((l, i) => (
             <span key={i} className="flex gap-brax-4 whitespace-pre">

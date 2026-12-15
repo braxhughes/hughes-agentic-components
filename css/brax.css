@@ -78,9 +78,9 @@
   --text-xl: 22px;
   --text-2xl: 28px;
   --text-3xl: 36px;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
-  --font-display: 'Geist', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Variable', ui-monospace, Menlo, monospace;
+  --font-display: 'Geist', 'Geist Variable', 'Inter', 'Inter Variable', system-ui, sans-serif;
   --icon-xs: 12px;
   --icon-sm: 14px;
   --icon-md: 16px;

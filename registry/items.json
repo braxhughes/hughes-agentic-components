@@ -1,0 +1,868 @@
+{
+  "$comment": "Hand-edited source for registry.json. Edit this file, then run: node scripts/registry.mjs (CI checks registry.json, llms.txt and docs/components match).",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Brax cn + shared class helpers",
+      "description": "cn() helper that merges Brax theme classes correctly, plus shared class helpers (focusRing, pressable, disabledLook, popupMotion, scrim). Installed automatically with every component.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Use for a blocking yes/no confirmation before an action that is hard to undo (merge, delete, publish). One prop call: title, description, confirm label, trigger. For non-blocking content panels use Sheet.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/button",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "notes": [
+        "Keep the confirm label a verb that names the action (Merge, Delete).",
+        "Use variant=\"destructive\" on the confirm only for data loss."
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Use for an inline message inside a page or panel: info, success, warning or error, with an optional action button. For a short-lived notice use toast(); for a page-level empty view use EmptyState.",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "notes": [
+        "tone is info|success|warning|error.",
+        "Put a retry or fix action in the action prop, not in the body text."
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Use to show who did something: a person (initials) or an agent (robot mark), in sm or md size.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "notes": [
+        "kind=\"agent\" for any AI worker, kind=\"person\" with initials for humans."
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Use for a short label or count with a tone (neutral, accent, success, warning, destructive, info, outline). For task lifecycle states use StatusBadge instead.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "notes": [
+        "Keep the label to one or two words."
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Use to show where the current view sits in a hierarchy, from an array of labels. The last item is the current page.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button (md, sm, icon)",
+      "description": "Use for every clickable action. Variants primary, accent, secondary, outline, ghost, destructive; sizes md, sm and icon; optional leading icon prop. Built on Base UI Button.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
+      ],
+      "notes": [
+        "One accent or primary button per view: the main action.",
+        "size=\"icon\" needs aria-label.",
+        "Do not restyle with raw colors; pick a variant."
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Use to group related content on a surface: CardTitle plus CardContent. For a card that asks the user to decide something use DecisionCard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "layout"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Use for an on/off choice in a form or list, including the indeterminate state. The label is the children. For a setting that takes effect immediately use Switch.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Disclosure",
+      "description": "Use for a disclosure section with a title and meta line that opens to show details such as logs or events.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "layout"
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "Use for a keyboard command palette (Cmd+K): a searchable list of actions grouped by heading, with shortcuts. Built on cmdk: CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem.",
+      "dependencies": [
+        "@base-ui/react",
+        "cmdk",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/kbd",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "notes": [
+        "Bind Cmd+K to open it and show the shortcut with Kbd."
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Menu + Menu Item",
+      "description": "Use for a menu of actions on a trigger button: items with icons, shortcuts, separators and a destructive variant.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "notes": [
+        "Put destructive items last, after a separator."
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Use to wrap any form control with a label, description and error message so they are linked for accessibility. Input, Textarea and Select expect to sit inside a Field.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ],
+      "notes": [
+        "Pass the error string to error; the control is marked invalid automatically."
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Use for single-line text entry. Wrap it in Field for the label and error.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/field",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Use to show a keyboard key or shortcut such as Cmd+K inline in text, menus or buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data-display"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress Bar",
+      "description": "Use for a determinate progress bar from 0 to 100 with a label, such as checks passed. For an unknown duration use Spinner; for a quota level use Meter.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Use to pick exactly one option from a short visible list. For a compact choice of two to four options use ToggleGroup; for long lists use Select.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Use to pick one option from a list that is too long to show inline. Wrap in Field. Parts: Select, SelectTrigger, SelectContent, SelectItem.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/field",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Use for a side panel that slides over the page for inspecting or editing without leaving the view. Not for confirmations; use AlertDialog.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlays"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar Item",
+      "description": "Use for the app's left navigation: groups with a label and menu buttons that show an icon, an active state and an optional count.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Use as a loading placeholder in the shape of the content that is coming: line, block or circle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Use to pick a number in a small range with a label and live value, such as max workers.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Use for a short wait of unknown length, in sm, md or lg. Prefer Skeleton when the layout of the coming content is known.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Use for a setting that takes effect as soon as it is flipped. For a choice submitted with a form use Checkbox.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table + Table Row",
+      "description": "Use for rows of structured data with a header. TableCell has a mono option for IDs, SHAs and numbers; rows support data-state=\"selected\".",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "notes": [
+        "Use mono cells for hashes, counts and IDs."
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs + Tab",
+      "description": "Use to switch between views of the same object without leaving the page. Parts: Tabs, TabsList, TabsTrigger, TabsContent.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Use for multi-line text entry such as a brief or a comment. Wrap it in Field.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/field",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Use for a short, non-blocking notice after an action: call toast({ tone, title, body }) and render <Toaster /> once at the app root. Tones neutral, success, error, warning.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "notes": [
+        "Render <Toaster /> once near the root.",
+        "Keep the title under six words."
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Use as a segmented control: a compact choice between two to four options, such as Light / Dark / System.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Use to label an icon-only control or show its shortcut on hover and focus. Wrap the app in TooltipProvider. Not for essential information.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlays"
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "Use to show a file or snippet: filename header, numbered lines and a copy button, in Geist Mono. No syntax colors by design.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/code-block.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "agent-ui"
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:component",
+      "title": "Composer",
+      "description": "Use for the chat input where a person messages an agent. Grows to 8 lines then scrolls; Enter sends, Shift+Enter adds a line; has a sending state.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/button",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/composer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "agent-ui"
+      ]
+    },
+    {
+      "name": "decision-card",
+      "type": "registry:component",
+      "title": "Decision Card",
+      "description": "Use when an agent needs a human decision: what is being asked, the evidence, two to four options with one recommended, and a confirm button.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@brax/button",
+        "@brax/status-badge",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/decision-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "agent-ui"
+      ],
+      "notes": [
+        "Always set recommended to the safest option."
+      ]
+    },
+    {
+      "name": "diff-block",
+      "type": "registry:component",
+      "title": "Diff Block",
+      "description": "Use to show a unified diff with added and removed lines colored and a filename header.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/code-block",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/diff-block.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "agent-ui"
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "Use when a view has no content yet: icon, title, one line of guidance and one action.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/empty-state.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "notes": [
+        "Give exactly one next action."
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:component",
+      "title": "Message",
+      "description": "Use for one chat message from you, the manager agent or the system. Plain text only.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/message.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "agent-ui"
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:component",
+      "title": "Meter",
+      "description": "Use to show a level out of 10 as segments, such as quota or load. Segments fill with the accent color and turn warning when full.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/meter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "data-display"
+      ]
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:component",
+      "title": "Status Badge",
+      "description": "Use for the lifecycle state of a task or agent run: queued, working, checking, in-review, needs-you, done, failed, cancelled.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/status-badge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "agent-ui"
+      ],
+      "notes": [
+        "Use these exact states; do not invent new ones."
+      ]
+    },
+    {
+      "name": "task-row",
+      "type": "registry:component",
+      "title": "Task Row",
+      "description": "Use for one task in a list: title, meta line (branch, worker, SHA) and a StatusBadge, with selected and hover states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@brax/status-badge",
+        "@brax/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/components/task-row.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "agent-ui"
+      ]
+    }
+  ]
+}

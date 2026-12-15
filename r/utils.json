@@ -2,10 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "utils",
   "title": "Brax cn + shared class helpers",
-  "description": "cn() that understands Brax theme classes, plus focusRing, pressable, disabledLook, popupMotion and scrim.",
+  "description": "cn() helper that merges Brax theme classes correctly, plus shared class helpers (focusRing, pressable, disabledLook, popupMotion, scrim). Installed automatically with every component.",
   "dependencies": [
     "clsx",
     "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "@brax/tokens"
   ],
   "files": [
     {
@@ -13,6 +16,12 @@
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { extendTailwindMerge } from \"tailwind-merge\"\n\n// tailwind-merge needs to know the Brax theme keys, or it can't dedupe\n// classes like p-brax-4 / p-brax-3 when a className overrides a default.\nconst twMerge = extendTailwindMerge<\"brax-type\">({\n  extend: {\n    theme: {\n      spacing: [\"brax-0\", \"brax-half\", \"brax-1\", \"brax-2\", \"brax-3\", \"brax-4\", \"brax-5\", \"brax-6\", \"brax-7\", \"brax-8\"],\n      radius: [\"xs\", \"control-sm\", \"control\", \"control-lg\", \"container\", \"container-lg\", \"container-xl\", \"full\"],\n      shadow: [\"brax-subtle\", \"brax-raised\", \"brax-overlay\"],\n      \"inset-shadow\": [\"brax-press\"],\n      ease: [\"standard\", \"emphasized\", \"exit\"],\n      font: [\"sans\", \"mono\", \"display\"],\n    },\n    classGroups: {\n      \"brax-type\": [\n        {\n          type: [\n            \"display-large\", \"heading-h1\", \"heading-h2\", \"heading-h3\",\n            \"body-base\", \"body-strong\", \"body-small\",\n            \"label-base\", \"label-small\", \"label-mono\", \"code-base\",\n          ],\n        },\n      ],\n    },\n  },\n})\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n\n/** 2px ring in the accent ring color, offset 2px (Figma: Focus = 2px outside stroke). */\nexport const focusRing =\n  \"outline-none focus-visible:outline-(length:--border-focus) focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid\"\n\n/** Tactile press: inset shadow + scale, both follow the Expression mode. */\nexport const pressable =\n  \"transition-[transform,opacity,background-color,box-shadow,color] duration-(--duration-fast) ease-standard active:not-disabled:not-data-disabled:scale-(--press-scale) active:not-disabled:not-data-disabled:inset-shadow-brax-press\"\n\n/** Disabled look shared by every control. */\nexport const disabledLook =\n  \"disabled:pointer-events-none disabled:opacity-(--opacity-disabled) data-disabled:pointer-events-none data-disabled:opacity-(--opacity-disabled)\"\n\n/** Enter/exit for floating popups (menus, selects, popovers). */\nexport const popupMotion =\n  \"origin-(--transform-origin) transition-[transform,opacity] duration-(--duration-fast) ease-standard data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0\"\n\n/** Dims the page behind modal surfaces (dialog, sheet, command palette). */\nexport const scrim =\n  \"fixed inset-0 z-50 bg-(--gray-950)/40 transition-opacity duration-(--duration-base) ease-standard data-starting-style:opacity-0 data-ending-style:opacity-0\"\n",
       "type": "registry:lib"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/utils.md"
+  },
+  "categories": [
+    "lib"
   ],
   "type": "registry:lib"
 }
