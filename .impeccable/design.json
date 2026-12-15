@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T23:51:53+00:00",
+  "title": "Design System: Brax Design System",
+  "extensions": {
+    "colorMeta": {
+      "signal-orange": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "#F3680F",
+        "tonalRamp": [
+          "oklch(15% 0.067 45.1)",
+          "oklch(26% 0.102 45.1)",
+          "oklch(37% 0.137 45.1)",
+          "oklch(48% 0.172 45.1)",
+          "oklch(60% 0.172 45.1)",
+          "oklch(72% 0.137 45.1)",
+          "oklch(84% 0.102 45.1)",
+          "oklch(95% 0.067 45.1)"
+        ]
+      },
+      "signal-orange-bright": {
+        "role": "primary",
+        "displayName": "Signal Orange Bright",
+        "canonical": "#FD7933",
+        "tonalRamp": [
+          "oklch(15% 0.063 45.2)",
+          "oklch(26% 0.096 45.2)",
+          "oklch(37% 0.130 45.2)",
+          "oklch(48% 0.163 45.2)",
+          "oklch(60% 0.163 45.2)",
+          "oklch(72% 0.130 45.2)",
+          "oklch(84% 0.096 45.2)",
+          "oklch(95% 0.063 45.2)"
+        ]
+      },
+      "signal-orange-deep": {
+        "role": "primary",
+        "displayName": "Signal Orange Deep",
+        "canonical": "#D25200",
+        "tonalRamp": [
+          "oklch(15% 0.062 43.3)",
+          "oklch(26% 0.095 43.3)",
+          "oklch(37% 0.128 43.3)",
+          "oklch(48% 0.160 43.3)",
+          "oklch(60% 0.160 43.3)",
+          "oklch(72% 0.128 43.3)",
+          "oklch(84% 0.095 43.3)",
+          "oklch(95% 0.062 43.3)"
+        ]
+      },
+      "canary": {
+        "role": "secondary",
+        "displayName": "Canary",
+        "canonical": "#F2C200",
+        "tonalRamp": [
+          "oklch(15% 0.060 90.6)",
+          "oklch(26% 0.091 90.6)",
+          "oklch(37% 0.123 90.6)",
+          "oklch(48% 0.154 90.6)",
+          "oklch(60% 0.154 90.6)",
+          "oklch(72% 0.123 90.6)",
+          "oklch(84% 0.091 90.6)",
+          "oklch(95% 0.060 90.6)"
+        ]
+      },
+      "racing-green": {
+        "role": "secondary",
+        "displayName": "Racing Green",
+        "canonical": "#0E4D2E",
+        "tonalRamp": [
+          "oklch(15% 0.029 156.5)",
+          "oklch(26% 0.044 156.5)",
+          "oklch(37% 0.059 156.5)",
+          "oklch(48% 0.074 156.5)",
+          "oklch(60% 0.074 156.5)",
+          "oklch(72% 0.059 156.5)",
+          "oklch(84% 0.044 156.5)",
+          "oklch(95% 0.029 156.5)"
+        ]
+      },
+      "baby-blue": {
+        "role": "secondary",
+        "displayName": "Baby Blue",
+        "canonical": "#4F9BE0",
+        "tonalRamp": [
+          "oklch(15% 0.045 248.2)",
+          "oklch(26% 0.068 248.2)",
+          "oklch(37% 0.092 248.2)",
+          "oklch(48% 0.116 248.2)",
+          "oklch(60% 0.116 248.2)",
+          "oklch(72% 0.092 248.2)",
+          "oklch(84% 0.068 248.2)",
+          "oklch(95% 0.045 248.2)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#F8FBFA",
+        "tonalRamp": [
+          "oklch(15% 0.001 174.5)",
+          "oklch(26% 0.002 174.5)",
+          "oklch(37% 0.002 174.5)",
+          "oklch(48% 0.003 174.5)",
+          "oklch(60% 0.003 174.5)",
+          "oklch(72% 0.002 174.5)",
+          "oklch(84% 0.002 174.5)",
+          "oklch(95% 0.001 174.5)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(37% 0.000 89.9)",
+          "oklch(48% 0.000 89.9)",
+          "oklch(60% 0.000 89.9)",
+          "oklch(72% 0.000 89.9)",
+          "oklch(84% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#EEF1F0",
+        "tonalRamp": [
+          "oklch(15% 0.001 174.5)",
+          "oklch(26% 0.002 174.5)",
+          "oklch(37% 0.002 174.5)",
+          "oklch(48% 0.003 174.5)",
+          "oklch(60% 0.003 174.5)",
+          "oklch(72% 0.002 174.5)",
+          "oklch(84% 0.002 174.5)",
+          "oklch(95% 0.001 174.5)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#DDE0DF",
+        "tonalRamp": [
+          "oklch(15% 0.001 174.5)",
+          "oklch(26% 0.002 174.5)",
+          "oklch(37% 0.003 174.5)",
+          "oklch(48% 0.003 174.5)",
+          "oklch(60% 0.003 174.5)",
+          "oklch(72% 0.003 174.5)",
+          "oklch(84% 0.002 174.5)",
+          "oklch(95% 0.001 174.5)"
+        ]
+      },
+      "input-edge": {
+        "role": "neutral",
+        "displayName": "Input Edge",
+        "canonical": "#C4C8C7",
+        "tonalRamp": [
+          "oklch(15% 0.002 179.7)",
+          "oklch(26% 0.002 179.7)",
+          "oklch(37% 0.003 179.7)",
+          "oklch(48% 0.004 179.7)",
+          "oklch(60% 0.004 179.7)",
+          "oklch(72% 0.003 179.7)",
+          "oklch(84% 0.002 179.7)",
+          "oklch(95% 0.002 179.7)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#696D6B",
+        "tonalRamp": [
+          "oklch(15% 0.002 164.9)",
+          "oklch(26% 0.003 164.9)",
+          "oklch(37% 0.004 164.9)",
+          "oklch(48% 0.005 164.9)",
+          "oklch(60% 0.005 164.9)",
+          "oklch(72% 0.004 164.9)",
+          "oklch(84% 0.003 164.9)",
+          "oklch(95% 0.002 164.9)"
+        ]
+      },
+      "nardo": {
+        "role": "neutral",
+        "displayName": "Nardo",
+        "canonical": "#8E9492",
+        "tonalRamp": [
+          "oklch(15% 0.003 174.3)",
+          "oklch(26% 0.004 174.3)",
+          "oklch(37% 0.005 174.3)",
+          "oklch(48% 0.007 174.3)",
+          "oklch(60% 0.007 174.3)",
+          "oklch(72% 0.005 174.3)",
+          "oklch(84% 0.004 174.3)",
+          "oklch(95% 0.003 174.3)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#181A19",
+        "tonalRamp": [
+          "oklch(15% 0.001 164.7)",
+          "oklch(26% 0.002 164.7)",
+          "oklch(37% 0.003 164.7)",
+          "oklch(48% 0.003 164.7)",
+          "oklch(60% 0.003 164.7)",
+          "oklch(72% 0.003 164.7)",
+          "oklch(84% 0.002 164.7)",
+          "oklch(95% 0.001 164.7)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#101211",
+        "tonalRamp": [
+          "oklch(15% 0.001 164.6)",
+          "oklch(26% 0.002 164.6)",
+          "oklch(37% 0.003 164.6)",
+          "oklch(48% 0.003 164.6)",
+          "oklch(60% 0.003 164.6)",
+          "oklch(72% 0.003 164.6)",
+          "oklch(84% 0.002 164.6)",
+          "oklch(95% 0.001 164.6)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#090A0A",
+        "tonalRamp": [
+          "oklch(15% 0.001 197.0)",
+          "oklch(26% 0.001 197.0)",
+          "oklch(37% 0.001 197.0)",
+          "oklch(48% 0.002 197.0)",
+          "oklch(60% 0.002 197.0)",
+          "oklch(72% 0.001 197.0)",
+          "oklch(84% 0.001 197.0)",
+          "oklch(95% 0.001 197.0)"
+        ]
+      },
+      "fault-red": {
+        "role": "status",
+        "displayName": "Fault Red",
+        "canonical": "#DF2225",
+        "tonalRamp": [
+          "oklch(15% 0.077 27.1)",
+          "oklch(26% 0.118 27.1)",
+          "oklch(37% 0.159 27.1)",
+          "oklch(48% 0.200 27.1)",
+          "oklch(60% 0.200 27.1)",
+          "oklch(72% 0.159 27.1)",
+          "oklch(84% 0.118 27.1)",
+          "oklch(95% 0.077 27.1)"
+        ]
+      },
+      "go-green": {
+        "role": "status",
+        "displayName": "Go Green",
+        "canonical": "#2E9E52",
+        "tonalRamp": [
+          "oklch(15% 0.052 149.9)",
+          "oklch(26% 0.080 149.9)",
+          "oklch(37% 0.108 149.9)",
+          "oklch(48% 0.136 149.9)",
+          "oklch(60% 0.136 149.9)",
+          "oklch(72% 0.108 149.9)",
+          "oklch(84% 0.080 149.9)",
+          "oklch(95% 0.052 149.9)"
+        ]
+      },
+      "caution-amber": {
+        "role": "status",
+        "displayName": "Caution Amber",
+        "canonical": "#E9AB2B",
+        "tonalRamp": [
+          "oklch(15% 0.053 80.0)",
+          "oklch(26% 0.080 80.0)",
+          "oklch(37% 0.108 80.0)",
+          "oklch(48% 0.136 80.0)",
+          "oklch(60% 0.136 80.0)",
+          "oklch(72% 0.108 80.0)",
+          "oklch(84% 0.080 80.0)",
+          "oklch(95% 0.053 80.0)"
+        ]
+      },
+      "info-blue": {
+        "role": "status",
+        "displayName": "Info Blue",
+        "canonical": "#3A84CA",
+        "tonalRamp": [
+          "oklch(15% 0.045 249.8)",
+          "oklch(26% 0.070 249.8)",
+          "oklch(37% 0.094 249.8)",
+          "oklch(48% 0.118 249.8)",
+          "oklch(60% 0.118 249.8)",
+          "oklch(72% 0.094 249.8)",
+          "oklch(84% 0.070 249.8)",
+          "oklch(95% 0.045 249.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-large": {
+        "displayName": "Display Large",
+        "purpose": "One per page at most, for a page title that needs presence."
+      },
+      "heading-h1": {
+        "displayName": "Heading H1",
+        "purpose": "Page titles."
+      },
+      "heading-h2": {
+        "displayName": "Heading H2",
+        "purpose": "Section titles."
+      },
+      "heading-h3": {
+        "displayName": "Heading H3",
+        "purpose": "Card and dialog titles."
+      },
+      "body-base": {
+        "displayName": "Body Base",
+        "purpose": "Chat messages and main reading text."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Row titles and option labels."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Descriptions, card content, input text."
+      },
+      "label-base": {
+        "displayName": "Label Base",
+        "purpose": "Buttons, tabs, sidebar items."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Small buttons and badges."
+      },
+      "label-mono": {
+        "displayName": "Label Mono",
+        "purpose": "Status, group labels, meta, counts. Uppercase."
+      },
+      "code-base": {
+        "displayName": "Code Base",
+        "purpose": "Code, diffs, evidence lines, task meta."
+      }
+    },
+    "shadows": [
+      {
+        "name": "subtle",
+        "value": "0px 1px 2px 0px rgb(0 0 0 / 0.06)",
+        "purpose": "Cards, as a faint lift on top of their border."
+      },
+      {
+        "name": "raised",
+        "value": "0px var(--elevation-raised-y) var(--elevation-raised-blur) -1px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(0 0 0 / 0.05)",
+        "purpose": "Raised controls. Grows with Expression."
+      },
+      {
+        "name": "overlay",
+        "value": "0px var(--elevation-overlay-y) var(--elevation-overlay-blur) -8px rgb(0 0 0 / 0.18), 0px 4px 8px -2px rgb(0 0 0 / 0.06)",
+        "purpose": "Menus, dialogs, sheets, toasts."
+      },
+      {
+        "name": "press",
+        "value": "inset 0px var(--press-inset-y) var(--press-inset-blur) 0px rgb(0 0 0 / 0.22)",
+        "purpose": "Pressed state of every control."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-instant",
+        "value": "80ms",
+        "purpose": "Precise mode. Fluid: 120ms."
+      },
+      {
+        "name": "duration-fast",
+        "value": "140ms",
+        "purpose": "Hover, press, tabs, popups. Fluid: 220ms."
+      },
+      {
+        "name": "duration-base",
+        "value": "220ms",
+        "purpose": "Scrims, larger transitions. Fluid: 320ms."
+      },
+      {
+        "name": "duration-slow",
+        "value": "360ms",
+        "purpose": "Sheets and big moves. Fluid: 480ms."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Default ease. Fluid: cubic-bezier(0.16, 1, 0.3, 1)."
+      },
+      {
+        "name": "ease-emphasized",
+        "value": "cubic-bezier(0.3, 0, 0, 1.2)",
+        "purpose": "Small overshoot for emphasis. Fluid: cubic-bezier(0.22, 1, 0.36, 1)."
+      },
+      {
+        "name": "ease-exit",
+        "value": "cubic-bezier(0.4, 0, 1, 1)",
+        "purpose": "Leaving elements. Fluid: cubic-bezier(0.5, 0, 0.75, 0)."
+      },
+      {
+        "name": "spring-default",
+        "value": "stiffness 400, damping 34",
+        "purpose": "Motion library default. Fluid: 170 / 26."
+      },
+      {
+        "name": "spring-gentle",
+        "value": "stiffness 220, damping 28",
+        "purpose": "Softer spring. Fluid: 120 / 20."
+      },
+      {
+        "name": "press-scale",
+        "value": "0.97",
+        "purpose": "Press feedback. Expressive: 0.94. Reduced motion: 1."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default action. Graphite fill.",
+      "html": "<button class=\"ds-btn-primary\">Run checks</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; cursor:pointer; border-radius:var(--radius-control-lg, 8px); padding:12px 16px; font-family:var(--font-sans, 'Inter', system-ui, sans-serif); font-size:13px; line-height:16px; font-weight:600; transition: transform var(--duration-fast, 140ms) var(--ease-standard, cubic-bezier(0.2,0,0,1)), opacity var(--duration-fast, 140ms), background-color var(--duration-fast, 140ms), box-shadow var(--duration-fast, 140ms); background:var(--primary, #181A19); color:var(--primary-foreground, #F8FBFA); } .ds-btn-primary:hover { opacity:var(--opacity-hover, 0.9); } .ds-btn-primary:focus-visible { outline: var(--border-focus, 2px) solid var(--ring, #D25200); outline-offset: 2px; } .ds-btn-primary:active { transform: scale(var(--press-scale, 0.97)); box-shadow: inset 0 var(--press-inset-y, 1px) var(--press-inset-blur, 2px) rgb(0 0 0 / 0.22); }"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "The one signal action on a surface. Ink text on the accent.",
+      "html": "<button class=\"ds-btn-accent\">Run checks</button>",
+      "css": ".ds-btn-accent { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; cursor:pointer; border-radius:var(--radius-control-lg, 8px); padding:12px 16px; font-family:var(--font-sans, 'Inter', system-ui, sans-serif); font-size:13px; line-height:16px; font-weight:600; transition: transform var(--duration-fast, 140ms) var(--ease-standard, cubic-bezier(0.2,0,0,1)), opacity var(--duration-fast, 140ms), background-color var(--duration-fast, 140ms), box-shadow var(--duration-fast, 140ms); background:var(--accent, #F3680F); color:var(--accent-foreground, #101211); } .ds-btn-accent:hover { opacity:var(--opacity-hover, 0.9); } .ds-btn-accent:focus-visible { outline: var(--border-focus, 2px) solid var(--ring, #D25200); outline-offset: 2px; } .ds-btn-accent:active { transform: scale(var(--press-scale, 0.97)); box-shadow: inset 0 var(--press-inset-y, 1px) var(--press-inset-blur, 2px) rgb(0 0 0 / 0.22); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet secondary action on Fog.",
+      "html": "<button class=\"ds-btn-secondary\">Run checks</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; cursor:pointer; border-radius:var(--radius-control-lg, 8px); padding:12px 16px; font-family:var(--font-sans, 'Inter', system-ui, sans-serif); font-size:13px; line-height:16px; font-weight:600; transition: transform var(--duration-fast, 140ms) var(--ease-standard, cubic-bezier(0.2,0,0,1)), opacity var(--duration-fast, 140ms), background-color var(--duration-fast, 140ms), box-shadow var(--duration-fast, 140ms); background:var(--secondary, #EEF1F0); color:var(--secondary-foreground, #181A19); } .ds-btn-secondary:hover { opacity:var(--opacity-hover, 0.9); } .ds-btn-secondary:focus-visible { outline: var(--border-focus, 2px) solid var(--ring, #D25200); outline-offset: 2px; } .ds-btn-secondary:active { transform: scale(var(--press-scale, 0.97)); box-shadow: inset 0 var(--press-inset-y, 1px) var(--press-inset-blur, 2px) rgb(0 0 0 / 0.22); }"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Delete or stop actions.",
+      "html": "<button class=\"ds-btn-destructive\">Run checks</button>",
+      "css": ".ds-btn-destructive { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; cursor:pointer; border-radius:var(--radius-control-lg, 8px); padding:12px 16px; font-family:var(--font-sans, 'Inter', system-ui, sans-serif); font-size:13px; line-height:16px; font-weight:600; transition: transform var(--duration-fast, 140ms) var(--ease-standard, cubic-bezier(0.2,0,0,1)), opacity var(--duration-fast, 140ms), background-color var(--duration-fast, 140ms), box-shadow var(--duration-fast, 140ms); background:var(--destructive, #DF2225); color:var(--primary-foreground, #F8FBFA); } .ds-btn-destructive:hover { opacity:var(--opacity-hover, 0.9); } .ds-btn-destructive:focus-visible { outline: var(--border-focus, 2px) solid var(--ring, #D25200); outline-offset: 2px; } .ds-btn-destructive:active { transform: scale(var(--press-scale, 0.97)); box-shadow: inset 0 var(--press-inset-y, 1px) var(--press-inset-blur, 2px) rgb(0 0 0 / 0.22); }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text input with label. Inset focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Goal</span><input class=\"ds-input\" placeholder=\"What should the agent do?\"></label>",
+      "css": ".ds-field { display:flex; flex-direction:column; gap:4px; font-family:var(--font-sans, 'Inter', system-ui, sans-serif); } .ds-field-label { font-size:13px; line-height:16px; font-weight:600; color:var(--foreground, #101211); } .ds-input { width:100%; box-sizing:border-box; background:var(--card, #FFFFFF); color:var(--foreground, #101211); border:1px solid var(--input, #C4C8C7); border-radius:var(--radius-control-lg, 8px); padding:8px 12px; font:inherit; font-size:13px; line-height:20px; font-weight:500; outline:none; } .ds-input::placeholder { color:var(--muted-foreground, #696D6B); } .ds-input:focus { outline:2px solid var(--ring, #D25200); outline-offset:-1px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Bordered container. Shadow only lifts.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Nightly build</h3><p class=\"ds-card-body\">Runs every token check and the gallery screenshots.</p></div>",
+      "css": ".ds-card { display:flex; flex-direction:column; gap:12px; background:var(--card, #FFFFFF); color:var(--card-foreground, #101211); border:1px solid var(--border, #DDE0DF); border-radius:var(--radius-container-lg, 14px); padding:24px; box-shadow:0 1px 2px rgb(0 0 0 / 0.06); font-family:var(--font-sans, 'Inter', system-ui, sans-serif); } .ds-card-title { margin:0; font-family:var(--font-display, 'Geist', 'Inter', system-ui, sans-serif); font-size:17px; line-height:24px; font-weight:600; letter-spacing:-0.2px; } .ds-card-body { margin:0; font-size:13px; line-height:20px; font-weight:500; color:var(--muted-foreground, #696D6B); }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Task state readout. The word carries the meaning; the dot is a hint.",
+      "html": "<span class=\"ds-status\"><span class=\"ds-status-dot\"></span>Needs you</span>",
+      "css": ".ds-status { display:inline-flex; align-items:center; gap:8px; background:var(--secondary, #EEF1F0); color:var(--foreground, #101211); border:1px solid var(--border, #DDE0DF); border-radius:var(--radius-control-sm, 4px); padding:4px 8px; font-family:var(--font-mono, 'Geist Mono', ui-monospace, Menlo, monospace); font-size:11px; line-height:14px; font-weight:600; letter-spacing:0.6px; text-transform:uppercase; } .ds-status-dot { width:6px; height:6px; border-radius:9999px; background:var(--warning, #E9AB2B); }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Muted labels; the active tab gets Ink text and a 2px accent underline.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab ds-tab-active\" role=\"tab\" aria-selected=\"true\">Overview</button><button class=\"ds-tab\" role=\"tab\">Diff</button><button class=\"ds-tab\" role=\"tab\">Logs</button></div>",
+      "css": ".ds-tabs { display:flex; gap:4px; border-bottom:1px solid var(--border, #DDE0DF); font-family:var(--font-sans, 'Inter', system-ui, sans-serif); } .ds-tab { position:relative; margin-bottom:2px; background:transparent; border:none; cursor:pointer; border-radius:var(--radius-control, 6px); padding:8px 12px; font:inherit; font-size:13px; line-height:16px; font-weight:600; color:var(--muted-foreground, #696D6B); transition: background-color var(--duration-fast, 140ms), color var(--duration-fast, 140ms); } .ds-tab:hover { background:var(--muted, #EEF1F0); color:var(--foreground, #101211); } .ds-tab:focus-visible { outline: var(--border-focus, 2px) solid var(--ring, #D25200); outline-offset: 2px; } .ds-tab-active { color:var(--foreground, #101211); } .ds-tab-active:hover { background:transparent; } .ds-tab-active::after { content:''; position:absolute; left:0; right:0; bottom:-3px; height:2px; background:var(--accent, #F3680F); }"
+    },
+    {
+      "name": "Decision Card",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Signature: one question, evidence, options with one recommendation, actions.",
+      "html": "<div class=\"ds-decision\"><span class=\"ds-status\"><span class=\"ds-status-dot\"></span>Needs you</span><h3 class=\"ds-decision-title\">Merge the token rename?</h3><div class=\"ds-evidence\"><span class=\"ds-evidence-label\">Evidence</span><code class=\"ds-evidence-line\">CI green on 4 platforms</code></div><label class=\"ds-option ds-option-selected\"><span class=\"ds-radio\"></span><span>Merge now <span class=\"ds-rec\">Recommended</span></span></label><label class=\"ds-option\"><span class=\"ds-radio ds-radio-off\"></span><span>Wait for review</span></label><div class=\"ds-actions\"><button class=\"ds-btn-ghost\">Not now</button><button class=\"ds-btn-accent\">Confirm</button></div></div>",
+      "css": ".ds-decision { display:flex; flex-direction:column; gap:16px; background:var(--card, #FFFFFF); border:1px solid var(--border, #DDE0DF); border-radius:var(--radius-container-lg, 14px); padding:24px; font-family:var(--font-sans, 'Inter', system-ui, sans-serif); color:var(--foreground, #101211); } .ds-status { display:inline-flex; width:fit-content; align-items:center; gap:8px; background:var(--secondary, #EEF1F0); border:1px solid var(--border, #DDE0DF); border-radius:4px; padding:4px 8px; font-family:var(--font-mono, 'Geist Mono', ui-monospace, Menlo, monospace); font-size:11px; line-height:14px; font-weight:600; letter-spacing:0.6px; text-transform:uppercase; } .ds-status-dot { width:6px; height:6px; border-radius:9999px; background:var(--warning, #E9AB2B); } .ds-decision-title { margin:0; font-family:var(--font-display, 'Geist', 'Inter', system-ui, sans-serif); font-size:17px; line-height:24px; font-weight:600; letter-spacing:-0.2px; } .ds-evidence { display:flex; flex-direction:column; gap:4px; background:var(--muted, #EEF1F0); border-radius:var(--radius-container, 10px); padding:12px; } .ds-evidence-label { color:var(--muted-foreground, #696D6B); font-family:var(--font-mono, 'Geist Mono', ui-monospace, Menlo, monospace); font-size:11px; line-height:14px; font-weight:600; letter-spacing:0.6px; text-transform:uppercase; } .ds-evidence-line { font-family:var(--font-mono, 'Geist Mono', ui-monospace, Menlo, monospace); font-size:13px; line-height:20px; } .ds-option { display:flex; align-items:center; gap:12px; border:1px solid var(--border, #DDE0DF); border-radius:8px; padding:12px; font-size:15px; line-height:22px; font-weight:600; } .ds-option:hover { background:var(--muted, #EEF1F0); } .ds-option-selected { border:1.5px solid var(--ring, #D25200); background:var(--secondary, #EEF1F0); } .ds-radio { width:16px; height:16px; border-radius:9999px; background:var(--accent, #F3680F); border:1.5px solid var(--accent, #F3680F); box-sizing:border-box; } .ds-radio-off { background:var(--card, #FFFFFF); border-color:var(--input, #C4C8C7); } .ds-rec { margin-left:8px; color:var(--muted-foreground, #696D6B); font-family:var(--font-mono, 'Geist Mono', ui-monospace, Menlo, monospace); font-size:11px; line-height:14px; font-weight:600; letter-spacing:0.6px; text-transform:uppercase; } .ds-actions { display:flex; justify-content:flex-end; gap:8px; } .ds-btn-ghost, .ds-btn-accent { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; cursor:pointer; border-radius:var(--radius-control-lg, 8px); padding:12px 16px; font-family:var(--font-sans, 'Inter', system-ui, sans-serif); font-size:13px; line-height:16px; font-weight:600; transition: transform var(--duration-fast, 140ms) var(--ease-standard, cubic-bezier(0.2,0,0,1)), opacity var(--duration-fast, 140ms), background-color var(--duration-fast, 140ms), box-shadow var(--duration-fast, 140ms); } .ds-btn-ghost { background:transparent; color:var(--foreground, #101211); } .ds-btn-ghost:hover { background:var(--muted, #EEF1F0); } .ds-btn-accent { background:var(--accent, #F3680F); color:var(--accent-foreground, #101211); } .ds-btn-accent:hover { opacity:0.9; } .ds-btn-ghost:focus-visible, .ds-btn-accent:focus-visible { outline: var(--border-focus, 2px) solid var(--ring, #D25200); outline-offset: 2px; } .ds-btn-ghost:active, .ds-btn-accent:active { transform: scale(var(--press-scale, 0.97)); box-shadow: inset 0 var(--press-inset-y, 1px) var(--press-inset-blur, 2px) rgb(0 0 0 / 0.22); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Instrument Panel",
+    "overview": "The Brax profile reads like a well-made instrument panel: quiet neutral surfaces, clear readouts, and one signal color that tells you where to look. Everything is legible at a glance. Status lives in short mono labels, the way a gauge labels its dial. Nothing decorates; everything reports.\n\nIt is also warm and tactile. Controls press in under your finger, with a small inset shadow and a slight scale, so the panel feels like physical switches and not flat pixels. The signal color is a warm orange, the grays carry a faint green tint instead of cold blue, and the words are plain and kind (\"Needs you\", \"Not now\"). Precision without coldness.\n\nThe look stays the same across five switches: theme, accent, density, motion and expression. A switch changes how loud, dense or springy the panel is. It never changes what the panel is.\n\nIt rejects generic SaaS (purple gradients, glossy hero cards), glassmorphism (frosted blur, glowing edges), heavy floating shadows, and neon or gamer styling.",
+    "keyCharacteristics": [
+      "Calm green-tinted neutrals with one warm signal accent.",
+      "Mono uppercase labels for status, meta and evidence.",
+      "Borders draw structure; shadows only lift.",
+      "Tactile press on every control, tuned by the Expression switch.",
+      "Small, tight type sizes (13px to 15px for most UI) built for long sessions.",
+      "Same tokens and names on web, SwiftUI and Compose."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "One accent per surface. If two things are orange, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Carries Meaning Rule",
+        "body": "Status colors are hints, never the only signal. Every status dot sits next to a word, and tinted badges keep Ink text because green, blue and amber are too light for small text in light mode.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readout Rule",
+        "body": "Anything that reports state (status, counts, timestamps, IDs) is set in Label Mono. Anything a person reads as prose is Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Borders First Rule",
+        "body": "Every card and panel has a hairline border. A shadow never replaces it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pressed Switch Rule",
+        "body": "Pressing a control scales it to 0.97 (expressive 0.94) and adds the inset Press shadow. Reduced motion removes the scale.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Brax token classes only: `bg-accent`, `p-brax-4`, `rounded-control-lg`, `type-label-mono`, `shadow-brax-overlay`, `duration-(--duration-fast)`.",
+      "**Do** give every card and panel a 1px hairline border, and let the Subtle shadow only lift it.",
+      "**Do** put a word next to every status color.",
+      "**Do** set status, counts, IDs and meta in Label Mono (11px, uppercase, +0.6px).",
+      "**Do** use Ink text on Signal Orange, Canary and Baby Blue fills.",
+      "**Do** use the press feedback (scale 0.97 and the inset Press shadow) on every pressable control.",
+      "**Do** check every new screen in light and dark, all four accents, and compact density."
+    ],
+    "donts": [
+      "**Don't** use raw hex, px spacing or ms values in components.",
+      "**Don't** use more than one accent-colored element competing on a surface.",
+      "**Don't** build generic SaaS styling: purple gradients, glossy hero cards, marketing gloss.",
+      "**Don't** use glassmorphism: frosted blur panels or glowing edges.",
+      "**Don't** float cards on heavy shadows. Overlay shadows are for menus, dialogs, sheets and toasts only.",
+      "**Don't** use neon or gamer styling: saturated glows or neon edges on dark.",
+      "**Don't** put white text on Signal Orange.",
+      "**Don't** hand-edit generated token files. Change Figma, re-export, run `python3 scripts/build.py`."
+    ]
+  }
+}
