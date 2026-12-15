@@ -2,11 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "decision-card",
   "title": "Decision Card",
-  "description": "Brax Design System: Decision Card. Matches the Figma component of the same name.",
+  "description": "Use when an agent needs a human decision: what is being asked, the evidence, two to four options with one recommended, and a confirm button.",
   "dependencies": [
     "@base-ui/react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/button",
     "@brax/status-badge",
     "@brax/utils"
@@ -17,6 +18,15 @@
       "content": "import * as React from \"react\"\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\"\nimport { RadioGroup as RadioGroupPrimitive } from \"@base-ui/react/radio-group\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\nimport { StatusBadge, type TaskState } from \"@/components/status-badge\"\n\n// Figma: Decision Card. What is being asked, the evidence (mono), options with one\n// recommendation, and the actions. Not for tool noise.\ntype DecisionOption = { label: React.ReactNode; detail?: React.ReactNode }\n\ntype DecisionCardProps = Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  title: React.ReactNode\n  what?: React.ReactNode\n  state?: TaskState\n  meta?: React.ReactNode\n  evidence?: React.ReactNode[]\n  options?: DecisionOption[]\n  /** Index of the recommended option; it is pre-selected and labelled. */\n  recommended?: number\n  confirmLabel?: string\n  dismissLabel?: string\n  onConfirm?: (optionIndex: number) => void\n  onDismiss?: () => void\n}\n\nfunction DecisionCard({\n  title,\n  what,\n  state = \"needs-you\",\n  meta,\n  evidence,\n  options = [],\n  recommended = 0,\n  confirmLabel = \"Confirm\",\n  dismissLabel = \"Not now\",\n  onConfirm,\n  onDismiss,\n  className,\n  ...props\n}: DecisionCardProps) {\n  const [choice, setChoice] = React.useState<number>(recommended)\n  return (\n    <div\n      data-slot=\"decision-card\"\n      className={cn(\"flex flex-col gap-brax-4 rounded-container-lg border-(length:--border-hairline) border-border bg-card p-brax-5\", className)}\n      {...props}\n    >\n      <div className=\"flex items-center gap-brax-2\">\n        <StatusBadge state={state} />\n        {meta && <span className=\"text-muted-foreground type-label-mono\">{meta}</span>}\n      </div>\n      <h3 className=\"text-foreground type-heading-h3\">{title}</h3>\n      {what && <p className=\"text-muted-foreground type-body-small\">{what}</p>}\n      {evidence && evidence.length > 0 && (\n        <div className=\"flex flex-col gap-brax-1 rounded-container bg-muted p-brax-3\">\n          <span className=\"text-muted-foreground type-label-mono\">Evidence</span>\n          {evidence.map((line, i) => (\n            <div key={i} className=\"whitespace-pre-wrap text-foreground type-code-base\">\n              {line}\n            </div>\n          ))}\n        </div>\n      )}\n      {options.length > 0 && (\n        <RadioGroupPrimitive\n          value={String(choice)}\n          onValueChange={(v) => setChoice(Number(v))}\n          className=\"flex flex-col gap-brax-2\"\n        >\n          {options.map((o, i) => (\n            <label\n              key={i}\n              className={cn(\n                \"flex cursor-default items-start gap-brax-3 rounded-control-lg border-(length:--border-hairline) border-border p-brax-3\",\n                \"transition-colors duration-(--duration-fast) ease-standard hover:bg-muted\",\n                \"has-data-checked:border-(length:--border-strong) has-data-checked:border-ring has-data-checked:bg-secondary\"\n              )}\n            >\n              <RadioPrimitive.Root\n                value={String(i)}\n                className={cn(\n                  \"mt-brax-half flex size-4 shrink-0 items-center justify-center rounded-full border-(length:--border-strong) border-input bg-card\",\n                  \"data-checked:border-accent data-checked:bg-accent\",\n                  focusRing\n                )}\n              />\n              <span className=\"flex min-w-0 flex-col gap-brax-half\">\n                <span className=\"flex items-center gap-brax-2 text-foreground type-body-strong\">\n                  {o.label}\n                  {i === recommended && <span className=\"text-muted-foreground type-label-mono\">Recommended</span>}\n                </span>\n                {o.detail && <span className=\"text-muted-foreground type-body-small\">{o.detail}</span>}\n              </span>\n            </label>\n          ))}\n        </RadioGroupPrimitive>\n      )}\n      <div className=\"flex justify-end gap-brax-2\">\n        <Button variant=\"ghost\" onClick={onDismiss}>\n          {dismissLabel}\n        </Button>\n        <Button variant=\"accent\" onClick={() => onConfirm?.(choice)}>\n          {confirmLabel}\n        </Button>\n      </div>\n    </div>\n  )\n}\n\nexport { DecisionCard, type DecisionCardProps, type DecisionOption }\n",
       "type": "registry:component"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/decision-card.md",
+    "figma": [
+      "Decision Card"
+    ]
+  },
+  "categories": [
+    "agent-ui"
   ],
   "type": "registry:component"
 }

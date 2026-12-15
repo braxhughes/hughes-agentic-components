@@ -1,12 +1,13 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert-dialog",
-  "title": "Dialog",
-  "description": "Brax Design System: Dialog. Matches the Figma component of the same name.",
+  "title": "Alert Dialog",
+  "description": "Use for a blocking yes/no confirmation before an action that is hard to undo (merge, delete, publish). One prop call: title, description, confirm label, trigger. For non-blocking content panels use Sheet.",
   "dependencies": [
     "@base-ui/react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/button",
     "@brax/utils"
   ],
@@ -16,6 +17,15 @@
       "content": "import * as React from \"react\"\nimport { AlertDialog as AlertDialogPrimitive } from \"@base-ui/react/alert-dialog\"\n\nimport { cn, scrim } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\n// Figma: Dialog. Only for irreversible or blocking decisions. Softest radius (container-xl).\n// Shortcut form: <AlertDialog trigger={<Button>Merge</Button>} title=\"Merge into main?\" description=\"...\" confirm=\"Merge\" onConfirm={merge} />\n// Or compose the parts (AlertDialogRoot, AlertDialogContent, ...) yourself.\nconst AlertDialogRoot = AlertDialogPrimitive.Root\nconst AlertDialogTrigger = AlertDialogPrimitive.Trigger\nconst AlertDialogClose = AlertDialogPrimitive.Close\n\nfunction AlertDialogContent({ className, children, ...props }: AlertDialogPrimitive.Popup.Props) {\n  return (\n    <AlertDialogPrimitive.Portal>\n      <AlertDialogPrimitive.Backdrop className={scrim} />\n      <AlertDialogPrimitive.Popup\n        data-slot=\"alert-dialog\"\n        className={cn(\n          \"fixed top-1/2 left-1/2 z-50 flex w-[440px] max-w-[calc(100vw-2*var(--space-5))] -translate-x-1/2 -translate-y-1/2 flex-col gap-brax-4\",\n          \"rounded-container-xl border-(length:--border-hairline) border-border bg-popover p-brax-5 text-popover-foreground shadow-brax-overlay outline-none\",\n          \"transition-[transform,opacity] duration-(--duration-base) ease-standard data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0\",\n          className\n        )}\n        {...props}\n      >\n        {children}\n      </AlertDialogPrimitive.Popup>\n    </AlertDialogPrimitive.Portal>\n  )\n}\n\nfunction AlertDialogTitle({ className, ...props }: AlertDialogPrimitive.Title.Props) {\n  return <AlertDialogPrimitive.Title className={cn(\"text-foreground type-heading-h3\", className)} {...props} />\n}\n\nfunction AlertDialogDescription({ className, ...props }: AlertDialogPrimitive.Description.Props) {\n  return <AlertDialogPrimitive.Description className={cn(\"text-muted-foreground type-body-small\", className)} {...props} />\n}\n\nfunction AlertDialogActions({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"flex justify-end gap-brax-2\", className)} {...props} />\n}\n\ntype AlertDialogProps = AlertDialogPrimitive.Root.Props & {\n  trigger?: React.ReactElement\n  title: React.ReactNode\n  description?: React.ReactNode\n  confirm?: string\n  cancel?: string\n  /** Use \"destructive\" when confirming deletes or discards something. */\n  tone?: \"accent\" | \"destructive\"\n  onConfirm?: () => void\n}\n\nfunction AlertDialog({ trigger, title, description, confirm = \"Confirm\", cancel = \"Cancel\", tone = \"accent\", onConfirm, ...props }: AlertDialogProps) {\n  return (\n    <AlertDialogRoot {...props}>\n      {trigger && <AlertDialogTrigger render={trigger} />}\n      <AlertDialogContent>\n        <AlertDialogTitle>{title}</AlertDialogTitle>\n        {description && <AlertDialogDescription>{description}</AlertDialogDescription>}\n        <AlertDialogActions>\n          <AlertDialogClose render={<Button variant=\"ghost\" />}>{cancel}</AlertDialogClose>\n          <AlertDialogClose render={<Button variant={tone} />} onClick={onConfirm}>\n            {confirm}\n          </AlertDialogClose>\n        </AlertDialogActions>\n      </AlertDialogContent>\n    </AlertDialogRoot>\n  )\n}\n\nexport {\n  AlertDialog,\n  AlertDialogRoot,\n  AlertDialogTrigger,\n  AlertDialogClose,\n  AlertDialogContent,\n  AlertDialogTitle,\n  AlertDialogDescription,\n  AlertDialogActions,\n  type AlertDialogProps,\n}\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/alert-dialog.md",
+    "figma": [
+      "Dialog"
+    ]
+  },
+  "categories": [
+    "overlays"
   ],
   "type": "registry:ui"
 }

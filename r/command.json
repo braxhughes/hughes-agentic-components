@@ -2,13 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "command",
   "title": "Command Palette",
-  "description": "Brax Design System: Command Palette. Matches the Figma component of the same name.",
+  "description": "Use for a keyboard command palette (Cmd+K): a searchable list of actions grouped by heading, with shortcuts. Built on cmdk: CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem.",
   "dependencies": [
     "@base-ui/react",
     "cmdk",
     "lucide-react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/kbd",
     "@brax/utils"
   ],
@@ -18,6 +19,15 @@
       "content": "import * as React from \"react\"\nimport { Dialog as DialogPrimitive } from \"@base-ui/react/dialog\"\nimport { Command as CommandPrimitive } from \"cmdk\"\nimport { Search } from \"lucide-react\"\n\nimport { cn, scrim } from \"@/lib/utils\"\nimport { Kbd } from \"@/components/ui/kbd\"\n\n// Figma: Command Palette. Filtering and keyboard navigation come from cmdk; the dialog from Base UI.\n// <CommandDialog open={open} onOpenChange={setOpen}><CommandInput /><CommandList><CommandGroup heading=\"Tasks\">...</CommandGroup></CommandList></CommandDialog>\nfunction Command({ className, ...props }: React.ComponentProps<typeof CommandPrimitive>) {\n  return <CommandPrimitive data-slot=\"command\" className={cn(\"flex size-full flex-col overflow-hidden text-popover-foreground\", className)} {...props} />\n}\n\ntype CommandDialogProps = DialogPrimitive.Root.Props & {\n  title?: string\n  footer?: React.ReactNode\n  className?: string\n  children: React.ReactNode\n}\n\nfunction CommandDialog({ title = \"Command palette\", footer, className, children, ...props }: CommandDialogProps) {\n  return (\n    <DialogPrimitive.Root {...props}>\n      <DialogPrimitive.Portal>\n        <DialogPrimitive.Backdrop className={scrim} />\n        <DialogPrimitive.Popup\n          data-slot=\"command-dialog\"\n          className={cn(\n            \"fixed top-[15vh] left-1/2 z-50 w-[560px] max-w-[calc(100vw-2*var(--space-5))] -translate-x-1/2 overflow-hidden\",\n            \"rounded-container-xl border-(length:--border-hairline) border-border bg-popover shadow-brax-overlay outline-none\",\n            \"transition-[transform,opacity] duration-(--duration-fast) ease-standard data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0\",\n            className\n          )}\n        >\n          <DialogPrimitive.Title className=\"sr-only\">{title}</DialogPrimitive.Title>\n          <Command>\n            {children}\n            {footer !== null && (\n              <div className=\"flex items-center gap-brax-2 bg-muted px-brax-4 py-brax-2 text-muted-foreground type-label-mono\">\n                {footer ?? (\n                  <>\n                    <Kbd>↑↓</Kbd>Navigate<Kbd>↵</Kbd>Run\n                  </>\n                )}\n              </div>\n            )}\n          </Command>\n        </DialogPrimitive.Popup>\n      </DialogPrimitive.Portal>\n    </DialogPrimitive.Root>\n  )\n}\n\nfunction CommandInput({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Input>) {\n  return (\n    <div className=\"flex items-center gap-brax-3 border-b-(length:--border-hairline) border-border px-brax-4 py-brax-3\">\n      <Search aria-hidden className=\"size-(--icon-lg) shrink-0 text-muted-foreground\" />\n      <CommandPrimitive.Input\n        data-slot=\"command-input\"\n        className={cn(\"flex-1 bg-transparent text-foreground outline-none type-body-base placeholder:text-muted-foreground\", className)}\n        {...props}\n      />\n      <Kbd>esc</Kbd>\n    </div>\n  )\n}\n\nfunction CommandList({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {\n  return <CommandPrimitive.List data-slot=\"command-list\" className={cn(\"max-h-80 overflow-y-auto p-brax-2\", className)} {...props} />\n}\n\nfunction CommandEmpty({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Empty>) {\n  return <CommandPrimitive.Empty className={cn(\"p-brax-4 text-center text-muted-foreground type-body-small\", className)} {...props} />\n}\n\nfunction CommandGroup({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Group>) {\n  return (\n    <CommandPrimitive.Group\n      data-slot=\"command-group\"\n      className={cn(\n        \"flex flex-col gap-brax-half [&_[cmdk-group-heading]]:p-brax-2 [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:type-label-mono\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CommandItem({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Item>) {\n  return (\n    <CommandPrimitive.Item\n      data-slot=\"command-item\"\n      className={cn(\n        \"flex cursor-default items-center gap-brax-2 rounded-control p-brax-2 text-foreground outline-none select-none type-body-small\",\n        \"[&_svg]:size-(--icon-md) [&_svg]:shrink-0 [&_svg]:text-muted-foreground\",\n        \"data-[selected=true]:bg-muted data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-(--opacity-disabled)\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CommandShortcut({ className, ...props }: React.ComponentProps<\"span\">) {\n  return <span className={cn(\"ml-auto text-muted-foreground type-code-base\", className)} {...props} />\n}\n\nfunction CommandSeparator({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Separator>) {\n  return <CommandPrimitive.Separator className={cn(\"my-brax-1 h-(--border-hairline) bg-border\", className)} {...props} />\n}\n\nexport { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/command.md",
+    "figma": [
+      "Command Palette"
+    ]
+  },
+  "categories": [
+    "overlays"
   ],
   "type": "registry:ui"
 }

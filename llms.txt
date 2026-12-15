@@ -1,0 +1,103 @@
+# Hughes Agentic Components
+
+> The Brax Design System as an installable shadcn registry: tokens plus 38 React components (Tailwind v4, Base UI) for agent and operator apps. Figma is the source of truth.
+
+Setup in a React + Tailwind v4 project that has a components.json (shadcn init):
+
+```bash
+npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json
+npx shadcn@latest add @brax/button      # pulls @brax/tokens and @brax/utils automatically
+npx shadcn@latest add @brax/agent-skill # optional: teaches your coding agent these rules
+```
+
+Use it for React apps on Tailwind CSS v4. Do not use it for Vue, Svelte, React Native or Tailwind v3 projects. SwiftUI and Jetpack Compose tokens live in the same repo (swift/, android/) without components.
+
+## Rules for agents
+
+- Install components with the shadcn CLI. Do not copy code from the gallery or rewrite a component that exists here.
+- Style only with Brax token classes: bg-accent, text-muted-foreground, p-brax-4, gap-brax-3, rounded-control-lg, rounded-container, type-body-small, type-label-mono, shadow-brax-overlay, duration-(--duration-fast), ease-standard. No raw hex, px spacing or ms durations.
+- Pick a variant or tone instead of overriding colors. Button: primary, accent, secondary, outline, ghost, destructive. Badge and Alert: tone.
+- One primary or accent action per view.
+- Wrap Input, Textarea and Select in Field for the label and error.
+- Switch modes with data-theme, data-accent, data-density, data-motion and data-expression on <html> or any element. Do not hand-write dark styles; the tokens already change.
+- Mount <Toaster /> and <TooltipProvider> once near the app root.
+- Icons: lucide-react at the default stroke width.
+- If no component fits, compose existing ones and tokens, or ask. Do not invent new variants.
+
+## Components
+
+### Actions
+
+- [@brax/button](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/button.md): Use for every clickable action. Variants primary, accent, secondary, outline, ghost, destructive; sizes md, sm and icon; optional leading icon prop. Built on Base UI Button.
+
+### Forms
+
+- [@brax/checkbox](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/checkbox.md): Use for an on/off choice in a form or list, including the indeterminate state. The label is the children. For a setting that takes effect immediately use Switch.
+- [@brax/field](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/field.md): Use to wrap any form control with a label, description and error message so they are linked for accessibility. Input, Textarea and Select expect to sit inside a Field.
+- [@brax/input](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/input.md): Use for single-line text entry. Wrap it in Field for the label and error.
+- [@brax/radio-group](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/radio-group.md): Use to pick exactly one option from a short visible list. For a compact choice of two to four options use ToggleGroup; for long lists use Select.
+- [@brax/select](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/select.md): Use to pick one option from a list that is too long to show inline. Wrap in Field. Parts: Select, SelectTrigger, SelectContent, SelectItem.
+- [@brax/slider](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/slider.md): Use to pick a number in a small range with a label and live value, such as max workers.
+- [@brax/switch](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/switch.md): Use for a setting that takes effect as soon as it is flipped. For a choice submitted with a form use Checkbox.
+- [@brax/textarea](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/textarea.md): Use for multi-line text entry such as a brief or a comment. Wrap it in Field.
+- [@brax/toggle-group](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/toggle-group.md): Use as a segmented control: a compact choice between two to four options, such as Light / Dark / System.
+
+### Overlays
+
+- [@brax/alert-dialog](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/alert-dialog.md): Use for a blocking yes/no confirmation before an action that is hard to undo (merge, delete, publish). One prop call: title, description, confirm label, trigger. For non-blocking content panels use Sheet.
+- [@brax/command](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/command.md): Use for a keyboard command palette (Cmd+K): a searchable list of actions grouped by heading, with shortcuts. Built on cmdk: CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem.
+- [@brax/dropdown-menu](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/dropdown-menu.md): Use for a menu of actions on a trigger button: items with icons, shortcuts, separators and a destructive variant.
+- [@brax/sheet](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/sheet.md): Use for a side panel that slides over the page for inspecting or editing without leaving the view. Not for confirmations; use AlertDialog.
+- [@brax/tooltip](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/tooltip.md): Use to label an icon-only control or show its shortcut on hover and focus. Wrap the app in TooltipProvider. Not for essential information.
+
+### Feedback
+
+- [@brax/alert](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/alert.md): Use for an inline message inside a page or panel: info, success, warning or error, with an optional action button. For a short-lived notice use toast(); for a page-level empty view use EmptyState.
+- [@brax/progress](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/progress.md): Use for a determinate progress bar from 0 to 100 with a label, such as checks passed. For an unknown duration use Spinner; for a quota level use Meter.
+- [@brax/skeleton](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/skeleton.md): Use as a loading placeholder in the shape of the content that is coming: line, block or circle.
+- [@brax/spinner](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/spinner.md): Use for a short wait of unknown length, in sm, md or lg. Prefer Skeleton when the layout of the coming content is known.
+- [@brax/toast](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/toast.md): Use for a short, non-blocking notice after an action: call toast({ tone, title, body }) and render <Toaster /> once at the app root. Tones neutral, success, error, warning.
+- [@brax/empty-state](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/empty-state.md): Use when a view has no content yet: icon, title, one line of guidance and one action.
+
+### Navigation
+
+- [@brax/breadcrumb](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/breadcrumb.md): Use to show where the current view sits in a hierarchy, from an array of labels. The last item is the current page.
+- [@brax/sidebar](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/sidebar.md): Use for the app's left navigation: groups with a label and menu buttons that show an icon, an active state and an optional count.
+- [@brax/tabs](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/tabs.md): Use to switch between views of the same object without leaving the page. Parts: Tabs, TabsList, TabsTrigger, TabsContent.
+
+### Layout
+
+- [@brax/card](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/card.md): Use to group related content on a surface: CardTitle plus CardContent. For a card that asks the user to decide something use DecisionCard.
+- [@brax/collapsible](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/collapsible.md): Use for a disclosure section with a title and meta line that opens to show details such as logs or events.
+
+### Data display
+
+- [@brax/avatar](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/avatar.md): Use to show who did something: a person (initials) or an agent (robot mark), in sm or md size.
+- [@brax/badge](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/badge.md): Use for a short label or count with a tone (neutral, accent, success, warning, destructive, info, outline). For task lifecycle states use StatusBadge instead.
+- [@brax/kbd](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/kbd.md): Use to show a keyboard key or shortcut such as Cmd+K inline in text, menus or buttons.
+- [@brax/table](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/table.md): Use for rows of structured data with a header. TableCell has a mono option for IDs, SHAs and numbers; rows support data-state="selected".
+- [@brax/meter](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/meter.md): Use to show a level out of 10 as segments, such as quota or load. Segments fill with the accent color and turn warning when full.
+
+### Agent UI
+
+- [@brax/code-block](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/code-block.md): Use to show a file or snippet: filename header, numbered lines and a copy button, in Geist Mono. No syntax colors by design.
+- [@brax/composer](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/composer.md): Use for the chat input where a person messages an agent. Grows to 8 lines then scrolls; Enter sends, Shift+Enter adds a line; has a sending state.
+- [@brax/decision-card](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/decision-card.md): Use when an agent needs a human decision: what is being asked, the evidence, two to four options with one recommended, and a confirm button.
+- [@brax/diff-block](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/diff-block.md): Use to show a unified diff with added and removed lines colored and a filename header.
+- [@brax/message](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/message.md): Use for one chat message from you, the manager agent or the system. Plain text only.
+- [@brax/status-badge](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/status-badge.md): Use for the lifecycle state of a task or agent run: queued, working, checking, in-review, needs-you, done, failed, cancelled.
+- [@brax/task-row](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/task-row.md): Use for one task in a list: title, meta line (branch, worker, SHA) and a StatusBadge, with selected and hover states.
+
+## Other items
+
+- [@brax/tokens](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/tokens.json): The Brax token layer: colors, spacing, radius, type, motion and shadows for every mode (theme, accent, density, motion, expression), the type-* utilities and the Geist and Inter fonts. Every @brax component depends on it, so it installs automatically. Replaces the project's default shadcn colors.
+- @brax/all: Installs the tokens and every @brax component in one command. Use when starting a new app on the Brax look.
+- @brax/agent-skill: A skill file for Claude Code (.claude/skills) and Codex (.agents/skills) that teaches coding agents how to pick, install and style @brax components. Install it once per project.
+- [@brax/utils](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/utils.md): cn() helper that merges Brax theme classes correctly, plus shared class helpers (focusRing, pressable, disabledLook, popupMotion, scrim). Installed automatically with every component.
+
+## More
+
+- [Registry index](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/registry.json)
+- [Figma to code map](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/figma/figma-map.json): every Figma component with its import, usage and props
+- [README](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/README.md)
+- [Gallery](https://claude.ai/code/artifact/8aa8a2e1-d4dc-4f95-8a87-6b85355c50fa): every component in every mode

@@ -2,11 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "composer",
   "title": "Composer",
-  "description": "Brax Design System: Composer. Matches the Figma component of the same name.",
+  "description": "Use for the chat input where a person messages an agent. Grows to 8 lines then scrolls; Enter sends, Shift+Enter adds a line; has a sending state.",
   "dependencies": [
     "lucide-react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/button",
     "@brax/utils"
   ],
@@ -16,6 +17,15 @@
       "content": "import * as React from \"react\"\nimport { ArrowUp, LoaderCircle } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\n// Figma: Composer. Grows to 8 lines, then scrolls. Enter sends, Shift+Enter adds a line.\n// Sending shows a spinner and disables the button.\ntype ComposerProps = Omit<React.ComponentProps<\"textarea\">, \"onSubmit\"> & {\n  onSend: (text: string) => void\n  sending?: boolean\n  hint?: React.ReactNode\n}\n\nfunction Composer({ onSend, sending = false, hint, placeholder = \"Message the manager\", className, value, defaultValue, onChange, ...props }: ComposerProps) {\n  const [inner, setInner] = React.useState(String(defaultValue ?? \"\"))\n  const text = value !== undefined ? String(value) : inner\n  const ref = React.useRef<HTMLTextAreaElement>(null)\n\n  React.useLayoutEffect(() => {\n    const el = ref.current\n    if (!el) return\n    el.style.height = \"auto\"\n    const line = parseFloat(getComputedStyle(el).lineHeight) || 22\n    el.style.height = `${Math.min(el.scrollHeight, line * 8)}px`\n  }, [text])\n\n  const send = () => {\n    const t = text.trim()\n    if (!t || sending) return\n    onSend(t)\n    if (value === undefined) setInner(\"\")\n  }\n\n  return (\n    <div\n      data-slot=\"composer\"\n      data-sending={sending || undefined}\n      className={cn(\n        \"flex flex-col gap-brax-2 rounded-container-lg border-(length:--border-hairline) border-input bg-card p-brax-3\",\n        \"transition-[border-color,outline-color] duration-(--duration-fast) ease-standard\",\n        \"has-focus-visible:outline-(length:--border-focus) has-focus-visible:-outline-offset-1 has-focus-visible:outline-ring has-focus-visible:outline-solid\",\n        className\n      )}\n    >\n      <textarea\n        ref={ref}\n        rows={1}\n        value={text}\n        placeholder={placeholder}\n        aria-label={placeholder}\n        onChange={(e) => {\n          if (value === undefined) setInner(e.target.value)\n          onChange?.(e)\n        }}\n        onKeyDown={(e) => {\n          if (e.key === \"Enter\" && !e.shiftKey && !e.nativeEvent.isComposing) {\n            e.preventDefault()\n            send()\n          }\n        }}\n        className=\"w-full resize-none overflow-y-auto bg-transparent text-foreground outline-none type-body-base placeholder:text-muted-foreground\"\n        {...props}\n      />\n      <div className=\"flex items-center gap-brax-2\">\n        <span className=\"flex-1 text-muted-foreground type-label-mono\">{sending ? \"Sending…\" : (hint ?? \"⏎ Send  ·  ⇧⏎ Newline\")}</span>\n        <Button variant=\"primary\" size=\"icon\" aria-label=\"Send\" disabled={sending || !text.trim()} onClick={send}>\n          {sending ? <LoaderCircle className=\"animate-spin motion-reduce:animate-none\" /> : <ArrowUp />}\n        </Button>\n      </div>\n    </div>\n  )\n}\n\nexport { Composer, type ComposerProps }\n",
       "type": "registry:component"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/composer.md",
+    "figma": [
+      "Composer"
+    ]
+  },
+  "categories": [
+    "agent-ui"
   ],
   "type": "registry:component"
 }

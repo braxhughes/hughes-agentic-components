@@ -2,12 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert",
   "title": "Alert",
-  "description": "Brax Design System: Alert. Matches the Figma component of the same name.",
+  "description": "Use for an inline message inside a page or panel: info, success, warning or error, with an optional action button. For a short-lived notice use toast(); for a page-level empty view use EmptyState.",
   "dependencies": [
     "class-variance-authority",
     "lucide-react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -16,6 +17,15 @@
       "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { CircleAlert, CircleCheck, Info, TriangleAlert } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Alert. Inline and persistent (unlike Toast). Error is the Blocked state:\n// say what happened and what to do, with one action. Text stays foreground;\n// the tone shows on the icon, the left bar and the tint.\nconst alertVariants = cva(\n  \"flex items-start gap-brax-3 rounded-container border-l-(length:--border-focus) px-brax-4 py-brax-3 text-foreground\",\n  {\n    variants: {\n      tone: {\n        info: \"border-info bg-info-subtle [&>svg]:text-info\",\n        success: \"border-success bg-success-subtle [&>svg]:text-success\",\n        warning: \"border-warning bg-warning-subtle [&>svg]:text-warning\",\n        error: \"border-destructive bg-destructive-subtle [&>svg]:text-destructive\",\n      },\n    },\n    defaultVariants: { tone: \"info\" },\n  }\n)\n\nconst icons = { info: Info, success: CircleCheck, warning: TriangleAlert, error: CircleAlert }\n\ntype AlertProps = Omit<React.ComponentProps<\"div\">, \"title\"> &\n  VariantProps<typeof alertVariants> & {\n    title?: React.ReactNode\n    action?: React.ReactNode\n  }\n\nfunction Alert({ tone, title, action, className, children, ...props }: AlertProps) {\n  const Icon = icons[tone ?? \"info\"]\n  return (\n    <div\n      data-slot=\"alert\"\n      data-tone={tone ?? \"info\"}\n      role={tone === \"error\" || tone === \"warning\" ? \"alert\" : \"status\"}\n      className={cn(alertVariants({ tone }), className)}\n      {...props}\n    >\n      <Icon aria-hidden className=\"size-(--icon-lg) shrink-0\" />\n      <div className=\"flex min-w-0 flex-1 flex-col gap-brax-half\">\n        {title && <div className=\"type-body-strong\">{title}</div>}\n        {children && <div className=\"type-body-small\">{children}</div>}\n      </div>\n      {action && <div className=\"shrink-0 self-center\">{action}</div>}\n    </div>\n  )\n}\n\nexport { Alert, alertVariants, type AlertProps }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/alert.md",
+    "figma": [
+      "Alert"
+    ]
+  },
+  "categories": [
+    "feedback"
   ],
   "type": "registry:ui"
 }

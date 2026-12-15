@@ -2,12 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toast",
   "title": "Toast",
-  "description": "Brax Design System: Toast. Matches the Figma component of the same name.",
+  "description": "Use for a short, non-blocking notice after an action: call toast({ tone, title, body }) and render <Toaster /> once at the app root. Tones neutral, success, error, warning.",
   "dependencies": [
     "@base-ui/react",
     "lucide-react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -16,6 +17,15 @@
       "content": "import * as React from \"react\"\nimport { Toast as ToastPrimitive } from \"@base-ui/react/toast\"\nimport { CircleAlert, CircleCheck, Info, TriangleAlert, X } from \"lucide-react\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\n\n// Figma: Toast. Transient; use Alert for persistent, in-page messages.\n// Mount <Toaster /> once, then call toast({ tone: \"error\", title: \"Worker crashed\", body: \"...\" }) anywhere.\ntype Tone = \"neutral\" | \"success\" | \"error\" | \"warning\"\n\nconst manager = ToastPrimitive.createToastManager()\n\nfunction toast({ tone = \"neutral\", title, body, timeout }: { tone?: Tone; title: string; body?: string; timeout?: number }) {\n  return manager.add({ type: tone, title, description: body, timeout })\n}\ntoast.dismiss = (id: string) => manager.close(id)\n\nconst icons: Record<Tone, React.ReactNode> = {\n  neutral: <Info aria-hidden />,\n  success: <CircleCheck aria-hidden className=\"text-success\" />,\n  error: <CircleAlert aria-hidden className=\"text-destructive\" />,\n  warning: <TriangleAlert aria-hidden className=\"text-warning\" />,\n}\n\nfunction ToastList() {\n  const { toasts } = ToastPrimitive.useToastManager()\n  return toasts.map((t) => {\n    const tone = (t.type as Tone) ?? \"neutral\"\n    return (\n      <ToastPrimitive.Root\n        key={t.id}\n        toast={t}\n        data-slot=\"toast\"\n        data-tone={tone}\n        className={cn(\n          \"absolute right-0 bottom-0 w-full rounded-container border-(length:--border-hairline) border-border bg-popover text-popover-foreground shadow-brax-overlay\",\n          \"z-[calc(1000-var(--toast-index))] [transform:translateY(calc(var(--toast-index)*-8px))_scale(calc(1-var(--toast-index)*0.04))]\",\n          \"transition-[transform,opacity] duration-(--duration-base) ease-standard\",\n          \"data-starting-style:translate-y-4 data-starting-style:opacity-0 data-ending-style:opacity-0 data-limited:opacity-0\"\n        )}\n      >\n        <ToastPrimitive.Content className=\"flex items-start gap-brax-3 p-brax-3\">\n          <span className=\"flex shrink-0 text-muted-foreground [&_svg]:size-(--icon-lg)\">{icons[tone]}</span>\n          <div className=\"flex min-w-0 flex-1 flex-col gap-brax-half\">\n            <ToastPrimitive.Title className=\"text-foreground type-body-strong\" />\n            <ToastPrimitive.Description className=\"text-muted-foreground type-body-small\" />\n          </div>\n          <ToastPrimitive.Close\n            aria-label=\"Dismiss\"\n            className={cn(\"flex shrink-0 rounded-control text-muted-foreground hover:text-foreground [&_svg]:size-(--icon-md)\", focusRing)}\n          >\n            <X aria-hidden />\n          </ToastPrimitive.Close>\n        </ToastPrimitive.Content>\n      </ToastPrimitive.Root>\n    )\n  })\n}\n\nfunction Toaster({ timeout = 5000, ...props }: Omit<ToastPrimitive.Provider.Props, \"toastManager\" | \"children\">) {\n  return (\n    <ToastPrimitive.Provider toastManager={manager} timeout={timeout} {...props}>\n      <ToastPrimitive.Portal>\n        <ToastPrimitive.Viewport className=\"fixed right-brax-4 bottom-brax-4 z-50 w-[360px] max-w-[calc(100vw-2*var(--space-4))] outline-none\">\n          <ToastList />\n        </ToastPrimitive.Viewport>\n      </ToastPrimitive.Portal>\n    </ToastPrimitive.Provider>\n  )\n}\n\nexport { Toaster, toast, type Tone as ToastTone }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/toast.md",
+    "figma": [
+      "Toast"
+    ]
+  },
+  "categories": [
+    "feedback"
   ],
   "type": "registry:ui"
 }

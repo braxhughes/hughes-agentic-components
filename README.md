@@ -1,81 +1,106 @@
-# Brax Design System
+# Hughes Agentic Components
 
-One design system for every project. Figma is the source of truth; this repo turns it into code: tokens for the web, SwiftUI and Android Compose, plus all 42 Figma components as React components you install with shadcn. CI builds and checks everything on every push.
+The Brax Design System as code, built so coding agents can use it. A shadcn registry of 38 React components (Tailwind v4, Base UI) plus one token layer, and the same tokens for SwiftUI and Jetpack Compose. Figma is the source of truth; this repo turns it into code and CI checks every change.
 
-- **Figma library:** [Brax Design System](https://www.figma.com/design/DrhKpTvm61wOCmS26pJDN4), published to Braxton's team (42 components, 80 icons, 168 variables). Turn it on in any file: Assets, Libraries, Brax Design System.
-- **Decisions record:** `docs/Brax-Design-System-Decisions.pdf` (what Brax chose, what Claude chose, and why)
-- **Component to code map:** `figma/figma-map.json` (the Code Connect substitute; see below)
+- **Gallery:** every component in every mode, with install commands. [Open the gallery](https://claude.ai/code/artifact/8aa8a2e1-d4dc-4f95-8a87-6b85355c50fa), or run `npm ci && npm run gallery`.
+- **For agents:** [`llms.txt`](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/llms.txt) (index), [`docs/components/`](docs/components) (one page per component), [`figma/figma-map.json`](figma/figma-map.json) (Figma component to code), and an installable skill (`@brax/agent-skill`).
+- **Figma library:** [Brax Design System](https://www.figma.com/design/DrhKpTvm61wOCmS26pJDN4) (42 components, 80 icons, 168 variables).
+- **Decisions record:** `docs/Brax-Design-System-Decisions.pdf`.
 
-## What's inside
+## Quick start (React + Tailwind v4)
 
-| Path | What it is |
-|---|---|
-| `tokens/figma-export.json` | Raw export from Figma (source data for the build) |
-| `tokens/brax.tokens.json` | Same tokens in DTCG format, modes under `$extensions["brax.modes"]` |
-| `css/brax.css` | CSS variables for every token and every mode |
-| `css/tailwind.css` | Tailwind v4 theme mapping (`bg-accent`, `rounded-control`, `p-brax-4`, `text-sm`, `ease-standard`...) |
-| `js/tokens.ts`, `js/tokens.js` | Motion timing, eases and springs for the Motion library, plus accent names (TS types + plain JS) |
-| `swift/BraxTokens.swift` | SwiftUI: `BraxColor.card`, `BraxSpace.s4`, `BraxRadius.control`, `BraxMotion.spring`... |
-| `Package.swift` | Makes the repo a Swift package (product `BraxTokens`) |
-| `android/src/main/kotlin/dev/brax/design/BraxTheme.kt` | Compose: `BraxTheme { }`, `BraxTheme.colors.card`, `BraxTheme.space.s4`... |
-| `settings.gradle.kts`, `android/build.gradle.kts` | Gradle Android library module used by CI to compile the Compose file |
-| `figma/figma-map.json` | Every Figma component mapped to its web, SwiftUI and Compose counterpart and props |
-| `tokens/effects.json`, `tokens/text-styles.json` | Figma effect styles and text styles (shadows, `type-*` utilities) |
-| `scripts/build.py` | Regenerates every token output from the files in `tokens/` |
-| `registry/brax/` | Source of the 42 components (React, Tailwind v4, Base UI) |
-| `registry.json`, `r/` | shadcn registry manifest and the built item files projects install from |
-| `site/` | Gallery of every component in every mode (`npm run gallery`) |
+In a project with a `components.json` (run `npx shadcn@latest init` first if it has none):
+
+```bash
+npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json
+npx shadcn@latest add @brax/button
+```
+
+That is all. The first `@brax` install also brings `@brax/tokens`: the colors, spacing, radius, type, motion, shadows, fonts and `type-*` utilities, written into your CSS file. It replaces shadcn's default colors, so Brax and stock shadcn components look the same.
+
+More:
+
+```bash
+npx shadcn@latest add @brax/all           # every component
+npx shadcn@latest add @brax/agent-skill   # teaches Claude Code and Codex the rules (.claude/skills, .agents/skills)
+npx shadcn@latest view @brax/decision-card # read an item before installing it
+```
+
+Pin the tag in the URL (`v1.4.0`) so an update never changes a project by surprise. The shadcn MCP server (`npx shadcn@latest mcp init --client claude`) lets an agent list, search and install `@brax` items by name.
 
 ## The five switches
 
-Every token responds to five modes. On the web they are HTML attributes, on any element:
+Every token responds to five modes, set as HTML attributes on `<html>` or any element:
 
 | Switch | Attribute | Values | Default |
 |---|---|---|---|
-| Theme | `data-theme` | `light`, `dark` | follows the OS (`prefers-color-scheme`) |
+| Theme | `data-theme` | `light`, `dark` | follows the OS. A `.dark` class also works. |
 | Accent | `data-accent` | `orange`, `canary`, `racing-green`, `baby-blue` | orange |
 | Density | `data-density` | `comfortable`, `compact` | comfortable |
 | Motion | `data-motion` | `precise`, `fluid` | precise |
 | Expression | `data-expression` | `tactile`, `expressive` | tactile |
 
-Products follow the OS theme by default and offer a Light / Dark / System toggle (Segmented Control in Figma). Reduced motion zeroes durations and press scale automatically.
+Products follow the OS theme by default and offer a Light / Dark / System toggle (`@brax/toggle-group`). Reduced motion zeroes durations and press scale automatically.
 
-## Use it
+## Rules for code that uses it
 
-Pin a release tag (for example `v1.3.0`) so an update to the system never changes a project by surprise.
+- Install components; do not copy them from the gallery.
+- Style with tokens only: `bg-accent`, `text-muted-foreground`, `p-brax-4`, `gap-brax-3`, `rounded-control-lg`, `type-body-small`, `type-label-mono`, `shadow-brax-overlay`, `duration-(--duration-fast)`, `ease-standard`. No raw hex, px spacing or ms.
+- Pick a variant or tone instead of overriding colors. One primary or accent action per view.
+- Wrap Input, Textarea and Select in `Field`. Mount `<Toaster />` and `<TooltipProvider>` once near the root.
+- Strict-CSP apps (no `'unsafe-inline'` in `style-src`): wrap the root in `<CSPProvider disableStyleElements>` from `@base-ui/react/csp-provider`. Select is the only component that would otherwise inject a `<style>` tag.
+- Motion is CSS only: durations, eases, press scale and shadows follow the switches and reduced motion.
 
-### Web (React + Tailwind v4 + shadcn)
+## Components
+
+| Figma | Install | Figma | Install |
+|---|---|---|---|
+| Button, Button · Small, Icon Button | `@brax/button` | Tab, Tabs | `@brax/tabs` |
+| Status Badge | `@brax/status-badge` | Sidebar Item | `@brax/sidebar` |
+| Badge | `@brax/badge` | Breadcrumb | `@brax/breadcrumb` |
+| Avatar | `@brax/avatar` | Task Row | `@brax/task-row` |
+| Kbd | `@brax/kbd` | Card | `@brax/card` |
+| Input (+ label) | `@brax/input` `@brax/field` | Decision Card | `@brax/decision-card` |
+| Textarea | `@brax/textarea` | Disclosure | `@brax/collapsible` |
+| Select | `@brax/select` | Table Row, Table | `@brax/table` |
+| Checkbox | `@brax/checkbox` | Message | `@brax/message` |
+| Radio | `@brax/radio-group` | Composer | `@brax/composer` |
+| Switch | `@brax/switch` | Code Block | `@brax/code-block` |
+| Slider | `@brax/slider` | Diff Block | `@brax/diff-block` |
+| Segmented Control | `@brax/toggle-group` | Progress Bar | `@brax/progress` |
+| Menu, Menu Item | `@brax/dropdown-menu` | Meter | `@brax/meter` |
+| Tooltip | `@brax/tooltip` | Alert | `@brax/alert` |
+| Toast | `@brax/toast` | Spinner | `@brax/spinner` |
+| Dialog | `@brax/alert-dialog` | Skeleton | `@brax/skeleton` |
+| Command Palette | `@brax/command` | Empty State | `@brax/empty-state` |
+| Sheet | `@brax/sheet` | | |
+
+Props match the Figma properties: `Style=Accent` is `variant="accent"`, `Tone=Error` is `tone="error"`. Each component's page in `docs/components/` has its usage, props from source and rules.
+
+## Tokens without the components
+
+For plain CSS or a non-shadcn Tailwind v4 app, install the package and import the two files:
 
 ```bash
-npm i github:braxhughes/brax-design-system#v1.3.0
+npm i github:braxhughes/hughes-agentic-components#v1.4.0
 ```
 
 ```css
-/* app/globals.css */
 @import "tailwindcss";
 @import "@brax/design-system/css/brax.css";
 @import "@brax/design-system/css/tailwind.css";
 ```
 
-```tsx
-<html data-accent="orange" data-density="compact">
-<button className="bg-accent text-accent-foreground rounded-control-lg px-brax-4 py-brax-3 ease-standard">Run checks</button>
-```
+If the project already has shadcn's default theme (`:root { --background: ... }` and `.dark { ... }` blocks), use `@brax/tokens` instead, or delete those blocks: they come later in the file and override the Brax values. Fonts: bundle Geist, Geist Mono and Inter (`@fontsource-variable/*` works as is). Apps that must not depend on GitHub at build time can vendor `css/brax.css`, `css/tailwind.css` and `js/tokens.ts` unchanged and record the version.
 
 ```ts
 import { motionPrecise } from "@brax/design-system/js/tokens";
 <motion.button whileTap={{ scale: 0.97 }} transition={motionPrecise.spring.default} />
 ```
 
-Fonts: bundle **Geist**, **Geist Mono** and **Inter** locally (for example `geist` and `@fontsource-variable/inter`). Strict-CSP apps (like ade-spike's Electron renderer) need `font-src 'self'`. Icons: `lucide-react` (default, strokeWidth 2) or `@phosphor-icons/react` (weight="bold").
-
-Apps that must not depend on GitHub at build time can vendor the three files instead: copy `css/brax.css`, `css/tailwind.css` and `js/tokens.ts` unchanged and record the version (ade-spike does this).
-
-Text styles and shadows from Figma are utilities too: `type-heading-h3`, `type-body-small`, `type-label-mono`, `shadow-brax-overlay`, `inset-shadow-brax-press` (plain CSS: `.brax-type-label-mono`, `var(--shadow-overlay)`).
-
 ### SwiftUI
 
-In Xcode: File, Add Package Dependencies, enter `https://github.com/braxhughes/brax-design-system`, pick the version rule "Up to Next Major" from `1.3.0`, add the `BraxTokens` library. While the repo is private, Xcode needs your GitHub account (Xcode Settings, Accounts).
+In Xcode: File, Add Package Dependencies, enter `https://github.com/braxhughes/hughes-agentic-components`, pick the version rule "Up to Next Major" from `1.4.0`, add the `BraxTokens` library. 
 
 ```swift
 import BraxTokens
@@ -103,56 +128,18 @@ BraxTheme(accent = BraxAccent.Canary, density = BraxDensity.Compact) {
 
 Fonts: put the font files in `res/font` and build a `FontFamily` for each name in `BraxFonts`.
 
-## Components in code
+## What's inside
 
-All 42 Figma components exist as React components built on Base UI and the Brax tokens. They install into a project with the shadcn CLI, so the code lives in your project and you can edit it.
-
-1. Have the tokens set up (Web section above) and a `components.json` (from `npx shadcn@latest init`, or written by hand).
-2. Add the Brax registry to `components.json`, pinned to a release:
-
-   ```json
-   "registries": {
-     "@brax": "https://raw.githubusercontent.com/braxhughes/brax-design-system/v1.3.0/r/{name}.json"
-   }
-   ```
-
-3. Install what you need:
-
-   ```bash
-   npx shadcn@latest add @brax/button @brax/field @brax/input @brax/select @brax/status-badge
-   ```
-
-Every Figma component lists its install name in its `[code]` block and in `figma-map.json` (`"registry": "@brax/button"`). Props match the Figma properties: `Style=Accent` is `variant="accent"`, `Tone=Error` is `tone="error"`.
-
-| Figma | Install | Figma | Install |
-|---|---|---|---|
-| Button, Button · Small, Icon Button | `@brax/button` | Tab, Tabs | `@brax/tabs` |
-| Status Badge | `@brax/status-badge` | Sidebar Item | `@brax/sidebar` |
-| Badge | `@brax/badge` | Breadcrumb | `@brax/breadcrumb` |
-| Avatar | `@brax/avatar` | Task Row | `@brax/task-row` |
-| Kbd | `@brax/kbd` | Card | `@brax/card` |
-| Input (+ label) | `@brax/input` `@brax/field` | Decision Card | `@brax/decision-card` |
-| Textarea | `@brax/textarea` | Disclosure | `@brax/collapsible` |
-| Select | `@brax/select` | Table Row, Table | `@brax/table` |
-| Checkbox | `@brax/checkbox` | Message | `@brax/message` |
-| Radio | `@brax/radio-group` | Composer | `@brax/composer` |
-| Switch | `@brax/switch` | Code Block | `@brax/code-block` |
-| Slider | `@brax/slider` | Diff Block | `@brax/diff-block` |
-| Segmented Control | `@brax/toggle-group` | Progress Bar | `@brax/progress` |
-| Menu, Menu Item | `@brax/dropdown-menu` | Meter | `@brax/meter` |
-| Tooltip | `@brax/tooltip` | Alert | `@brax/alert` |
-| Toast | `@brax/toast` | Spinner | `@brax/spinner` |
-| Dialog | `@brax/alert-dialog` | Skeleton | `@brax/skeleton` |
-| Command Palette | `@brax/command` | Empty State | `@brax/empty-state` |
-| Sheet | `@brax/sheet` | | |
-
-Notes:
-- Mount `<Toaster />` once for toasts and `<TooltipProvider>` once near the root.
-- Strict-CSP apps (no `'unsafe-inline'` in `style-src`): wrap the root in `<CSPProvider disableStyleElements>` from `@base-ui/react/csp-provider`. Select is the only component that would otherwise inject a `<style>` tag.
-- Motion is CSS only (no Motion library needed): durations, eases, press scale and shadows all follow the five switches and reduced motion.
-- SwiftUI and Compose: the tokens are ready; the native components named in `figma-map.json` (`BraxButton`...) get built when a native app starts.
-
-To see everything: `npm ci && npm run gallery` opens the gallery with a mode switcher. CI also uploads screenshots of it (light, dark, and a compact racing-green expressive mix) on every run.
+| Path | What it is |
+|---|---|
+| `tokens/figma-export.json` | Raw export from Figma (source for the token build) |
+| `scripts/build.py` | Generates `css/`, `js/`, `tokens/brax.tokens.json`, `swift/`, `android/` from the export |
+| `registry/brax/` | Component source (React, Tailwind v4, Base UI) and the agent skill |
+| `registry/items.json` | Hand-edited registry metadata: names, files, dependencies, descriptions, rules |
+| `scripts/registry.mjs` | Generates `registry.json` (with the tokens, all and agent-skill items), `llms.txt`, `docs/components/` and `site/catalog.json` |
+| `r/` | Built registry files that projects install from (`npm run registry`) |
+| `figma/figma-map.json` | Every Figma component mapped to its web, SwiftUI and Compose counterpart and props |
+| `site/` | The gallery and the CI scripts that render it and install the registry into a stock shadcn project |
 
 ## Code Connect substitute
 
@@ -164,12 +151,11 @@ Figma's Code Connect needs an Organization or Enterprise plan. This system gets 
 
 Rule for building components in code: **prop names and values match the Figma property names**, lower-kebab-case (`Style=Accent` becomes `variant="accent"`, `State` is runtime).
 
-## Update the tokens
+## Update
 
-1. Change the variables in Figma, then republish the library (Assets, Libraries, Publish).
-2. Re-export with the Figma MCP (ask Claude: "re-export the Brax Design System tokens to tokens/figma-export.json").
-3. Run `python3 scripts/build.py`, bump `version` in `package.json`, open a PR. CI fails if the generated files don't match the export.
-   Component changes: edit `registry/brax/`, run `npm run registry` (rebuilds `r/`), check the gallery, open a PR.
-4. Merge. The Release workflow tags and releases the new `package.json` version automatically. Bump the pin in each project when you want the change there.
+1. Tokens: change the variables in Figma, republish the library, re-export to `tokens/figma-export.json` (ask Claude: "re-export the Brax Design System tokens"), run `python3 scripts/build.py`.
+2. Components: edit `registry/brax/` and `registry/items.json`, run `npm run registry`, check `npm run gallery`.
+3. Bump `version` in `package.json` (this also moves the pinned URLs in the generated docs), open a PR. CI fails if anything generated is out of date, if a fresh stock shadcn project that installs every item does not match the gallery pixel for pixel, or if the native builds break.
+4. Merge. The Release workflow tags and releases the version. Bump the pin in each project when you want the change there.
 
 Licenses: Lucide (ISC) and Phosphor (MIT) icons and the Geist and Inter fonts (OFL) are referenced as dependencies, not bundled here.

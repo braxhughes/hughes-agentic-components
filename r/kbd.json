@@ -2,9 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "kbd",
   "title": "Kbd",
-  "description": "Brax Design System: Kbd. Matches the Figma component of the same name.",
+  "description": "Use to show a keyboard key or shortcut such as Cmd+K inline in text, menus or buttons.",
   "dependencies": [],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -13,6 +14,15 @@
       "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Kbd. Key -> children.\nfunction Kbd({ className, ...props }: React.ComponentProps<\"kbd\">) {\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      className={cn(\n        \"inline-flex w-fit min-w-5 items-center justify-center rounded-control-sm border-(length:--border-hairline) border-input bg-card px-brax-1 py-brax-half text-foreground type-label-mono\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Kbd }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/kbd.md",
+    "figma": [
+      "Kbd"
+    ]
+  },
+  "categories": [
+    "data-display"
   ],
   "type": "registry:ui"
 }

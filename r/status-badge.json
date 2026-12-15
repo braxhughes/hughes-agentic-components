@@ -2,9 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "status-badge",
   "title": "Status Badge",
-  "description": "Brax Design System: Status Badge. Matches the Figma component of the same name.",
+  "description": "Use for the lifecycle state of a task or agent run: queued, working, checking, in-review, needs-you, done, failed, cancelled.",
   "dependencies": [],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -13,6 +14,15 @@
       "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Status Badge. State -> state. The label always carries the meaning; the dot is a hint.\nconst STATES = {\n  queued: { label: \"Queued\", dot: \"hollow\" },\n  working: { label: \"Working\", dot: \"bg-info\" },\n  checking: { label: \"Checking\", dot: \"bg-info\" },\n  \"in-review\": { label: \"In review\", dot: \"bg-accent\" },\n  \"needs-you\": { label: \"Needs you\", dot: \"bg-warning\" },\n  done: { label: \"Done\", dot: \"bg-success\" },\n  failed: { label: \"Failed\", dot: \"bg-destructive\" },\n  cancelled: { label: \"Cancelled\", dot: \"hollow\" },\n} as const\n\ntype TaskState = keyof typeof STATES\n\ntype StatusBadgeProps = Omit<React.ComponentProps<\"span\">, \"children\"> & {\n  state: TaskState\n  /** Override the label text (defaults to the state name). */\n  label?: string\n}\n\nfunction StatusBadge({ state, label, className, ...props }: StatusBadgeProps) {\n  const s = STATES[state]\n  return (\n    <span\n      data-slot=\"status-badge\"\n      data-state={state}\n      className={cn(\n        \"inline-flex w-fit shrink-0 items-center gap-brax-2 rounded-control-sm border-(length:--border-hairline) border-border bg-secondary px-brax-2 py-brax-1 whitespace-nowrap text-foreground type-label-mono\",\n        className\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden\n        className={cn(\n          \"size-1.5 shrink-0 rounded-full\",\n          s.dot === \"hollow\" ? \"border-(length:--border-strong) border-muted-foreground\" : s.dot\n        )}\n      />\n      {label ?? s.label}\n    </span>\n  )\n}\n\nexport { StatusBadge, type StatusBadgeProps, type TaskState }\n",
       "type": "registry:component"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/status-badge.md",
+    "figma": [
+      "Status Badge"
+    ]
+  },
+  "categories": [
+    "agent-ui"
   ],
   "type": "registry:component"
 }
