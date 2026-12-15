@@ -21,7 +21,7 @@ const pkg = JSON.parse(read("package.json"))
 const TAG = `v${pkg.version}`
 const RAW = `https://raw.githubusercontent.com/${REPO}/${TAG}`
 const NS_URL = `${RAW}/r/{name}.json`
-const GALLERY = "https://claude.ai/code/artifact/8aa8a2e1-d4dc-4f95-8a87-6b85355c50fa"
+const GALLERY = "https://claude.ai/artifact/J85zBT8Y44YczTLc1wdDmK"
 const FONTS = ["@fontsource-variable/inter", "@fontsource-variable/geist", "@fontsource-variable/geist-mono"]
 
 const src = JSON.parse(read("registry/items.json"))

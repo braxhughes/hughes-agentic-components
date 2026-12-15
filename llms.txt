@@ -100,4 +100,4 @@ Use it for React apps on Tailwind CSS v4. Do not use it for Vue, Svelte, React N
 - [Registry index](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/registry.json)
 - [Figma to code map](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/figma/figma-map.json): every Figma component with its import, usage and props
 - [README](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/README.md)
-- [Gallery](https://claude.ai/code/artifact/8aa8a2e1-d4dc-4f95-8a87-6b85355c50fa): every component in every mode
+- [Gallery](https://claude.ai/artifact/J85zBT8Y44YczTLc1wdDmK): every component in every mode

@@ -2,7 +2,7 @@
 
 The Brax Design System as code, built so coding agents can use it. A shadcn registry of 38 React components (Tailwind v4, Base UI) plus one token layer, and the same tokens for SwiftUI and Jetpack Compose. Figma is the source of truth; this repo turns it into code and CI checks every change.
 
-- **Gallery:** every component in every mode, with install commands. [Open the gallery](https://claude.ai/code/artifact/8aa8a2e1-d4dc-4f95-8a87-6b85355c50fa), or run `npm ci && npm run gallery`.
+- **Gallery:** every component in every mode, with install commands. [Open the gallery](https://claude.ai/artifact/J85zBT8Y44YczTLc1wdDmK), or run `npm ci && npm run gallery`.
 - **For agents:** [`llms.txt`](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/llms.txt) (index), [`docs/components/`](docs/components) (one page per component), [`figma/figma-map.json`](figma/figma-map.json) (Figma component to code), and an installable skill (`@brax/agent-skill`).
 - **Figma library:** [Brax Design System](https://www.figma.com/design/DrhKpTvm61wOCmS26pJDN4) (42 components, 80 icons, 168 variables).
 - **Decisions record:** `docs/Brax-Design-System-Decisions.pdf`.
