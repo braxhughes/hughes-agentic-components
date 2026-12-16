@@ -9,7 +9,7 @@ Status: planned, not started (2026-12-15). Linear project: "Brax Design System: 
 
 ## 2. Outcome and proof
 
-- Changing one attribute (`data-profile`) restyles all 42 components with nothing broken: no Brax values leaking through, AA contrast kept.
+- Changing one attribute (`data-profile`) restyles every core component with nothing broken: no Brax values leaking through, AA contrast kept.
 - An agent given a profile's DESIGN.md and tokens builds on-style UI with the same props it already knows.
 - Proof: a second profile, deliberately far from Brax, passes in the gallery in every switch combination.
 
@@ -21,8 +21,8 @@ Status: planned, not started (2026-12-15). Linear project: "Brax Design System: 
 | Contract | Every profile defines the same token names. The build fails if one is missing |
 | Switches | Every profile fills all five switches (theme, accent, density, motion, expression) with its own values, including its own accent list |
 | Picking | Apps install only the profiles they use, and switch live with `data-profile` on web or a profile setting in SwiftUI and Compose |
-| Components | The 42 core components work in every profile through tokens only, with the same props. A profile can add extra components that only it ships |
-| Brax | Moves to `profiles/brax/` and stays the default. Today's imports (`css/brax.css` and the rest) keep working, so pinned apps like ade-spike don't break |
+| Components | The core components (38 React components covering the 42 Figma ones) work in every profile through tokens only, with the same props. A profile can add extra components that only it ships |
+| Brax | Moves to `profiles/brax/` and stays the default. Today's imports (`css/brax.css` and the rest, and the `@brax/tokens` registry item) keep working, so pinned apps like ade-spike don't break |
 
 ## 4. Cards for the first round
 
@@ -54,17 +54,22 @@ Native components run as their own track, side by side (STA-181). Later cards: S
 - Registry naming for profile extras (for example `@brax/<profile>-hero`).
 - `CLAUDE.md` says the Figma file is the single source of truth. Rewrite to "each profile names its source"; Figma stays the source for the Brax profile.
 
-## Baseline: Impeccable detect on the gallery (2026-12-15)
+## Baseline: Impeccable detect on the gallery (2026-12-15, v1.4.0 gallery)
 
-Run on `npm run gallery` in light; dark; and dark + canary + compact. The same 8 findings appeared in all three. Not fixed yet; they feed card 4.
+Run on `npm run gallery` in light (20 findings); dark (18); and dark + canary + compact (18). Not fixed yet; they feed STA-178.
 
 | Finding | Where | Note |
 |---|---|---|
-| Low contrast: 3.0:1 light (#909291 on Mist), 4.1:1 dark (#707272 on Night), 3 spots each | Gallery page | Likely faded text (disabled or muted opacity). Check which elements; disabled controls are exempt from WCAG contrast |
-| Side bar on a rounded box (x4) | `registry/brax/ui/alert.tsx:11` (2px left border, 10px radius) | Alert tones. Decide: keep as an intended choice, or switch to a tint or full border |
-| Side stripe on a table row | `registry/brax/ui/table.tsx:29` (3px inset accent on selected row) | Same decision as Alert |
+| Error text "Goal can't be empty." at 3.6:1 (light), 4.4:1 (dark) | Field error (`registry/brax/ui/field.tsx`) | Real component issue: below AA in both themes |
+| Label "Max workers" at 4.0:1 (light) | A field or slider label in the gallery | Real issue: check which token it uses |
+| Faded text: 3.0:1 light (#909291 on Mist), 4.1:1 dark (#707272 on Night), 3 spots each | Gallery page | Likely disabled or muted opacity. Disabled controls are exempt from WCAG contrast; check the rest |
+| Side bar on a rounded box (x4) | `registry/brax/ui/alert.tsx` (2px left border, 10px radius) | Decide: keep as an intended choice, or use a tint or full border |
+| Side stripe on a table row | `registry/brax/ui/table.tsx` (3px inset accent on the selected row) | Same decision as Alert |
 | Icon tile above a heading | Empty State ("No tasks yet") | Common AI template shape. Review in the critique |
-| Overused font: Inter is 48% of text | Brax profile fonts | Brand choice recorded in PRODUCT.md and DESIGN.md. Likely an intended choice; the second profile can use other fonts |
-| Advisory: 8 em dashes in body text | `site/main.tsx` gallery copy | Repo docs rule says no em dashes. Easy fix |
+| Card inside card (about 12) | Gallery layout (`site/main.tsx`) | Gallery chrome, not components: demo cards inside section cards |
+| Same 96px gap everywhere (46 of 46) | Gallery sections | Gallery rhythm, not components |
+| Lines about 93 characters long | Gallery copy | Aim for under 80 |
+| Inter is 58% of text | Brax profile fonts | Brand choice in PRODUCT.md and DESIGN.md; likely intended |
+| Advisory: lone last words ("SelectItem.", "EmptyState.") | Gallery descriptions | Minor; `text-wrap: pretty` would fix |
 
 Source-file detect (`npx impeccable detect registry/brax`) exits clean, but it only runs text pattern rules.

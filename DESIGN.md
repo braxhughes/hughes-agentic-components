@@ -24,67 +24,67 @@ colors:
   info-blue: "#3A84CA"
 typography:
   display-large:
-    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontFamily: "Geist, Geist Variable, Inter, Inter Variable, system-ui, sans-serif"
     fontSize: "36px"
     fontWeight: 800
     lineHeight: "40px"
     letterSpacing: "-1px"
   heading-h1:
-    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontFamily: "Geist, Geist Variable, Inter, Inter Variable, system-ui, sans-serif"
     fontSize: "28px"
     fontWeight: 700
     lineHeight: "34px"
     letterSpacing: "-0.6px"
   heading-h2:
-    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontFamily: "Geist, Geist Variable, Inter, Inter Variable, system-ui, sans-serif"
     fontSize: "22px"
     fontWeight: 700
     lineHeight: "28px"
     letterSpacing: "-0.4px"
   heading-h3:
-    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontFamily: "Geist, Geist Variable, Inter, Inter Variable, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 600
     lineHeight: "24px"
     letterSpacing: "-0.2px"
   body-base:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Inter, Inter Variable, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 500
     lineHeight: "22px"
     letterSpacing: "0px"
   body-strong:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Inter, Inter Variable, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 600
     lineHeight: "22px"
     letterSpacing: "0px"
   body-small:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Inter, Inter Variable, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 500
     lineHeight: "20px"
     letterSpacing: "0px"
   label-base:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Inter, Inter Variable, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 600
     lineHeight: "16px"
     letterSpacing: "0px"
   label-small:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Inter, Inter Variable, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 600
     lineHeight: "16px"
     letterSpacing: "0.1px"
   label-mono:
-    fontFamily: "Geist Mono, ui-monospace, Menlo, monospace"
+    fontFamily: "Geist Mono, Geist Mono Variable, ui-monospace, Menlo, monospace"
     fontSize: "11px"
     fontWeight: 600
     lineHeight: "14px"
     letterSpacing: "0.6px"
   code-base:
-    fontFamily: "Geist Mono, ui-monospace, Menlo, monospace"
+    fontFamily: "Geist Mono, Geist Mono Variable, ui-monospace, Menlo, monospace"
     fontSize: "13px"
     fontWeight: 500
     lineHeight: "20px"

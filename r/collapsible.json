@@ -2,12 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "collapsible",
   "title": "Disclosure",
-  "description": "Brax Design System: Disclosure. Matches the Figma component of the same name.",
+  "description": "Use for a disclosure section with a title and meta line that opens to show details such as logs or events.",
   "dependencies": [
     "@base-ui/react",
     "lucide-react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -16,6 +17,15 @@
       "content": "import * as React from \"react\"\nimport { Collapsible as CollapsiblePrimitive } from \"@base-ui/react/collapsible\"\nimport { ChevronRight } from \"lucide-react\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\n\n// Figma: Disclosure. State -> open. Use it to keep detail (events, worktrees, logs) hidden by default.\ntype CollapsibleProps = CollapsiblePrimitive.Root.Props & {\n  title: React.ReactNode\n  meta?: React.ReactNode\n}\n\nfunction Collapsible({ title, meta, className, children, ...props }: CollapsibleProps) {\n  return (\n    <CollapsiblePrimitive.Root\n      data-slot=\"collapsible\"\n      className={cn(\"overflow-hidden rounded-container border-(length:--border-hairline) border-border bg-card\", className)}\n      {...props}\n    >\n      <CollapsiblePrimitive.Trigger\n        className={cn(\n          \"group/trigger flex w-full items-center gap-brax-2 px-brax-4 py-brax-3 text-left\",\n          \"focus-visible:outline-offset-[-2px]\",\n          focusRing\n        )}\n      >\n        <ChevronRight\n          aria-hidden\n          className=\"size-(--icon-md) shrink-0 text-muted-foreground transition-transform duration-(--duration-fast) ease-standard group-data-panel-open/trigger:rotate-90\"\n        />\n        <span className=\"flex-1 text-foreground type-body-strong\">{title}</span>\n        {meta && <span className=\"text-muted-foreground type-label-mono\">{meta}</span>}\n      </CollapsiblePrimitive.Trigger>\n      <CollapsiblePrimitive.Panel\n        className={cn(\n          \"h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-(--duration-base) ease-standard data-starting-style:h-0 data-ending-style:h-0\"\n        )}\n      >\n        <div className=\"flex flex-col gap-brax-1 border-t-(length:--border-hairline) border-border bg-muted px-brax-4 py-brax-3 text-foreground type-code-base\">\n          {children}\n        </div>\n      </CollapsiblePrimitive.Panel>\n    </CollapsiblePrimitive.Root>\n  )\n}\n\nexport { Collapsible, type CollapsibleProps }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/collapsible.md",
+    "figma": [
+      "Disclosure"
+    ]
+  },
+  "categories": [
+    "layout"
   ],
   "type": "registry:ui"
 }

@@ -4,10 +4,653 @@
   "homepage": "https://github.com/braxhughes/hughes-agentic-components",
   "items": [
     {
+      "name": "tokens",
+      "type": "registry:theme",
+      "title": "Brax tokens",
+      "description": "The Brax token layer: colors, spacing, radius, type, motion and shadows for every mode (theme, accent, density, motion, expression), the type-* utilities and the Geist and Inter fonts. Every @brax component depends on it, so it installs automatically. Replaces the project's default shadcn colors.",
+      "categories": [
+        "tokens"
+      ],
+      "dependencies": [
+        "@fontsource-variable/inter",
+        "@fontsource-variable/geist",
+        "@fontsource-variable/geist-mono"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-card": "var(--card)",
+          "color-popover": "var(--popover)",
+          "color-primary": "var(--primary)",
+          "color-secondary": "var(--secondary)",
+          "color-muted": "var(--muted)",
+          "color-accent": "var(--accent)",
+          "color-destructive": "var(--destructive)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)",
+          "color-foreground": "var(--foreground)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-destructive-text": "var(--destructive-text)",
+          "color-success-text": "var(--success-text)",
+          "color-warning-text": "var(--warning-text)",
+          "color-info-text": "var(--info-text)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-success-subtle": "var(--success-subtle)",
+          "color-destructive-subtle": "var(--destructive-subtle)",
+          "color-warning-subtle": "var(--warning-subtle)",
+          "color-info-subtle": "var(--info-subtle)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-chart-6": "var(--chart-6)",
+          "color-chart-7": "var(--chart-7)",
+          "color-chart-8": "var(--chart-8)",
+          "spacing-brax-0": "var(--space-0)",
+          "spacing-brax-1": "var(--space-1)",
+          "spacing-brax-2": "var(--space-2)",
+          "spacing-brax-3": "var(--space-3)",
+          "spacing-brax-4": "var(--space-4)",
+          "spacing-brax-5": "var(--space-5)",
+          "spacing-brax-6": "var(--space-6)",
+          "spacing-brax-7": "var(--space-7)",
+          "spacing-brax-8": "var(--space-8)",
+          "spacing-brax-half": "var(--space-half)",
+          "shadow-brax-subtle": "var(--shadow-subtle)",
+          "shadow-brax-raised": "var(--shadow-raised)",
+          "shadow-brax-overlay": "var(--shadow-overlay)",
+          "inset-shadow-brax-press": "var(--shadow-press)",
+          "radius-control": "var(--radius-control)",
+          "radius-container": "var(--radius-container)",
+          "radius-container-lg": "var(--radius-container-lg)",
+          "radius-full": "var(--radius-full)",
+          "radius-control-sm": "var(--radius-control-sm)",
+          "radius-control-lg": "var(--radius-control-lg)",
+          "radius-container-xl": "var(--radius-container-xl)",
+          "radius-xs": "var(--radius-xs)",
+          "text-xs": "var(--text-xs)",
+          "text-sm": "var(--text-sm)",
+          "text-base": "var(--text-base)",
+          "text-lg": "var(--text-lg)",
+          "text-xl": "var(--text-xl)",
+          "text-2xl": "var(--text-2xl)",
+          "text-3xl": "var(--text-3xl)",
+          "font-sans": "var(--font-sans)",
+          "font-mono": "var(--font-mono)",
+          "font-display": "var(--font-display)",
+          "ease-standard": "var(--ease-standard)",
+          "ease-emphasized": "var(--ease-emphasized)",
+          "ease-exit": "var(--ease-exit)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/inter\"": {},
+        "@import \"@fontsource-variable/geist\"": {},
+        "@import \"@fontsource-variable/geist-mono\"": {},
+        ":root": {
+          "--gray-0": "#FFFFFF",
+          "--gray-50": "#F8FBFA",
+          "--gray-100": "#EEF1F0",
+          "--gray-200": "#DDE0DF",
+          "--gray-400": "#9BA09E",
+          "--gray-500": "#696D6B",
+          "--gray-800": "#1F2120",
+          "--gray-850": "#181A19",
+          "--gray-900": "#101211",
+          "--gray-950": "#090A0A",
+          "--orange-500": "#F3680F",
+          "--orange-400": "#FD7933",
+          "--red-600": "#DF2225",
+          "--red-500": "#F14D4C",
+          "--green-600": "#2E9E52",
+          "--green-500": "#4CB86A",
+          "--amber-500": "#E9AB2B",
+          "--amber-400": "#F3B94C",
+          "--blue-600": "#3A84CA",
+          "--blue-500": "#61A3E6",
+          "--white-alpha-10": "rgb(255 255 255 / 0.10)",
+          "--white-alpha-14": "rgb(255 255 255 / 0.14)",
+          "--black-alpha-6": "rgb(0 0 0 / 0.06)",
+          "--black-alpha-10": "rgb(0 0 0 / 0.10)",
+          "--canary-500": "#F2C200",
+          "--canary-400": "#FFD43B",
+          "--racing-green-600": "#0E4D2E",
+          "--racing-green-400": "#3F8F63",
+          "--baby-blue-500": "#4F9BE0",
+          "--baby-blue-400": "#8CC4F4",
+          "--gray-300": "#C4C8C7",
+          "--gray-600": "#4A4E4D",
+          "--gray-700": "#313333",
+          "--nardo-500": "#8E9492",
+          "--orange-600": "#D25200",
+          "--canary-700": "#8D6D00",
+          "--baby-blue-600": "#2A75BA",
+          "--green-alpha-12": "rgb(46 158 82 / 0.12)",
+          "--green-alpha-18": "rgb(76 184 106 / 0.18)",
+          "--red-alpha-12": "rgb(223 34 37 / 0.12)",
+          "--red-alpha-18": "rgb(241 77 76 / 0.18)",
+          "--amber-alpha-14": "rgb(233 171 43 / 0.14)",
+          "--amber-alpha-18": "rgb(243 185 76 / 0.18)",
+          "--blue-alpha-12": "rgb(58 132 202 / 0.12)",
+          "--blue-alpha-18": "rgb(97 163 230 / 0.18)",
+          "--chart-blue-light": "#2A78D6",
+          "--chart-blue-dark": "#3987E5",
+          "--chart-orange-light": "#EB6834",
+          "--chart-orange-dark": "#D95926",
+          "--chart-aqua-light": "#1BAF7A",
+          "--chart-aqua-dark": "#199E70",
+          "--chart-yellow-light": "#EDA100",
+          "--chart-yellow-dark": "#C98500",
+          "--chart-magenta-light": "#E87BA4",
+          "--chart-magenta-dark": "#D55181",
+          "--chart-green-light": "#008300",
+          "--chart-green-dark": "#008300",
+          "--chart-violet-light": "#4A3AA7",
+          "--chart-violet-dark": "#9085E9",
+          "--chart-red-light": "#E34948",
+          "--chart-red-dark": "#E66767",
+          "--radius-control": "6px",
+          "--radius-container": "10px",
+          "--radius-container-lg": "14px",
+          "--radius-full": "9999px",
+          "--radius-control-sm": "4px",
+          "--radius-control-lg": "8px",
+          "--radius-container-xl": "20px",
+          "--radius-xs": "2px",
+          "--text-xs": "12px",
+          "--text-sm": "13px",
+          "--text-base": "15px",
+          "--text-lg": "17px",
+          "--text-xl": "22px",
+          "--text-2xl": "28px",
+          "--text-3xl": "36px",
+          "--font-sans": "'Inter', 'Inter Variable', system-ui, sans-serif",
+          "--font-mono": "'Geist Mono', 'Geist Mono Variable', ui-monospace, Menlo, monospace",
+          "--font-display": "'Geist', 'Geist Variable', 'Inter', 'Inter Variable', system-ui, sans-serif",
+          "--icon-xs": "12px",
+          "--icon-sm": "14px",
+          "--icon-md": "16px",
+          "--icon-lg": "18px",
+          "--icon-xl": "24px",
+          "--border-hairline": "1px",
+          "--border-strong": "1.5px",
+          "--border-focus": "2px",
+          "--opacity-hover": "0.9",
+          "--opacity-muted": "0.6",
+          "--opacity-disabled": "0.45",
+          "--opacity-none": "0",
+          "--breakpoint-sm": "640px",
+          "--breakpoint-md": "768px",
+          "--breakpoint-lg": "1024px",
+          "--breakpoint-xl": "1280px",
+          "--breakpoint-2xl": "1536px",
+          "--space-0": "0px",
+          "--space-1": "4px",
+          "--space-2": "8px",
+          "--space-3": "12px",
+          "--space-4": "16px",
+          "--space-5": "24px",
+          "--space-6": "32px",
+          "--space-7": "48px",
+          "--space-8": "64px",
+          "--space-half": "2px",
+          "--duration-instant": "80ms",
+          "--duration-fast": "140ms",
+          "--duration-base": "220ms",
+          "--duration-slow": "360ms",
+          "--spring-default-stiffness": "400",
+          "--spring-default-damping": "34",
+          "--spring-gentle-stiffness": "220",
+          "--spring-gentle-damping": "28",
+          "--ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "--ease-emphasized": "cubic-bezier(0.3, 0, 0, 1.2)",
+          "--ease-exit": "cubic-bezier(0.4, 0, 1, 1)",
+          "--press-scale": "0.97",
+          "--press-inset-y": "1px",
+          "--press-inset-blur": "2px",
+          "--hover-lift-y": "0px",
+          "--elevation-raised-y": "2px",
+          "--elevation-raised-blur": "6px",
+          "--elevation-overlay-y": "12px",
+          "--elevation-overlay-blur": "32px",
+          "--accent-fill-light": "var(--orange-500)",
+          "--accent-fill-dark": "var(--orange-400)",
+          "--accent-on-light": "var(--gray-900)",
+          "--accent-on-dark": "var(--gray-950)",
+          "--accent-ring-light": "var(--orange-600)",
+          "--accent-ring-dark": "var(--orange-400)",
+          "--background": "var(--gray-50)",
+          "--card": "var(--gray-0)",
+          "--popover": "var(--gray-0)",
+          "--primary": "var(--gray-850)",
+          "--secondary": "var(--gray-100)",
+          "--muted": "var(--gray-100)",
+          "--accent": "var(--accent-fill-light)",
+          "--destructive": "var(--red-600)",
+          "--success": "var(--green-600)",
+          "--warning": "var(--amber-500)",
+          "--info": "var(--blue-600)",
+          "--foreground": "var(--gray-900)",
+          "--card-foreground": "var(--gray-900)",
+          "--popover-foreground": "var(--gray-900)",
+          "--primary-foreground": "var(--gray-50)",
+          "--secondary-foreground": "var(--gray-850)",
+          "--muted-foreground": "var(--gray-500)",
+          "--accent-foreground": "var(--accent-on-light)",
+          "--destructive-text": "var(--red-600)",
+          "--success-text": "var(--green-600)",
+          "--warning-text": "var(--amber-500)",
+          "--info-text": "var(--blue-600)",
+          "--border": "var(--gray-200)",
+          "--input": "var(--gray-300)",
+          "--ring": "var(--accent-ring-light)",
+          "--success-subtle": "var(--green-alpha-12)",
+          "--destructive-subtle": "var(--red-alpha-12)",
+          "--warning-subtle": "var(--amber-alpha-14)",
+          "--info-subtle": "var(--blue-alpha-12)",
+          "--chart-1": "var(--chart-blue-light)",
+          "--chart-2": "var(--chart-orange-light)",
+          "--chart-3": "var(--chart-aqua-light)",
+          "--chart-4": "var(--chart-yellow-light)",
+          "--chart-5": "var(--chart-magenta-light)",
+          "--chart-6": "var(--chart-green-light)",
+          "--chart-7": "var(--chart-violet-light)",
+          "--chart-8": "var(--chart-red-light)",
+          "color-scheme": "light"
+        },
+        "@media (prefers-color-scheme: dark)": {
+          ":root:not([data-theme=\"light\"])": {
+            "--background": "var(--gray-950)",
+            "--card": "var(--gray-900)",
+            "--popover": "var(--gray-850)",
+            "--primary": "var(--gray-100)",
+            "--secondary": "var(--gray-800)",
+            "--muted": "var(--gray-800)",
+            "--accent": "var(--accent-fill-dark)",
+            "--destructive": "var(--red-500)",
+            "--success": "var(--green-500)",
+            "--warning": "var(--amber-400)",
+            "--info": "var(--blue-500)",
+            "--foreground": "var(--gray-100)",
+            "--card-foreground": "var(--gray-100)",
+            "--popover-foreground": "var(--gray-100)",
+            "--primary-foreground": "var(--gray-900)",
+            "--secondary-foreground": "var(--gray-100)",
+            "--muted-foreground": "var(--nardo-500)",
+            "--accent-foreground": "var(--accent-on-dark)",
+            "--destructive-text": "var(--red-500)",
+            "--success-text": "var(--green-500)",
+            "--warning-text": "var(--amber-400)",
+            "--info-text": "var(--blue-500)",
+            "--border": "var(--white-alpha-10)",
+            "--input": "var(--white-alpha-14)",
+            "--ring": "var(--accent-ring-dark)",
+            "--success-subtle": "var(--green-alpha-18)",
+            "--destructive-subtle": "var(--red-alpha-18)",
+            "--warning-subtle": "var(--amber-alpha-18)",
+            "--info-subtle": "var(--blue-alpha-18)",
+            "--chart-1": "var(--chart-blue-dark)",
+            "--chart-2": "var(--chart-orange-dark)",
+            "--chart-3": "var(--chart-aqua-dark)",
+            "--chart-4": "var(--chart-yellow-dark)",
+            "--chart-5": "var(--chart-magenta-dark)",
+            "--chart-6": "var(--chart-green-dark)",
+            "--chart-7": "var(--chart-violet-dark)",
+            "--chart-8": "var(--chart-red-dark)",
+            "color-scheme": "dark"
+          }
+        },
+        "[data-theme=\"dark\"]": {
+          "--background": "var(--gray-950)",
+          "--card": "var(--gray-900)",
+          "--popover": "var(--gray-850)",
+          "--primary": "var(--gray-100)",
+          "--secondary": "var(--gray-800)",
+          "--muted": "var(--gray-800)",
+          "--accent": "var(--accent-fill-dark)",
+          "--destructive": "var(--red-500)",
+          "--success": "var(--green-500)",
+          "--warning": "var(--amber-400)",
+          "--info": "var(--blue-500)",
+          "--foreground": "var(--gray-100)",
+          "--card-foreground": "var(--gray-100)",
+          "--popover-foreground": "var(--gray-100)",
+          "--primary-foreground": "var(--gray-900)",
+          "--secondary-foreground": "var(--gray-100)",
+          "--muted-foreground": "var(--nardo-500)",
+          "--accent-foreground": "var(--accent-on-dark)",
+          "--destructive-text": "var(--red-500)",
+          "--success-text": "var(--green-500)",
+          "--warning-text": "var(--amber-400)",
+          "--info-text": "var(--blue-500)",
+          "--border": "var(--white-alpha-10)",
+          "--input": "var(--white-alpha-14)",
+          "--ring": "var(--accent-ring-dark)",
+          "--success-subtle": "var(--green-alpha-18)",
+          "--destructive-subtle": "var(--red-alpha-18)",
+          "--warning-subtle": "var(--amber-alpha-18)",
+          "--info-subtle": "var(--blue-alpha-18)",
+          "--chart-1": "var(--chart-blue-dark)",
+          "--chart-2": "var(--chart-orange-dark)",
+          "--chart-3": "var(--chart-aqua-dark)",
+          "--chart-4": "var(--chart-yellow-dark)",
+          "--chart-5": "var(--chart-magenta-dark)",
+          "--chart-6": "var(--chart-green-dark)",
+          "--chart-7": "var(--chart-violet-dark)",
+          "--chart-8": "var(--chart-red-dark)",
+          "color-scheme": "dark"
+        },
+        ".dark": {
+          "--background": "var(--gray-950)",
+          "--card": "var(--gray-900)",
+          "--popover": "var(--gray-850)",
+          "--primary": "var(--gray-100)",
+          "--secondary": "var(--gray-800)",
+          "--muted": "var(--gray-800)",
+          "--accent": "var(--accent-fill-dark)",
+          "--destructive": "var(--red-500)",
+          "--success": "var(--green-500)",
+          "--warning": "var(--amber-400)",
+          "--info": "var(--blue-500)",
+          "--foreground": "var(--gray-100)",
+          "--card-foreground": "var(--gray-100)",
+          "--popover-foreground": "var(--gray-100)",
+          "--primary-foreground": "var(--gray-900)",
+          "--secondary-foreground": "var(--gray-100)",
+          "--muted-foreground": "var(--nardo-500)",
+          "--accent-foreground": "var(--accent-on-dark)",
+          "--destructive-text": "var(--red-500)",
+          "--success-text": "var(--green-500)",
+          "--warning-text": "var(--amber-400)",
+          "--info-text": "var(--blue-500)",
+          "--border": "var(--white-alpha-10)",
+          "--input": "var(--white-alpha-14)",
+          "--ring": "var(--accent-ring-dark)",
+          "--success-subtle": "var(--green-alpha-18)",
+          "--destructive-subtle": "var(--red-alpha-18)",
+          "--warning-subtle": "var(--amber-alpha-18)",
+          "--info-subtle": "var(--blue-alpha-18)",
+          "--chart-1": "var(--chart-blue-dark)",
+          "--chart-2": "var(--chart-orange-dark)",
+          "--chart-3": "var(--chart-aqua-dark)",
+          "--chart-4": "var(--chart-yellow-dark)",
+          "--chart-5": "var(--chart-magenta-dark)",
+          "--chart-6": "var(--chart-green-dark)",
+          "--chart-7": "var(--chart-violet-dark)",
+          "--chart-8": "var(--chart-red-dark)",
+          "color-scheme": "dark"
+        },
+        "[data-accent=\"canary\"]": {
+          "--accent-fill-light": "var(--canary-500)",
+          "--accent-fill-dark": "var(--canary-400)",
+          "--accent-on-light": "var(--gray-900)",
+          "--accent-on-dark": "var(--gray-950)",
+          "--accent-ring-light": "var(--canary-700)",
+          "--accent-ring-dark": "var(--canary-400)"
+        },
+        "[data-accent=\"racing-green\"]": {
+          "--accent-fill-light": "var(--racing-green-600)",
+          "--accent-fill-dark": "var(--racing-green-400)",
+          "--accent-on-light": "var(--gray-50)",
+          "--accent-on-dark": "var(--gray-950)",
+          "--accent-ring-light": "var(--racing-green-600)",
+          "--accent-ring-dark": "var(--racing-green-400)"
+        },
+        "[data-accent=\"baby-blue\"]": {
+          "--accent-fill-light": "var(--baby-blue-500)",
+          "--accent-fill-dark": "var(--baby-blue-400)",
+          "--accent-on-light": "var(--gray-900)",
+          "--accent-on-dark": "var(--gray-950)",
+          "--accent-ring-light": "var(--baby-blue-600)",
+          "--accent-ring-dark": "var(--baby-blue-400)"
+        },
+        ":where([data-accent])": {
+          "--accent": "var(--accent-fill-light)",
+          "--accent-foreground": "var(--accent-on-light)",
+          "--ring": "var(--accent-ring-light)"
+        },
+        "@media all and (prefers-color-scheme: dark)": {
+          ":where(:root:not([data-theme=\"light\"])) :where([data-accent])": {
+            "--accent": "var(--accent-fill-dark)",
+            "--accent-foreground": "var(--accent-on-dark)",
+            "--ring": "var(--accent-ring-dark)"
+          }
+        },
+        ":where([data-theme=\"light\"]) :where([data-accent]), :where([data-theme=\"light\"][data-accent])": {
+          "--accent": "var(--accent-fill-light)",
+          "--accent-foreground": "var(--accent-on-light)",
+          "--ring": "var(--accent-ring-light)"
+        },
+        ":where([data-theme=\"dark\"]) :where([data-accent]), :where([data-theme=\"dark\"][data-accent])": {
+          "--accent": "var(--accent-fill-dark)",
+          "--accent-foreground": "var(--accent-on-dark)",
+          "--ring": "var(--accent-ring-dark)"
+        },
+        "[data-density=\"compact\"]": {
+          "--space-0": "0px",
+          "--space-1": "2px",
+          "--space-2": "6px",
+          "--space-3": "8px",
+          "--space-4": "12px",
+          "--space-5": "16px",
+          "--space-6": "24px",
+          "--space-7": "32px",
+          "--space-8": "48px",
+          "--space-half": "1px"
+        },
+        "[data-motion=\"fluid\"]": {
+          "--duration-instant": "120ms",
+          "--duration-fast": "220ms",
+          "--duration-base": "320ms",
+          "--duration-slow": "480ms",
+          "--spring-default-stiffness": "170",
+          "--spring-default-damping": "26",
+          "--spring-gentle-stiffness": "120",
+          "--spring-gentle-damping": "20",
+          "--ease-standard": "cubic-bezier(0.16, 1, 0.3, 1)",
+          "--ease-emphasized": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "--ease-exit": "cubic-bezier(0.5, 0, 0.75, 0)"
+        },
+        "[data-expression=\"expressive\"]": {
+          "--press-scale": "0.94",
+          "--press-inset-y": "2px",
+          "--press-inset-blur": "5px",
+          "--hover-lift-y": "-2px",
+          "--elevation-raised-y": "6px",
+          "--elevation-raised-blur": "18px",
+          "--elevation-overlay-y": "20px",
+          "--elevation-overlay-blur": "48px"
+        },
+        ".brax-type-display-large": {
+          "font-family": "var(--font-display)",
+          "font-size": "var(--text-3xl)",
+          "line-height": "40px",
+          "font-weight": "800",
+          "letter-spacing": "-1px"
+        },
+        ".brax-type-heading-h1": {
+          "font-family": "var(--font-display)",
+          "font-size": "var(--text-2xl)",
+          "line-height": "34px",
+          "font-weight": "700",
+          "letter-spacing": "-0.6px"
+        },
+        ".brax-type-heading-h2": {
+          "font-family": "var(--font-display)",
+          "font-size": "var(--text-xl)",
+          "line-height": "28px",
+          "font-weight": "700",
+          "letter-spacing": "-0.4px"
+        },
+        ".brax-type-heading-h3": {
+          "font-family": "var(--font-display)",
+          "font-size": "var(--text-lg)",
+          "line-height": "24px",
+          "font-weight": "600",
+          "letter-spacing": "-0.2px"
+        },
+        ".brax-type-body-base": {
+          "font-family": "var(--font-sans)",
+          "font-size": "var(--text-base)",
+          "line-height": "22px",
+          "font-weight": "500",
+          "letter-spacing": "0px"
+        },
+        ".brax-type-body-strong": {
+          "font-family": "var(--font-sans)",
+          "font-size": "var(--text-base)",
+          "line-height": "22px",
+          "font-weight": "600",
+          "letter-spacing": "0px"
+        },
+        ".brax-type-body-small": {
+          "font-family": "var(--font-sans)",
+          "font-size": "var(--text-sm)",
+          "line-height": "20px",
+          "font-weight": "500",
+          "letter-spacing": "0px"
+        },
+        ".brax-type-label-base": {
+          "font-family": "var(--font-sans)",
+          "font-size": "var(--text-sm)",
+          "line-height": "16px",
+          "font-weight": "600",
+          "letter-spacing": "0px"
+        },
+        ".brax-type-label-small": {
+          "font-family": "var(--font-sans)",
+          "font-size": "var(--text-xs)",
+          "line-height": "16px",
+          "font-weight": "600",
+          "letter-spacing": "0.1px"
+        },
+        ".brax-type-label-mono": {
+          "font-family": "var(--font-mono)",
+          "font-size": "11px",
+          "line-height": "14px",
+          "font-weight": "600",
+          "letter-spacing": "0.6px",
+          "text-transform": "uppercase"
+        },
+        ".brax-type-code-base": {
+          "font-family": "var(--font-mono)",
+          "font-size": "var(--text-sm)",
+          "line-height": "20px",
+          "font-weight": "500",
+          "letter-spacing": "0px"
+        },
+        ":root, [data-expression]": {
+          "--shadow-subtle": "0px 1px 2px 0px rgb(0 0 0 / 0.06)",
+          "--shadow-raised": "0px var(--elevation-raised-y) var(--elevation-raised-blur) -1px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(0 0 0 / 0.05)",
+          "--shadow-overlay": "0px var(--elevation-overlay-y) var(--elevation-overlay-blur) -8px rgb(0 0 0 / 0.18), 0px 4px 8px -2px rgb(0 0 0 / 0.06)",
+          "--shadow-press": "inset 0px var(--press-inset-y) var(--press-inset-blur) 0px rgb(0 0 0 / 0.22)"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ":root": {
+            "--duration-instant": "0ms",
+            "--duration-fast": "0ms",
+            "--duration-base": "0ms",
+            "--duration-slow": "0ms",
+            "--press-scale": "1",
+            "--hover-lift-y": "0px"
+          }
+        },
+        "@utility type-display-large": {
+          "font-family": "var(--font-display)",
+          "font-size": "var(--text-3xl)",
+          "line-height": "40px",
+          "font-weight": "800",
+          "letter-spacing": "-1px"
+        },
+        "@utility type-heading-h1": {
+          "font-family": "var(--font-display)",
+          "font-size": "var(--text-2xl)",
+          "line-height": "34px",
+          "font-weight": "700",
+          "letter-spacing": "-0.6px"
+        },
+        "@utility type-heading-h2": {
+          "font-family": "var(--font-display)",
+          "font-size": "var(--text-xl)",
+          "line-height": "28px",
+          "font-weight": "700",
+          "letter-spacing": "-0.4px"
+        },
+        "@utility type-heading-h3": {
+          "font-family": "var(--font-display)",
+          "font-size": "var(--text-lg)",
+          "line-height": "24px",
+          "font-weight": "600",
+          "letter-spacing": "-0.2px"
+        },
+        "@utility type-body-base": {
+          "font-family": "var(--font-sans)",
+          "font-size": "var(--text-base)",
+          "line-height": "22px",
+          "font-weight": "500",
+          "letter-spacing": "0px"
+        },
+        "@utility type-body-strong": {
+          "font-family": "var(--font-sans)",
+          "font-size": "var(--text-base)",
+          "line-height": "22px",
+          "font-weight": "600",
+          "letter-spacing": "0px"
+        },
+        "@utility type-body-small": {
+          "font-family": "var(--font-sans)",
+          "font-size": "var(--text-sm)",
+          "line-height": "20px",
+          "font-weight": "500",
+          "letter-spacing": "0px"
+        },
+        "@utility type-label-base": {
+          "font-family": "var(--font-sans)",
+          "font-size": "var(--text-sm)",
+          "line-height": "16px",
+          "font-weight": "600",
+          "letter-spacing": "0px"
+        },
+        "@utility type-label-small": {
+          "font-family": "var(--font-sans)",
+          "font-size": "var(--text-xs)",
+          "line-height": "16px",
+          "font-weight": "600",
+          "letter-spacing": "0.1px"
+        },
+        "@utility type-label-mono": {
+          "font-family": "var(--font-mono)",
+          "font-size": "11px",
+          "line-height": "14px",
+          "font-weight": "600",
+          "letter-spacing": "0.6px",
+          "text-transform": "uppercase"
+        },
+        "@utility type-code-base": {
+          "font-family": "var(--font-mono)",
+          "font-size": "var(--text-sm)",
+          "line-height": "20px",
+          "font-weight": "500",
+          "letter-spacing": "0px"
+        },
+        "@custom-variant dark (&:where(.dark, .dark *, [data-theme=\"dark\"], [data-theme=\"dark\"] *))": {}
+      },
+      "docs": "Brax tokens were added to your CSS file. Switch modes with attributes on <html> (or any element): data-theme=\"light|dark\", data-accent=\"orange|canary|racing-green|baby-blue\", data-density=\"comfortable|compact\", data-motion=\"precise|fluid\", data-expression=\"tactile|expressive\". Docs for agents: https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/llms.txt"
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "Brax cn + shared class helpers",
-      "description": "cn() that understands Brax theme classes, plus focusRing, pressable, disabledLook, popupMotion and scrim.",
+      "description": "cn() helper that merges Brax theme classes correctly, plus shared class helpers (focusRing, pressable, disabledLook, popupMotion, scrim). Installed automatically with every component.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -17,17 +660,27 @@
           "path": "registry/brax/lib/utils.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@brax/tokens"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/utils.md"
+      }
     },
     {
       "name": "alert-dialog",
       "type": "registry:ui",
-      "title": "Dialog",
-      "description": "Brax Design System: Dialog. Matches the Figma component of the same name.",
+      "title": "Alert Dialog",
+      "description": "Use for a blocking yes/no confirmation before an action that is hard to undo (merge, delete, publish). One prop call: title, description, confirm label, trigger. For non-blocking content panels use Sheet.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/button",
         "@brax/utils"
       ],
@@ -36,18 +689,28 @@
           "path": "registry/brax/ui/alert-dialog.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/alert-dialog.md",
+        "figma": [
+          "Dialog"
+        ]
+      }
     },
     {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Brax Design System: Alert. Matches the Figma component of the same name.",
+      "description": "Use for an inline message inside a page or panel: info, success, warning or error, with an optional action button. For a short-lived notice use toast(); for a page-level empty view use EmptyState.",
       "dependencies": [
         "class-variance-authority",
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -55,18 +718,28 @@
           "path": "registry/brax/ui/alert.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/alert.md",
+        "figma": [
+          "Alert"
+        ]
+      }
     },
     {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Brax Design System: Avatar. Matches the Figma component of the same name.",
+      "description": "Use to show who did something: a person (initials) or an agent (robot mark), in sm or md size.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -74,17 +747,27 @@
           "path": "registry/brax/ui/avatar.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/avatar.md",
+        "figma": [
+          "Avatar"
+        ]
+      }
     },
     {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Brax Design System: Badge. Matches the Figma component of the same name.",
+      "description": "Use for a short label or count with a tone (neutral, accent, success, warning, destructive, info, outline). For task lifecycle states use StatusBadge instead.",
       "dependencies": [
         "class-variance-authority"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -92,17 +775,27 @@
           "path": "registry/brax/ui/badge.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/badge.md",
+        "figma": [
+          "Badge"
+        ]
+      }
     },
     {
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Brax Design System: Breadcrumb. Matches the Figma component of the same name.",
+      "description": "Use to show where the current view sits in a hierarchy, from an array of labels. The last item is the current page.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -110,18 +803,28 @@
           "path": "registry/brax/ui/breadcrumb.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/breadcrumb.md",
+        "figma": [
+          "Breadcrumb"
+        ]
+      }
     },
     {
       "name": "button",
       "type": "registry:ui",
       "title": "Button (md, sm, icon)",
-      "description": "Brax Design System: Button (md, sm, icon). Matches the Figma component of the same name.",
+      "description": "Use for every clickable action. Variants primary, accent, secondary, outline, ghost, destructive; sizes md, sm and icon; optional leading icon prop. Built on Base UI Button.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -129,15 +832,27 @@
           "path": "registry/brax/ui/button.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/button.md",
+        "figma": [
+          "Button",
+          "Button · Small",
+          "Icon Button"
+        ]
+      }
     },
     {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "Brax Design System: Card. Matches the Figma component of the same name.",
+      "description": "Use to group related content on a surface: CardTitle plus CardContent. For a card that asks the user to decide something use DecisionCard.",
       "dependencies": [],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -145,18 +860,28 @@
           "path": "registry/brax/ui/card.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "layout"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/card.md",
+        "figma": [
+          "Card"
+        ]
+      }
     },
     {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Brax Design System: Checkbox. Matches the Figma component of the same name.",
+      "description": "Use for an on/off choice in a form or list, including the indeterminate state. The label is the children. For a setting that takes effect immediately use Switch.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -164,18 +889,28 @@
           "path": "registry/brax/ui/checkbox.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/checkbox.md",
+        "figma": [
+          "Checkbox"
+        ]
+      }
     },
     {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Disclosure",
-      "description": "Brax Design System: Disclosure. Matches the Figma component of the same name.",
+      "description": "Use for a disclosure section with a title and meta line that opens to show details such as logs or events.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -183,19 +918,29 @@
           "path": "registry/brax/ui/collapsible.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "layout"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/collapsible.md",
+        "figma": [
+          "Disclosure"
+        ]
+      }
     },
     {
       "name": "command",
       "type": "registry:ui",
       "title": "Command Palette",
-      "description": "Brax Design System: Command Palette. Matches the Figma component of the same name.",
+      "description": "Use for a keyboard command palette (Cmd+K): a searchable list of actions grouped by heading, with shortcuts. Built on cmdk: CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem.",
       "dependencies": [
         "@base-ui/react",
         "cmdk",
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/kbd",
         "@brax/utils"
       ],
@@ -204,17 +949,27 @@
           "path": "registry/brax/ui/command.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/command.md",
+        "figma": [
+          "Command Palette"
+        ]
+      }
     },
     {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Menu + Menu Item",
-      "description": "Brax Design System: Menu + Menu Item. Matches the Figma component of the same name.",
+      "description": "Use for a menu of actions on a trigger button: items with icons, shortcuts, separators and a destructive variant.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -222,17 +977,28 @@
           "path": "registry/brax/ui/dropdown-menu.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/dropdown-menu.md",
+        "figma": [
+          "Menu Item",
+          "Menu"
+        ]
+      }
     },
     {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "Brax Design System: Field. Matches the Figma component of the same name.",
+      "description": "Use to wrap any form control with a label, description and error message so they are linked for accessibility. Input, Textarea and Select expect to sit inside a Field.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -240,17 +1006,24 @@
           "path": "registry/brax/ui/field.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/field.md"
+      }
     },
     {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Brax Design System: Input. Matches the Figma component of the same name.",
+      "description": "Use for single-line text entry. Wrap it in Field for the label and error.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/field",
         "@brax/utils"
       ],
@@ -259,15 +1032,25 @@
           "path": "registry/brax/ui/input.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/input.md",
+        "figma": [
+          "Input"
+        ]
+      }
     },
     {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "Brax Design System: Kbd. Matches the Figma component of the same name.",
+      "description": "Use to show a keyboard key or shortcut such as Cmd+K inline in text, menus or buttons.",
       "dependencies": [],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -275,17 +1058,27 @@
           "path": "registry/brax/ui/kbd.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/kbd.md",
+        "figma": [
+          "Kbd"
+        ]
+      }
     },
     {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress Bar",
-      "description": "Brax Design System: Progress Bar. Matches the Figma component of the same name.",
+      "description": "Use for a determinate progress bar from 0 to 100 with a label, such as checks passed. For an unknown duration use Spinner; for a quota level use Meter.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -293,17 +1086,27 @@
           "path": "registry/brax/ui/progress.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/progress.md",
+        "figma": [
+          "Progress Bar"
+        ]
+      }
     },
     {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio",
-      "description": "Brax Design System: Radio. Matches the Figma component of the same name.",
+      "description": "Use to pick exactly one option from a short visible list. For a compact choice of two to four options use ToggleGroup; for long lists use Select.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -311,18 +1114,28 @@
           "path": "registry/brax/ui/radio-group.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/radio-group.md",
+        "figma": [
+          "Radio"
+        ]
+      }
     },
     {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Brax Design System: Select. Matches the Figma component of the same name.",
+      "description": "Use to pick one option from a list that is too long to show inline. Wrap in Field. Parts: Select, SelectTrigger, SelectContent, SelectItem.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/field",
         "@brax/utils"
       ],
@@ -331,18 +1144,28 @@
           "path": "registry/brax/ui/select.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/select.md",
+        "figma": [
+          "Select"
+        ]
+      }
     },
     {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Brax Design System: Sheet. Matches the Figma component of the same name.",
+      "description": "Use for a side panel that slides over the page for inspecting or editing without leaving the view. Not for confirmations; use AlertDialog.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -350,17 +1173,27 @@
           "path": "registry/brax/ui/sheet.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/sheet.md",
+        "figma": [
+          "Sheet"
+        ]
+      }
     },
     {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar Item",
-      "description": "Brax Design System: Sidebar Item. Matches the Figma component of the same name.",
+      "description": "Use for the app's left navigation: groups with a label and menu buttons that show an icon, an active state and an optional count.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -368,15 +1201,25 @@
           "path": "registry/brax/ui/sidebar.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/sidebar.md",
+        "figma": [
+          "Sidebar Item"
+        ]
+      }
     },
     {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Brax Design System: Skeleton. Matches the Figma component of the same name.",
+      "description": "Use as a loading placeholder in the shape of the content that is coming: line, block or circle.",
       "dependencies": [],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -384,17 +1227,27 @@
           "path": "registry/brax/ui/skeleton.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/skeleton.md",
+        "figma": [
+          "Skeleton"
+        ]
+      }
     },
     {
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Brax Design System: Slider. Matches the Figma component of the same name.",
+      "description": "Use to pick a number in a small range with a label and live value, such as max workers.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -402,17 +1255,27 @@
           "path": "registry/brax/ui/slider.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/slider.md",
+        "figma": [
+          "Slider"
+        ]
+      }
     },
     {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "Brax Design System: Spinner. Matches the Figma component of the same name.",
+      "description": "Use for a short wait of unknown length, in sm, md or lg. Prefer Skeleton when the layout of the coming content is known.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -420,17 +1283,27 @@
           "path": "registry/brax/ui/spinner.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/spinner.md",
+        "figma": [
+          "Spinner"
+        ]
+      }
     },
     {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Brax Design System: Switch. Matches the Figma component of the same name.",
+      "description": "Use for a setting that takes effect as soon as it is flipped. For a choice submitted with a form use Checkbox.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -438,15 +1311,25 @@
           "path": "registry/brax/ui/switch.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/switch.md",
+        "figma": [
+          "Switch"
+        ]
+      }
     },
     {
       "name": "table",
       "type": "registry:ui",
       "title": "Table + Table Row",
-      "description": "Brax Design System: Table + Table Row. Matches the Figma component of the same name.",
+      "description": "Use for rows of structured data with a header. TableCell has a mono option for IDs, SHAs and numbers; rows support data-state=\"selected\".",
       "dependencies": [],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -454,17 +1337,28 @@
           "path": "registry/brax/ui/table.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/table.md",
+        "figma": [
+          "Table Row",
+          "Table"
+        ]
+      }
     },
     {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs + Tab",
-      "description": "Brax Design System: Tabs + Tab. Matches the Figma component of the same name.",
+      "description": "Use to switch between views of the same object without leaving the page. Parts: Tabs, TabsList, TabsTrigger, TabsContent.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -472,17 +1366,28 @@
           "path": "registry/brax/ui/tabs.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/tabs.md",
+        "figma": [
+          "Tab",
+          "Tabs"
+        ]
+      }
     },
     {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Brax Design System: Textarea. Matches the Figma component of the same name.",
+      "description": "Use for multi-line text entry such as a brief or a comment. Wrap it in Field.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/field",
         "@brax/utils"
       ],
@@ -491,18 +1396,28 @@
           "path": "registry/brax/ui/textarea.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/textarea.md",
+        "figma": [
+          "Textarea"
+        ]
+      }
     },
     {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Brax Design System: Toast. Matches the Figma component of the same name.",
+      "description": "Use for a short, non-blocking notice after an action: call toast({ tone, title, body }) and render <Toaster /> once at the app root. Tones neutral, success, error, warning.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -510,17 +1425,27 @@
           "path": "registry/brax/ui/toast.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/toast.md",
+        "figma": [
+          "Toast"
+        ]
+      }
     },
     {
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Segmented Control",
-      "description": "Brax Design System: Segmented Control. Matches the Figma component of the same name.",
+      "description": "Use as a segmented control: a compact choice between two to four options, such as Light / Dark / System.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -528,17 +1453,27 @@
           "path": "registry/brax/ui/toggle-group.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/toggle-group.md",
+        "figma": [
+          "Segmented Control"
+        ]
+      }
     },
     {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Brax Design System: Tooltip. Matches the Figma component of the same name.",
+      "description": "Use to label an icon-only control or show its shortcut on hover and focus. Wrap the app in TooltipProvider. Not for essential information.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -546,17 +1481,27 @@
           "path": "registry/brax/ui/tooltip.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/tooltip.md",
+        "figma": [
+          "Tooltip"
+        ]
+      }
     },
     {
       "name": "code-block",
       "type": "registry:component",
       "title": "Code Block",
-      "description": "Brax Design System: Code Block. Matches the Figma component of the same name.",
+      "description": "Use to show a file or snippet: filename header, numbered lines and a copy button, in Geist Mono. No syntax colors by design.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -564,17 +1509,27 @@
           "path": "registry/brax/components/code-block.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "categories": [
+        "agent-ui"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/code-block.md",
+        "figma": [
+          "Code Block"
+        ]
+      }
     },
     {
       "name": "composer",
       "type": "registry:component",
       "title": "Composer",
-      "description": "Brax Design System: Composer. Matches the Figma component of the same name.",
+      "description": "Use for the chat input where a person messages an agent. Grows to 8 lines then scrolls; Enter sends, Shift+Enter adds a line; has a sending state.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/button",
         "@brax/utils"
       ],
@@ -583,17 +1538,27 @@
           "path": "registry/brax/components/composer.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "categories": [
+        "agent-ui"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/composer.md",
+        "figma": [
+          "Composer"
+        ]
+      }
     },
     {
       "name": "decision-card",
       "type": "registry:component",
       "title": "Decision Card",
-      "description": "Brax Design System: Decision Card. Matches the Figma component of the same name.",
+      "description": "Use when an agent needs a human decision: what is being asked, the evidence, two to four options with one recommended, and a confirm button.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/button",
         "@brax/status-badge",
         "@brax/utils"
@@ -603,15 +1568,25 @@
           "path": "registry/brax/components/decision-card.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "categories": [
+        "agent-ui"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/decision-card.md",
+        "figma": [
+          "Decision Card"
+        ]
+      }
     },
     {
       "name": "diff-block",
       "type": "registry:component",
       "title": "Diff Block",
-      "description": "Brax Design System: Diff Block. Matches the Figma component of the same name.",
+      "description": "Use to show a unified diff with added and removed lines colored and a filename header.",
       "dependencies": [],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/code-block",
         "@brax/utils"
       ],
@@ -620,15 +1595,25 @@
           "path": "registry/brax/components/diff-block.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "categories": [
+        "agent-ui"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/diff-block.md",
+        "figma": [
+          "Diff Block"
+        ]
+      }
     },
     {
       "name": "empty-state",
       "type": "registry:component",
       "title": "Empty State",
-      "description": "Brax Design System: Empty State. Matches the Figma component of the same name.",
+      "description": "Use when a view has no content yet: icon, title, one line of guidance and one action.",
       "dependencies": [],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -636,17 +1621,27 @@
           "path": "registry/brax/components/empty-state.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/empty-state.md",
+        "figma": [
+          "Empty State"
+        ]
+      }
     },
     {
       "name": "message",
       "type": "registry:component",
       "title": "Message",
-      "description": "Brax Design System: Message. Matches the Figma component of the same name.",
+      "description": "Use for one chat message from you, the manager agent or the system. Plain text only.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -654,15 +1649,25 @@
           "path": "registry/brax/components/message.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "categories": [
+        "agent-ui"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/message.md",
+        "figma": [
+          "Message"
+        ]
+      }
     },
     {
       "name": "meter",
       "type": "registry:component",
       "title": "Meter",
-      "description": "Brax Design System: Meter. Matches the Figma component of the same name.",
+      "description": "Use to show a level out of 10 as segments, such as quota or load. Segments fill with the accent color and turn warning when full.",
       "dependencies": [],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -670,15 +1675,25 @@
           "path": "registry/brax/components/meter.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/meter.md",
+        "figma": [
+          "Meter"
+        ]
+      }
     },
     {
       "name": "status-badge",
       "type": "registry:component",
       "title": "Status Badge",
-      "description": "Brax Design System: Status Badge. Matches the Figma component of the same name.",
+      "description": "Use for the lifecycle state of a task or agent run: queued, working, checking, in-review, needs-you, done, failed, cancelled.",
       "dependencies": [],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/utils"
       ],
       "files": [
@@ -686,15 +1701,25 @@
           "path": "registry/brax/components/status-badge.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "categories": [
+        "agent-ui"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/status-badge.md",
+        "figma": [
+          "Status Badge"
+        ]
+      }
     },
     {
       "name": "task-row",
       "type": "registry:component",
       "title": "Task Row",
-      "description": "Brax Design System: Task Row. Matches the Figma component of the same name.",
+      "description": "Use for one task in a list: title, meta line (branch, worker, SHA) and a StatusBadge, with selected and hover states.",
       "dependencies": [],
       "registryDependencies": [
+        "@brax/tokens",
         "@brax/status-badge",
         "@brax/utils"
       ],
@@ -702,6 +1727,86 @@
         {
           "path": "registry/brax/components/task-row.tsx",
           "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "agent-ui"
+      ],
+      "meta": {
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/task-row.md",
+        "figma": [
+          "Task Row"
+        ]
+      }
+    },
+    {
+      "name": "all",
+      "type": "registry:item",
+      "title": "Every Brax component",
+      "description": "Installs the tokens and every @brax component in one command. Use when starting a new app on the Brax look.",
+      "categories": [
+        "bundle"
+      ],
+      "registryDependencies": [
+        "@brax/tokens",
+        "@brax/alert-dialog",
+        "@brax/alert",
+        "@brax/avatar",
+        "@brax/badge",
+        "@brax/breadcrumb",
+        "@brax/button",
+        "@brax/card",
+        "@brax/checkbox",
+        "@brax/collapsible",
+        "@brax/command",
+        "@brax/dropdown-menu",
+        "@brax/field",
+        "@brax/input",
+        "@brax/kbd",
+        "@brax/progress",
+        "@brax/radio-group",
+        "@brax/select",
+        "@brax/sheet",
+        "@brax/sidebar",
+        "@brax/skeleton",
+        "@brax/slider",
+        "@brax/spinner",
+        "@brax/switch",
+        "@brax/table",
+        "@brax/tabs",
+        "@brax/textarea",
+        "@brax/toast",
+        "@brax/toggle-group",
+        "@brax/tooltip",
+        "@brax/code-block",
+        "@brax/composer",
+        "@brax/decision-card",
+        "@brax/diff-block",
+        "@brax/empty-state",
+        "@brax/message",
+        "@brax/meter",
+        "@brax/status-badge",
+        "@brax/task-row"
+      ]
+    },
+    {
+      "name": "agent-skill",
+      "type": "registry:item",
+      "title": "Brax UI agent skill",
+      "description": "A skill file for Claude Code (.claude/skills) and Codex (.agents/skills) that teaches coding agents how to pick, install and style @brax components. Install it once per project.",
+      "categories": [
+        "agents"
+      ],
+      "files": [
+        {
+          "path": "registry/brax/agent/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/brax-ui/SKILL.md"
+        },
+        {
+          "path": "registry/brax/agent/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/brax-ui/SKILL.md"
         }
       ]
     }

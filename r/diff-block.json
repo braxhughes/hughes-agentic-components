@@ -2,18 +2,28 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "diff-block",
   "title": "Diff Block",
-  "description": "Brax Design System: Diff Block. Matches the Figma component of the same name.",
+  "description": "Use to show a unified diff with added and removed lines colored and a filename header.",
   "dependencies": [],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/code-block",
     "@brax/utils"
   ],
   "files": [
     {
       "path": "registry/brax/components/diff-block.tsx",
-      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { BlockHeader } from \"@/components/code-block\"\n\n// Figma: Diff Block. Takes a unified diff; removed lines on the destructive tint,\n// added lines on the success tint, signs colored, text stays foreground.\ntype DiffBlockProps = React.ComponentProps<\"div\"> & { diff: string; file?: React.ReactNode }\n\nfunction DiffBlock({ diff, file, className, ...props }: DiffBlockProps) {\n  const lines = diff\n    .replace(/\\n$/, \"\")\n    .split(\"\\n\")\n    .filter((l) => !l.startsWith(\"+++\") && !l.startsWith(\"---\") && !l.startsWith(\"diff \") && !l.startsWith(\"index \"))\n  const added = lines.filter((l) => l.startsWith(\"+\")).length\n  const removed = lines.filter((l) => l.startsWith(\"-\")).length\n  return (\n    <div\n      data-slot=\"diff-block\"\n      className={cn(\"overflow-hidden rounded-container border-(length:--border-hairline) border-border bg-card\", className)}\n      {...props}\n    >\n      <BlockHeader file={file} extra={`  +${added} −${removed}`} text={diff} />\n      <pre className=\"overflow-x-auto py-brax-2\">\n        <code className=\"flex flex-col type-code-base\">\n          {lines.map((l, i) => {\n            const kind = l.startsWith(\"@@\") ? \"hunk\" : l.startsWith(\"+\") ? \"add\" : l.startsWith(\"-\") ? \"del\" : \"ctx\"\n            return (\n              <span\n                key={i}\n                data-kind={kind}\n                className={cn(\n                  \"flex gap-brax-3 px-brax-3 py-brax-half whitespace-pre\",\n                  kind === \"add\" && \"bg-success-subtle\",\n                  kind === \"del\" && \"bg-destructive-subtle\",\n                  kind === \"hunk\" && \"text-muted-foreground\"\n                )}\n              >\n                <span\n                  aria-hidden\n                  className={cn(\n                    \"w-[1ch] shrink-0 select-none\",\n                    kind === \"add\" ? \"text-success-text\" : kind === \"del\" ? \"text-destructive-text\" : \"text-muted-foreground\"\n                  )}\n                >\n                  {kind === \"add\" ? \"+\" : kind === \"del\" ? \"-\" : \" \"}\n                </span>\n                <span className={kind === \"hunk\" ? \"\" : \"text-foreground\"}>{kind === \"ctx\" || kind === \"hunk\" ? l.replace(/^ /, \"\") : l.slice(1)}</span>\n              </span>\n            )\n          })}\n        </code>\n      </pre>\n    </div>\n  )\n}\n\nexport { DiffBlock, type DiffBlockProps }\n",
+      "content": "import * as React from \"react\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\nimport { BlockHeader } from \"@/components/code-block\"\n\n// Figma: Diff Block. Takes a unified diff; removed lines on the destructive tint,\n// added lines on the success tint, signs colored, text stays foreground.\ntype DiffBlockProps = React.ComponentProps<\"div\"> & { diff: string; file?: React.ReactNode }\n\nfunction DiffBlock({ diff, file, className, ...props }: DiffBlockProps) {\n  const lines = diff\n    .replace(/\\n$/, \"\")\n    .split(\"\\n\")\n    .filter((l) => !l.startsWith(\"+++\") && !l.startsWith(\"---\") && !l.startsWith(\"diff \") && !l.startsWith(\"index \"))\n  const added = lines.filter((l) => l.startsWith(\"+\")).length\n  const removed = lines.filter((l) => l.startsWith(\"-\")).length\n  return (\n    <div\n      data-slot=\"diff-block\"\n      className={cn(\"overflow-hidden rounded-container border-(length:--border-hairline) border-border bg-card\", className)}\n      {...props}\n    >\n      <BlockHeader file={file} extra={`  +${added} −${removed}`} text={diff} />\n      <pre tabIndex={0} aria-label={typeof file === \"string\" ? `Diff of ${file}` : \"Diff\"} className={cn(\"overflow-x-auto py-brax-2\", focusRing)}>\n        <code className=\"flex flex-col type-code-base\">\n          {lines.map((l, i) => {\n            const kind = l.startsWith(\"@@\") ? \"hunk\" : l.startsWith(\"+\") ? \"add\" : l.startsWith(\"-\") ? \"del\" : \"ctx\"\n            return (\n              <span\n                key={i}\n                data-kind={kind}\n                className={cn(\n                  \"flex gap-brax-3 px-brax-3 py-brax-half whitespace-pre\",\n                  kind === \"add\" && \"bg-success-subtle\",\n                  kind === \"del\" && \"bg-destructive-subtle\",\n                  kind === \"hunk\" && \"text-muted-foreground\"\n                )}\n              >\n                <span\n                  aria-hidden\n                  className={cn(\n                    \"w-[1ch] shrink-0 select-none\",\n                    kind === \"add\" ? \"text-success-text\" : kind === \"del\" ? \"text-destructive-text\" : \"text-muted-foreground\"\n                  )}\n                >\n                  {kind === \"add\" ? \"+\" : kind === \"del\" ? \"-\" : \" \"}\n                </span>\n                <span className={kind === \"hunk\" ? \"\" : \"text-foreground\"}>{kind === \"ctx\" || kind === \"hunk\" ? l.replace(/^ /, \"\") : l.slice(1)}</span>\n              </span>\n            )\n          })}\n        </code>\n      </pre>\n    </div>\n  )\n}\n\nexport { DiffBlock, type DiffBlockProps }\n",
       "type": "registry:component"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/diff-block.md",
+    "figma": [
+      "Diff Block"
+    ]
+  },
+  "categories": [
+    "agent-ui"
   ],
   "type": "registry:component"
 }

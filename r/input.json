@@ -2,11 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "input",
   "title": "Input",
-  "description": "Brax Design System: Input. Matches the Figma component of the same name.",
+  "description": "Use for single-line text entry. Wrap it in Field for the label and error.",
   "dependencies": [
     "@base-ui/react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/field",
     "@brax/utils"
   ],
@@ -16,6 +17,15 @@
       "content": "import { Input as InputPrimitive } from \"@base-ui/react/input\"\n\nimport { cn } from \"@/lib/utils\"\nimport { fieldControl } from \"@/components/ui/field\"\n\n// Figma: Input. Wrap in <Field label=\"Goal\"> for the label and error hint.\nfunction Input({ className, ...props }: InputPrimitive.Props) {\n  return <InputPrimitive data-slot=\"input\" className={cn(fieldControl, className)} {...props} />\n}\n\nexport { Input }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/input.md",
+    "figma": [
+      "Input"
+    ]
+  },
+  "categories": [
+    "forms"
   ],
   "type": "registry:ui"
 }

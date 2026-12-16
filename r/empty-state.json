@@ -2,9 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "empty-state",
   "title": "Empty State",
-  "description": "Brax Design System: Empty State. Matches the Figma component of the same name.",
+  "description": "Use when a view has no content yet: icon, title, one line of guidance and one action.",
   "dependencies": [],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -13,6 +14,15 @@
       "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Empty State. What is missing, why, and one action. The dashed hairline marks a placeholder area.\ntype EmptyStateProps = Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  icon?: React.ReactNode\n  title: React.ReactNode\n  action?: React.ReactNode\n}\n\nfunction EmptyState({ icon, title, action, className, children, ...props }: EmptyStateProps) {\n  return (\n    <div\n      data-slot=\"empty-state\"\n      className={cn(\n        \"flex flex-col items-center gap-brax-3 rounded-container-lg border-(length:--border-hairline) border-dashed border-border px-brax-6 py-brax-7 text-center\",\n        className\n      )}\n      {...props}\n    >\n      {icon && (\n        <div className=\"flex size-12 items-center justify-center rounded-container bg-muted text-foreground [&_svg]:size-(--icon-xl)\">{icon}</div>\n      )}\n      <h3 className=\"text-foreground type-heading-h3\">{title}</h3>\n      {children && <p className=\"max-w-[44ch] text-muted-foreground type-body-small\">{children}</p>}\n      {action}\n    </div>\n  )\n}\n\nexport { EmptyState, type EmptyStateProps }\n",
       "type": "registry:component"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/empty-state.md",
+    "figma": [
+      "Empty State"
+    ]
+  },
+  "categories": [
+    "feedback"
   ],
   "type": "registry:component"
 }

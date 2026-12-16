@@ -1,6 +1,6 @@
 {
   "name": "@brax/design-system",
-  "version": "1.3.2",
+  "version": "1.4.1",
   "private": true,
   "description": "Brax Design System tokens: CSS variables, Tailwind v4 theme, Motion timing, SwiftUI and Compose. Source of truth: Figma file DrhKpTvm61wOCmS26pJDN4.",
   "type": "module",
@@ -26,7 +26,7 @@
   ],
   "scripts": {
     "build": "python3 scripts/build.py",
-    "registry": "shadcn build registry.json -o r",
+    "registry": "node scripts/registry.mjs && shadcn build registry.json -o r",
     "gallery": "vite --config site/vite.config.ts",
     "gallery:build": "vite build --config site/vite.config.ts",
     "typecheck": "tsc -p ."
@@ -44,7 +44,10 @@
     "clsx": "2.1.1",
     "cmdk": "1.1.1",
     "lucide-react": "1.52.0",
+    "pixelmatch": "7.2.0",
     "playwright-core": "1.63.0",
+    "pngjs": "7.0.0",
+    "postcss": "8.5.29",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "shadcn": "4.21.3",

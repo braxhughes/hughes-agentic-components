@@ -2,11 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "switch",
   "title": "Switch",
-  "description": "Brax Design System: Switch. Matches the Figma component of the same name.",
+  "description": "Use for a setting that takes effect as soon as it is flipped. For a choice submitted with a form use Checkbox.",
   "dependencies": [
     "@base-ui/react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -15,6 +16,15 @@
       "content": "import * as React from \"react\"\nimport { Switch as SwitchPrimitive } from \"@base-ui/react/switch\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\n\n// Figma: Switch. On -> checked. Label -> children. Thumb travel uses the fast duration\n// and the standard ease of the active Motion mode.\ntype SwitchProps = SwitchPrimitive.Root.Props & { children?: React.ReactNode }\n\nfunction Switch({ className, children, ...props }: SwitchProps) {\n  const control = (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      className={cn(\n        \"relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full border-(length:--border-hairline) border-input bg-muted px-brax-half\",\n        \"transition-colors duration-(--duration-fast) ease-standard\",\n        \"data-checked:border-transparent data-checked:bg-accent data-disabled:cursor-not-allowed\",\n        focusRing,\n        !children && className\n      )}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot=\"switch-thumb\"\n        className=\"block size-4 rounded-full bg-card shadow-brax-raised transition-transform duration-(--duration-fast) ease-standard data-checked:translate-x-4\"\n      />\n    </SwitchPrimitive.Root>\n  )\n  if (!children) return control\n  return (\n    <label\n      data-slot=\"switch-label\"\n      className={cn(\n        \"inline-flex items-center gap-brax-2 text-foreground type-body-small has-data-disabled:cursor-not-allowed has-data-disabled:opacity-(--opacity-disabled)\",\n        className\n      )}\n    >\n      {control}\n      {children}\n    </label>\n  )\n}\n\nexport { Switch, type SwitchProps }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/switch.md",
+    "figma": [
+      "Switch"
+    ]
+  },
+  "categories": [
+    "forms"
   ],
   "type": "registry:ui"
 }

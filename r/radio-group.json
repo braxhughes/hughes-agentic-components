@@ -2,11 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radio-group",
   "title": "Radio",
-  "description": "Brax Design System: Radio. Matches the Figma component of the same name.",
+  "description": "Use to pick exactly one option from a short visible list. For a compact choice of two to four options use ToggleGroup; for long lists use Select.",
   "dependencies": [
     "@base-ui/react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -15,6 +16,15 @@
       "content": "import * as React from \"react\"\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\"\nimport { RadioGroup as RadioGroupPrimitive } from \"@base-ui/react/radio-group\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\n\n// Figma: Radio. <RadioGroup value=\"codex\"><RadioGroupItem value=\"codex\">Codex implements</RadioGroupItem></RadioGroup>\nfunction RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {\n  return <RadioGroupPrimitive data-slot=\"radio-group\" className={cn(\"flex flex-col gap-brax-3\", className)} {...props} />\n}\n\ntype RadioGroupItemProps = RadioPrimitive.Root.Props & { children?: React.ReactNode }\n\nfunction RadioGroupItem({ className, children, ...props }: RadioGroupItemProps) {\n  const control = (\n    <RadioPrimitive.Root\n      data-slot=\"radio\"\n      className={cn(\n        \"flex size-[18px] shrink-0 items-center justify-center rounded-full border-(length:--border-strong) border-input bg-card\",\n        \"transition-colors duration-(--duration-fast) ease-standard data-checked:border-primary data-checked:bg-primary data-disabled:cursor-not-allowed\",\n        focusRing,\n        !children && className\n      )}\n      {...props}\n    >\n      <RadioPrimitive.Indicator className=\"size-1.5 rounded-full bg-primary-foreground\" />\n    </RadioPrimitive.Root>\n  )\n  if (!children) return control\n  return (\n    <label\n      data-slot=\"radio-label\"\n      className={cn(\n        \"inline-flex items-center gap-brax-2 text-foreground type-body-small has-data-disabled:cursor-not-allowed has-data-disabled:opacity-(--opacity-disabled)\",\n        className\n      )}\n    >\n      {control}\n      {children}\n    </label>\n  )\n}\n\nexport { RadioGroup, RadioGroupItem }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/radio-group.md",
+    "figma": [
+      "Radio"
+    ]
+  },
+  "categories": [
+    "forms"
   ],
   "type": "registry:ui"
 }

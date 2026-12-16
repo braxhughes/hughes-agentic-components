@@ -45,7 +45,7 @@ if (process.env.OVERLAYS) {
   await page.getByRole("button", { name: /Merge/ }).click(); await shot("dialog"); await page.keyboard.press("Escape")
   await page.getByRole("button", { name: /Command palette/ }).click(); await page.keyboard.type("re"); await shot("command"); await page.keyboard.press("Escape")
   await page.getByRole("button", { name: "Open sheet" }).click(); await shot("sheet"); await page.keyboard.press("Escape")
-  await page.locator('section[data-section="Form Controls"]').scrollIntoViewIfNeeded()
+  await page.locator('section[data-section="Forms"]').scrollIntoViewIfNeeded()
   await page.getByRole("combobox").first().click(); await shot("select"); await page.keyboard.press("Escape")
 }
 await browser.close(); server.close()

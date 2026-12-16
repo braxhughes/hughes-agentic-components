@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cn, focusRing } from "@/lib/utils"
 import { BlockHeader } from "@/components/code-block"
 
 // Figma: Diff Block. Takes a unified diff; removed lines on the destructive tint,
@@ -21,7 +21,7 @@ function DiffBlock({ diff, file, className, ...props }: DiffBlockProps) {
       {...props}
     >
       <BlockHeader file={file} extra={`  +${added} −${removed}`} text={diff} />
-      <pre className="overflow-x-auto py-brax-2">
+      <pre tabIndex={0} aria-label={typeof file === "string" ? `Diff of ${file}` : "Diff"} className={cn("overflow-x-auto py-brax-2", focusRing)}>
         <code className="flex flex-col type-code-base">
           {lines.map((l, i) => {
             const kind = l.startsWith("@@") ? "hunk" : l.startsWith("+") ? "add" : l.startsWith("-") ? "del" : "ctx"

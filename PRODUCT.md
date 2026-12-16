@@ -17,7 +17,7 @@ adaptive
 
 One design system that agents can read and build from, across web, iOS and Android.
 
-Today it holds one look: tokens for every platform, five mode switches (theme, accent, density, motion, expression) and 42 components installable with shadcn. The goal is a system where whole looks can be added as **profiles**, so anyone can turn a large set of styles into something AI agents build from reliably.
+Today it holds one look: tokens for every platform, five mode switches (theme, accent, density, motion, expression) and 38 React components (covering the 42 Figma components) installable with shadcn, plus a `@brax/tokens` item, `llms.txt`, per-component docs and an agent skill. The goal is a system where whole looks can be added as **profiles**, so anyone can turn a large set of styles into something AI agents build from reliably.
 
 Success means:
 - An agent given a profile builds UI that matches it, with no raw values and no guessing.
@@ -26,7 +26,7 @@ Success means:
 
 ## Positioning
 
-Most design systems are written for people and read by agents as an afterthought. This one is built for agents first: every token carries its web, SwiftUI and Compose name, every Figma component carries a `[code]` block and a `figma-map.json` entry, and component props mirror Figma properties exactly. Profiles extend that machine-readable contract to any aesthetic, not just Brax's own.
+Most design systems are written for people and read by agents as an afterthought. This one is built for agents first: every token carries its web, SwiftUI and Compose name, every Figma component carries a `[code]` block and a `figma-map.json` entry, and component props mirror Figma properties exactly. The registry is self-contained and ships `llms.txt`, per-component docs and an agent skill. Profiles extend that machine-readable contract to any aesthetic, not just Brax's own.
 
 ## Operating Context
 
@@ -41,7 +41,8 @@ Most design systems are written for people and read by agents as an afterthought
 **Today**
 - Tokens for web (CSS variables, Tailwind v4 theme, Motion timing), SwiftUI (`BraxTokens` Swift package) and Compose (`BraxTheme.kt`).
 - Five switches: theme (light, dark), accent (orange, canary, racing-green, baby-blue), density (comfortable, compact), motion (precise, fluid), expression (tactile, expressive). Reduced motion zeroes durations and press scale.
-- 42 React components (Tailwind v4, Base UI) as a shadcn registry. Classes use Brax tokens only.
+- 38 React components (Tailwind v4, Base UI) as a shadcn registry, covering the 42 Figma components. Each depends on `@brax/tokens`, so installs are self-contained. Classes use Brax tokens only.
+- Agent docs: `llms.txt`, `docs/components/`, and the `@brax/agent-skill` item.
 - Native components are named in `figma-map.json` but not built yet.
 
 **Terminology**

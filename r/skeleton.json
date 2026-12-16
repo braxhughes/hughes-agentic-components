@@ -2,9 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "skeleton",
   "title": "Skeleton",
-  "description": "Brax Design System: Skeleton. Matches the Figma component of the same name.",
+  "description": "Use as a loading placeholder in the shape of the content that is coming: line, block or circle.",
   "dependencies": [],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -13,6 +14,15 @@
       "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Skeleton. Shape -> shape. Size it with className (h-3 w-60, size-10...).\nconst shapes = {\n  line: \"h-3 w-60 rounded-full\",\n  block: \"h-24 w-60 rounded-container\",\n  circle: \"size-10 rounded-full\",\n} as const\n\ntype SkeletonProps = React.ComponentProps<\"div\"> & { shape?: keyof typeof shapes }\n\nfunction Skeleton({ shape = \"line\", className, ...props }: SkeletonProps) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      aria-hidden\n      className={cn(\"animate-pulse bg-muted motion-reduce:animate-none\", shapes[shape], className)}\n      {...props}\n    />\n  )\n}\n\nexport { Skeleton, type SkeletonProps }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/skeleton.md",
+    "figma": [
+      "Skeleton"
+    ]
+  },
+  "categories": [
+    "feedback"
   ],
   "type": "registry:ui"
 }

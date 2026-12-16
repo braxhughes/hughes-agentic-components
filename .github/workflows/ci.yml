@@ -45,18 +45,19 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Typecheck registry and gallery
         run: npx tsc -p .
-      - name: Built registry files match the sources
+      - name: Registry, agent docs and built registry files match the sources
         run: |
+          node scripts/registry.mjs
           npx shadcn build registry.json -o r
-          git diff --exit-code -- r registry.json
-          test -z "$(git status --porcelain -- r)"
-      - name: Install every component into a fresh project and build it
-        run: ./site/scripts/consumer-test.sh "$RUNNER_TEMP/consumer"
+          git diff --exit-code -- r registry.json llms.txt docs/components registry/brax/agent
+          test -z "$(git status --porcelain -- r docs/components registry/brax/agent llms.txt)"
       - name: Render the gallery in Chromium (fails on any page error)
         run: |
           npx vite build --config site/vite.config.ts
           npx playwright-core install chromium
           OVERLAYS=light node site/scripts/shoot.mjs "$RUNNER_TEMP/shots" theme=light theme=dark "theme=light&accent=racing-green&density=compact&expression=expressive"
+      - name: Install every item into a stock shadcn project and match the gallery pixel for pixel
+        run: ./site/scripts/consumer-test.sh "$RUNNER_TEMP/consumer"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

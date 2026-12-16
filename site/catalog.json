@@ -1,0 +1,357 @@
+{
+  "version": "v1.4.1",
+  "repo": "braxhughes/hughes-agentic-components",
+  "setup": [
+    "npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json",
+    "npx shadcn@latest add @brax/button",
+    "npx shadcn@latest add @brax/agent-skill"
+  ],
+  "llms": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/llms.txt",
+  "items": [
+    {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "description": "Use for a blocking yes/no confirmation before an action that is hard to undo (merge, delete, publish). One prop call: title, description, confirm label, trigger. For non-blocking content panels use Sheet.",
+      "category": "overlays",
+      "usage": [
+        "<AlertDialog title=\"Merge into main?\" description=\"...\" confirm=\"Merge\" />"
+      ]
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "description": "Use for an inline message inside a page or panel: info, success, warning or error, with an optional action button. For a short-lived notice use toast(); for a page-level empty view use EmptyState.",
+      "category": "feedback",
+      "usage": [
+        "<Alert tone=\"error\" title=\"Blocked: auth failed\" action={<Button size=\"sm\" variant=\"outline\">Retry</Button>}>...</Alert>"
+      ]
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "description": "Use to show who did something: a person (initials) or an agent (robot mark), in sm or md size.",
+      "category": "data-display",
+      "usage": [
+        "<Avatar kind=\"agent\" size=\"md\" initials=\"BH\" />"
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "description": "Use for a short label or count with a tone (neutral, accent, success, warning, destructive, info, outline). For task lifecycle states use StatusBadge instead.",
+      "category": "data-display",
+      "usage": [
+        "<Badge tone=\"success\">Passed</Badge>"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Use to show where the current view sits in a hierarchy, from an array of labels. The last item is the current page.",
+      "category": "navigation",
+      "usage": [
+        "<Breadcrumb items={[\"Projects\",\"ade-spike\",\"ui/foundation\"]} />"
+      ]
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Use for every clickable action. Variants primary, accent, secondary, outline, ghost, destructive; sizes md, sm and icon; optional leading icon prop. Built on Base UI Button.",
+      "category": "actions",
+      "usage": [
+        "<Button variant=\"accent\" size=\"md\" icon={<Plus />}>Label</Button>",
+        "<Button variant=\"secondary\" size=\"sm\">Label</Button>",
+        "<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\"><Ellipsis /></Button>"
+      ]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "description": "Use to group related content on a surface: CardTitle plus CardContent. For a card that asks the user to decide something use DecisionCard.",
+      "category": "layout",
+      "usage": [
+        "<Card><CardTitle>Needs you</CardTitle><CardContent>...</CardContent></Card>"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "Use for an on/off choice in a form or list, including the indeterminate state. The label is the children. For a setting that takes effect immediately use Switch.",
+      "category": "forms",
+      "usage": [
+        "<Checkbox checked={true | false | \"indeterminate\"}>Run checks</Checkbox>"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "title": "Disclosure",
+      "description": "Use for a disclosure section with a title and meta line that opens to show details such as logs or events.",
+      "category": "layout",
+      "usage": [
+        "<Collapsible title=\"Inspect\" meta=\"events · worktrees · logs\">...</Collapsible>"
+      ]
+    },
+    {
+      "name": "command",
+      "title": "Command Palette",
+      "description": "Use for a keyboard command palette (Cmd+K): a searchable list of actions grouped by heading, with shortcuts. Built on cmdk: CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem.",
+      "category": "overlays",
+      "usage": [
+        "<CommandDialog><CommandInput /><CommandList>...</CommandList></CommandDialog>"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Menu + Menu Item",
+      "description": "Use for a menu of actions on a trigger button: items with icons, shortcuts, separators and a destructive variant.",
+      "category": "overlays",
+      "usage": [
+        "<DropdownMenuItem variant=\"destructive\"><Trash2 />Delete<DropdownMenuShortcut>⌫</DropdownMenuShortcut></DropdownMenuItem>",
+        "<DropdownMenu><DropdownMenuTrigger /><DropdownMenuContent>...</DropdownMenuContent></DropdownMenu>"
+      ]
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "description": "Use to wrap any form control with a label, description and error message so they are linked for accessibility. Input, Textarea and Select expect to sit inside a Field.",
+      "category": "forms",
+      "usage": []
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "description": "Use for single-line text entry. Wrap it in Field for the label and error.",
+      "category": "forms",
+      "usage": [
+        "<Field label=\"Goal\"><Input value={goal} /></Field>"
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "description": "Use to show a keyboard key or shortcut such as Cmd+K inline in text, menus or buttons.",
+      "category": "data-display",
+      "usage": [
+        "<Kbd>⌘K</Kbd>"
+      ]
+    },
+    {
+      "name": "progress",
+      "title": "Progress Bar",
+      "description": "Use for a determinate progress bar from 0 to 100 with a label, such as checks passed. For an unknown duration use Spinner; for a quota level use Meter.",
+      "category": "feedback",
+      "usage": [
+        "<Progress value={50} label=\"Checks\" />"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio",
+      "description": "Use to pick exactly one option from a short visible list. For a compact choice of two to four options use ToggleGroup; for long lists use Select.",
+      "category": "forms",
+      "usage": [
+        "<RadioGroup value=\"codex\"><RadioGroupItem value=\"codex\">Codex implements</RadioGroupItem></RadioGroup>"
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "description": "Use to pick one option from a list that is too long to show inline. Wrap in Field. Parts: Select, SelectTrigger, SelectContent, SelectItem.",
+      "category": "forms",
+      "usage": [
+        "<Field label=\"Worker model\"><Select value={model} onValueChange={setModel}><SelectTrigger /><SelectContent><SelectItem value=\"opus\">claude-opus</SelectItem></SelectContent></Select></Field>"
+      ]
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet",
+      "description": "Use for a side panel that slides over the page for inspecting or editing without leaving the view. Not for confirmations; use AlertDialog.",
+      "category": "overlays",
+      "usage": [
+        "<Sheet side=\"right\"><SheetContent title=\"Inspect\">...</SheetContent></Sheet>"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar Item",
+      "description": "Use for the app's left navigation: groups with a label and menu buttons that show an icon, an active state and an optional count.",
+      "category": "navigation",
+      "usage": [
+        "<SidebarMenuButton isActive icon={<Folder />} count={3}>ade-spike</SidebarMenuButton>"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "description": "Use as a loading placeholder in the shape of the content that is coming: line, block or circle.",
+      "category": "feedback",
+      "usage": [
+        "<Skeleton shape=\"line\" className=\"w-60\" />"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "Use to pick a number in a small range with a label and live value, such as max workers.",
+      "category": "forms",
+      "usage": [
+        "<Slider label=\"Max workers\" value={2} min={1} max={3} />"
+      ]
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "description": "Use for a short wait of unknown length, in sm, md or lg. Prefer Skeleton when the layout of the coming content is known.",
+      "category": "feedback",
+      "usage": [
+        "<Spinner size=\"md\" />"
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "description": "Use for a setting that takes effect as soon as it is flipped. For a choice submitted with a form use Checkbox.",
+      "category": "forms",
+      "usage": [
+        "<Switch checked={on}>Allow paid usage</Switch>"
+      ]
+    },
+    {
+      "name": "table",
+      "title": "Table + Table Row",
+      "description": "Use for rows of structured data with a header. TableCell has a mono option for IDs, SHAs and numbers; rows support data-state=\"selected\".",
+      "category": "data-display",
+      "usage": [
+        "<TableRow data-state=\"selected\"><TableCell>...</TableCell></TableRow>",
+        "<Table><TableHeader>...</TableHeader><TableBody>...</TableBody></Table>"
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs + Tab",
+      "description": "Use to switch between views of the same object without leaving the page. Parts: Tabs, TabsList, TabsTrigger, TabsContent.",
+      "category": "navigation",
+      "usage": [
+        "<TabsTrigger value=\"results\">Results</TabsTrigger>",
+        "<Tabs value=\"results\"><TabsList>...</TabsList></Tabs>"
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "Use for multi-line text entry such as a brief or a comment. Wrap it in Field.",
+      "category": "forms",
+      "usage": [
+        "<Field label=\"Brief\"><Textarea /></Field>"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "description": "Use for a short, non-blocking notice after an action: call toast({ tone, title, body }) and render <Toaster /> once at the app root. Tones neutral, success, error, warning.",
+      "category": "feedback",
+      "usage": [
+        "toast({ tone: \"error\", title: \"Worker crashed\", body: \"...\" })"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Segmented Control",
+      "description": "Use as a segmented control: a compact choice between two to four options, such as Light / Dark / System.",
+      "category": "forms",
+      "usage": [
+        "<ToggleGroup type=\"single\" value=\"system\"><ToggleGroupItem value=\"light\">Light</ToggleGroupItem>...</ToggleGroup>"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "Use to label an icon-only control or show its shortcut on hover and focus. Wrap the app in TooltipProvider. Not for essential information.",
+      "category": "overlays",
+      "usage": [
+        "<Tooltip content=\"Copy SHA\" shortcut=\"⌘⇧C\">{trigger}</Tooltip>"
+      ]
+    },
+    {
+      "name": "code-block",
+      "title": "Code Block",
+      "description": "Use to show a file or snippet: filename header, numbered lines and a copy button, in Geist Mono. No syntax colors by design.",
+      "category": "agent-ui",
+      "usage": [
+        "<CodeBlock file=\"globals.css\" code={src} />"
+      ]
+    },
+    {
+      "name": "composer",
+      "title": "Composer",
+      "description": "Use for the chat input where a person messages an agent. Grows to 8 lines then scrolls; Enter sends, Shift+Enter adds a line; has a sending state.",
+      "category": "agent-ui",
+      "usage": [
+        "<Composer onSend={send} sending={false} />"
+      ]
+    },
+    {
+      "name": "decision-card",
+      "title": "Decision Card",
+      "description": "Use when an agent needs a human decision: what is being asked, the evidence, two to four options with one recommended, and a confirm button.",
+      "category": "agent-ui",
+      "usage": [
+        "<DecisionCard title what evidence={[...]} options={[...]} recommended={0} onConfirm />"
+      ]
+    },
+    {
+      "name": "diff-block",
+      "title": "Diff Block",
+      "description": "Use to show a unified diff with added and removed lines colored and a filename header.",
+      "category": "agent-ui",
+      "usage": [
+        "<DiffBlock file=\"style.css\" diff={unified} />"
+      ]
+    },
+    {
+      "name": "empty-state",
+      "title": "Empty State",
+      "description": "Use when a view has no content yet: icon, title, one line of guidance and one action.",
+      "category": "feedback",
+      "usage": [
+        "<EmptyState icon={<GitBranch />} title=\"No tasks yet\" action={<Button variant=\"accent\">Write a goal</Button>}>...</EmptyState>"
+      ]
+    },
+    {
+      "name": "message",
+      "title": "Message",
+      "description": "Use for one chat message from you, the manager agent or the system. Plain text only.",
+      "category": "agent-ui",
+      "usage": [
+        "<Message role=\"manager\">{text}</Message>"
+      ]
+    },
+    {
+      "name": "meter",
+      "title": "Meter",
+      "description": "Use to show a level out of 10 as segments, such as quota or load. Segments fill with the accent color and turn warning when full.",
+      "category": "data-display",
+      "usage": [
+        "<Meter level={8} label=\"Quota\" />"
+      ]
+    },
+    {
+      "name": "status-badge",
+      "title": "Status Badge",
+      "description": "Use for the lifecycle state of a task or agent run: queued, working, checking, in-review, needs-you, done, failed, cancelled.",
+      "category": "agent-ui",
+      "usage": [
+        "<StatusBadge state=\"needs-you\" />"
+      ]
+    },
+    {
+      "name": "task-row",
+      "title": "Task Row",
+      "description": "Use for one task in a list: title, meta line (branch, worker, SHA) and a StatusBadge, with selected and hover states.",
+      "category": "agent-ui",
+      "usage": [
+        "<TaskRow title=\"...\" meta=\"branch · worker · sha\" state=\"working\" selected />"
+      ]
+    }
+  ]
+}

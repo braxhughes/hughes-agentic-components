@@ -2,12 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checkbox",
   "title": "Checkbox",
-  "description": "Brax Design System: Checkbox. Matches the Figma component of the same name.",
+  "description": "Use for an on/off choice in a form or list, including the indeterminate state. The label is the children. For a setting that takes effect immediately use Switch.",
   "dependencies": [
     "@base-ui/react",
     "lucide-react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -16,6 +17,15 @@
       "content": "import * as React from \"react\"\nimport { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\"\nimport { Check, Minus } from \"lucide-react\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\n\n// Figma: Checkbox. Checked = false | true | \"indeterminate\" (Mixed). Label -> children.\ntype CheckboxProps = Omit<CheckboxPrimitive.Root.Props, \"checked\" | \"defaultChecked\"> & {\n  checked?: boolean | \"indeterminate\"\n  defaultChecked?: boolean\n  children?: React.ReactNode\n}\n\nfunction Checkbox({ checked, className, children, ...props }: CheckboxProps) {\n  const indeterminate = checked === \"indeterminate\"\n  const box = (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      checked={indeterminate ? false : checked}\n      indeterminate={indeterminate || props.indeterminate}\n      className={cn(\n        \"peer flex size-[18px] shrink-0 items-center justify-center rounded-control-sm border-(length:--border-strong) border-input bg-card text-primary-foreground\",\n        \"transition-colors duration-(--duration-fast) ease-standard\",\n        \"data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary\",\n        \"data-disabled:cursor-not-allowed\",\n        focusRing,\n        !children && className\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator className=\"flex [&_svg]:size-(--icon-sm)\" keepMounted={false}>\n        {indeterminate || props.indeterminate ? <Minus aria-hidden strokeWidth={3} /> : <Check aria-hidden strokeWidth={3} />}\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  )\n  if (!children) return box\n  return (\n    <label\n      data-slot=\"checkbox-label\"\n      className={cn(\n        \"inline-flex items-center gap-brax-2 text-foreground type-body-small has-data-disabled:cursor-not-allowed has-data-disabled:opacity-(--opacity-disabled)\",\n        className\n      )}\n    >\n      {box}\n      {children}\n    </label>\n  )\n}\n\nexport { Checkbox, type CheckboxProps }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/checkbox.md",
+    "figma": [
+      "Checkbox"
+    ]
+  },
+  "categories": [
+    "forms"
   ],
   "type": "registry:ui"
 }

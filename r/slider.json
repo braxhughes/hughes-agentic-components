@@ -2,11 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "slider",
   "title": "Slider",
-  "description": "Brax Design System: Slider. Matches the Figma component of the same name.",
+  "description": "Use to pick a number in a small range with a label and live value, such as max workers.",
   "dependencies": [
     "@base-ui/react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -15,6 +16,15 @@
       "content": "import * as React from \"react\"\nimport { Slider as SliderPrimitive } from \"@base-ui/react/slider\"\n\nimport { cn, focusRing } from \"@/lib/utils\"\n\n// Figma: Slider. Mono label on the left, current value on the right, accent fill.\ntype SliderProps = SliderPrimitive.Root.Props & { label?: React.ReactNode; showValue?: boolean }\n\nfunction Slider({ label, showValue = true, className, ...props }: SliderProps) {\n  return (\n    <SliderPrimitive.Root data-slot=\"slider\" className={cn(\"flex w-full flex-col gap-brax-2\", className)} {...props}>\n      {(label || showValue) && (\n        <div className=\"flex items-center justify-between\">\n          {label && <SliderPrimitive.Label className=\"text-muted-foreground type-label-mono\">{label}</SliderPrimitive.Label>}\n          {showValue && <SliderPrimitive.Value className=\"text-foreground type-label-mono\" />}\n        </div>\n      )}\n      <SliderPrimitive.Control className=\"flex h-5 w-full touch-none items-center select-none data-disabled:opacity-(--opacity-disabled)\">\n        <SliderPrimitive.Track className=\"relative h-1 w-full rounded-full bg-muted\">\n          <SliderPrimitive.Indicator className=\"rounded-full bg-accent\" />\n          <SliderPrimitive.Thumb\n            className={cn(\n              \"size-[18px] rounded-full border-(length:--border-hairline) border-input bg-card shadow-brax-raised\",\n              \"transition-transform duration-(--duration-fast) ease-standard data-dragging:scale-(--press-scale)\",\n              focusRing,\n              \"has-focus-visible:outline-(length:--border-focus) has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-focus-visible:outline-solid\"\n            )}\n          />\n        </SliderPrimitive.Track>\n      </SliderPrimitive.Control>\n    </SliderPrimitive.Root>\n  )\n}\n\nexport { Slider, type SliderProps }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/slider.md",
+    "figma": [
+      "Slider"
+    ]
+  },
+  "categories": [
+    "forms"
   ],
   "type": "registry:ui"
 }

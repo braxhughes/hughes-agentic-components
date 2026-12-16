@@ -2,12 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "select",
   "title": "Select",
-  "description": "Brax Design System: Select. Matches the Figma component of the same name.",
+  "description": "Use to pick one option from a list that is too long to show inline. Wrap in Field. Parts: Select, SelectTrigger, SelectContent, SelectItem.",
   "dependencies": [
     "@base-ui/react",
     "lucide-react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/field",
     "@brax/utils"
   ],
@@ -17,6 +18,15 @@
       "content": "import { Select as SelectPrimitive } from \"@base-ui/react/select\"\nimport { Check, ChevronDown } from \"lucide-react\"\n\nimport { cn, popupMotion } from \"@/lib/utils\"\nimport { fieldControl } from \"@/components/ui/field\"\n\n// Figma: Select. <Field label=\"Worker model\"><Select ...><SelectTrigger /><SelectContent>...</SelectContent></Select></Field>\nconst Select = SelectPrimitive.Root\n\nfunction SelectTrigger({ className, placeholder, children, ...props }: SelectPrimitive.Trigger.Props & { placeholder?: string }) {\n  return (\n    <SelectPrimitive.Trigger\n      data-slot=\"select-trigger\"\n      className={cn(\n        fieldControl,\n        \"flex items-center justify-between gap-brax-2 text-left data-popup-open:outline-(length:--border-focus) data-popup-open:-outline-offset-1 data-popup-open:outline-ring data-popup-open:outline-solid\",\n        className\n      )}\n      {...props}\n    >\n      {children ?? <SelectPrimitive.Value className=\"truncate data-placeholder:text-muted-foreground\" placeholder={placeholder} />}\n      <SelectPrimitive.Icon className=\"flex shrink-0 text-muted-foreground [&_svg]:size-(--icon-md)\">\n        <ChevronDown aria-hidden />\n      </SelectPrimitive.Icon>\n    </SelectPrimitive.Trigger>\n  )\n}\n\nfunction SelectContent({ className, children, sideOffset = 4, ...props }: SelectPrimitive.Popup.Props & { sideOffset?: number }) {\n  return (\n    <SelectPrimitive.Portal>\n      <SelectPrimitive.Positioner sideOffset={sideOffset} alignItemWithTrigger={false} className=\"z-50 outline-none\">\n        <SelectPrimitive.Popup\n          data-slot=\"select-content\"\n          className={cn(\n            \"flex max-h-(--available-height) min-w-(--anchor-width) flex-col gap-brax-half overflow-y-auto rounded-container border-(length:--border-hairline) border-border bg-popover p-brax-1 text-popover-foreground shadow-brax-overlay outline-none\",\n            popupMotion,\n            className\n          )}\n          {...props}\n        >\n          <SelectPrimitive.List>{children}</SelectPrimitive.List>\n        </SelectPrimitive.Popup>\n      </SelectPrimitive.Positioner>\n    </SelectPrimitive.Portal>\n  )\n}\n\nfunction SelectItem({ className, children, ...props }: SelectPrimitive.Item.Props) {\n  return (\n    <SelectPrimitive.Item\n      data-slot=\"select-item\"\n      className={cn(\n        \"flex cursor-default items-center gap-brax-2 rounded-control p-brax-2 text-foreground outline-none select-none type-body-small\",\n        \"data-highlighted:bg-muted data-disabled:pointer-events-none data-disabled:opacity-(--opacity-disabled)\",\n        className\n      )}\n      {...props}\n    >\n      <SelectPrimitive.ItemText className=\"flex-1 truncate\">{children}</SelectPrimitive.ItemText>\n      <SelectPrimitive.ItemIndicator className=\"flex shrink-0 [&_svg]:size-(--icon-md)\">\n        <Check aria-hidden />\n      </SelectPrimitive.ItemIndicator>\n    </SelectPrimitive.Item>\n  )\n}\n\nfunction SelectGroup(props: SelectPrimitive.Group.Props) {\n  return <SelectPrimitive.Group data-slot=\"select-group\" {...props} />\n}\n\nfunction SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) {\n  return <SelectPrimitive.GroupLabel className={cn(\"p-brax-2 text-muted-foreground type-label-mono\", className)} {...props} />\n}\n\nfunction SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Props) {\n  return <SelectPrimitive.Separator className={cn(\"my-brax-1 h-(--border-hairline) bg-border\", className)} {...props} />\n}\n\nexport { Select, SelectTrigger, SelectContent, SelectItem, SelectGroup, SelectLabel, SelectSeparator }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/select.md",
+    "figma": [
+      "Select"
+    ]
+  },
+  "categories": [
+    "forms"
   ],
   "type": "registry:ui"
 }

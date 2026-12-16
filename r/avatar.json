@@ -2,12 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "avatar",
   "title": "Avatar",
-  "description": "Brax Design System: Avatar. Matches the Figma component of the same name.",
+  "description": "Use to show who did something: a person (initials) or an agent (robot mark), in sm or md size.",
   "dependencies": [
     "@base-ui/react",
     "lucide-react"
   ],
   "registryDependencies": [
+    "@brax/tokens",
     "@brax/utils"
   ],
   "files": [
@@ -16,6 +17,15 @@
       "content": "import * as React from \"react\"\nimport { Avatar as AvatarPrimitive } from \"@base-ui/react/avatar\"\nimport { Bot } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Figma: Avatar. People are circles with initials; agents are squircles with a glyph,\n// so an agent is never mistaken for a person at a glance.\ntype AvatarProps = Omit<AvatarPrimitive.Root.Props, \"children\"> & {\n  kind?: \"person\" | \"agent\"\n  size?: \"sm\" | \"md\"\n  initials?: string\n  src?: string\n  /** Agent glyph (defaults to a bot icon). */\n  glyph?: React.ReactNode\n  alt?: string\n}\n\nfunction Avatar({ kind = \"person\", size = \"md\", initials, src, glyph, alt, className, ...props }: AvatarProps) {\n  const agent = kind === \"agent\"\n  return (\n    <AvatarPrimitive.Root\n      data-slot=\"avatar\"\n      data-kind={kind}\n      data-size={size}\n      className={cn(\n        \"inline-flex shrink-0 items-center justify-center overflow-hidden border-(length:--border-hairline) border-border select-none\",\n        size === \"sm\" ? \"size-(--icon-xl)\" : \"size-8\",\n        agent ? \"rounded-control-lg bg-primary text-primary-foreground\" : \"rounded-full bg-secondary text-secondary-foreground\",\n        agent ? (size === \"sm\" ? \"[&_svg]:size-(--icon-sm)\" : \"[&_svg]:size-(--icon-md)\") : size === \"sm\" ? \"type-label-mono\" : \"type-label-small\",\n        className\n      )}\n      {...props}\n    >\n      {src && <AvatarPrimitive.Image src={src} alt={alt ?? initials ?? \"\"} className=\"size-full object-cover\" />}\n      <AvatarPrimitive.Fallback className=\"inline-flex items-center justify-center\">\n        {agent ? (glyph ?? <Bot aria-hidden />) : initials}\n      </AvatarPrimitive.Fallback>\n    </AvatarPrimitive.Root>\n  )\n}\n\nexport { Avatar, type AvatarProps }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/avatar.md",
+    "figma": [
+      "Avatar"
+    ]
+  },
+  "categories": [
+    "data-display"
   ],
   "type": "registry:ui"
 }
