@@ -1,6 +1,6 @@
 {
   "name": "@brax/design-system",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "description": "Brax Design System tokens: CSS variables, Tailwind v4 theme, Motion timing, SwiftUI and Compose. Source of truth: Figma file DrhKpTvm61wOCmS26pJDN4.",
   "type": "module",

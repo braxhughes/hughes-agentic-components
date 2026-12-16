@@ -50,7 +50,7 @@ Native components run as their own track, side by side (STA-181). Later cards: S
 
 ## 7. Open decisions
 
-- Version: 1.4.0 if fully backwards-compatible, 2.0.0 if not.
+- Version: 1.5.0 if fully backwards-compatible, 2.0.0 if not.
 - Registry naming for profile extras (for example `@brax/<profile>-hero`).
 - `CLAUDE.md` says the Figma file is the single source of truth. Rewrite to "each profile names its source"; Figma stays the source for the Brax profile.
 

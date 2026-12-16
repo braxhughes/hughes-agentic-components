@@ -8,7 +8,7 @@ Use to pick one option from a list that is too long to show inline. Wrap in Fiel
 npx shadcn@latest add @brax/select
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -41,4 +41,4 @@ Figma: Select. <Field label="Worker model"><Select ...><SelectTrigger /><SelectC
 - npm: `@base-ui/react`, `lucide-react`
 - registry: `@brax/tokens`, `@brax/field`, `@brax/utils`
 
-Source: [registry/brax/ui/select.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/select.tsx)
+Source: [registry/brax/ui/select.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/ui/select.tsx)

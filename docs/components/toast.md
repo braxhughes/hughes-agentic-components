@@ -8,7 +8,7 @@ Use for a short, non-blocking notice after an action: call toast({ tone, title, 
 npx shadcn@latest add @brax/toast
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -46,4 +46,4 @@ Figma: Toast. Transient; use Alert for persistent, in-page messages. Mount <Toas
 - npm: `@base-ui/react`, `lucide-react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/toast.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/toast.tsx)
+Source: [registry/brax/ui/toast.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/ui/toast.tsx)

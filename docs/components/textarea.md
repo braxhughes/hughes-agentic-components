@@ -8,7 +8,7 @@ Use for multi-line text entry such as a brief or a comment. Wrap it in Field.
 npx shadcn@latest add @brax/textarea
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -40,4 +40,4 @@ Figma: Textarea. Wrap in <Field label="Brief">.
 - npm: `@base-ui/react`
 - registry: `@brax/tokens`, `@brax/field`, `@brax/utils`
 
-Source: [registry/brax/ui/textarea.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/textarea.tsx)
+Source: [registry/brax/ui/textarea.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/ui/textarea.tsx)

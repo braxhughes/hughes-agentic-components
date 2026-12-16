@@ -8,7 +8,7 @@ Use to show a unified diff with added and removed lines colored and a filename h
 npx shadcn@latest add @brax/diff-block
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -45,4 +45,4 @@ Figma: Diff Block. Takes a unified diff; removed lines on the destructive tint, 
 - npm: none
 - registry: `@brax/tokens`, `@brax/code-block`, `@brax/utils`
 
-Source: [registry/brax/components/diff-block.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/components/diff-block.tsx)
+Source: [registry/brax/components/diff-block.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/components/diff-block.tsx)

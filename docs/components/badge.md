@@ -8,7 +8,7 @@ Use for a short label or count with a tone (neutral, accent, success, warning, d
 npx shadcn@latest add @brax/badge
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -50,4 +50,4 @@ Figma: Badge. Tone -> tone. Tinted tones keep foreground text and show the tone 
 - npm: `class-variance-authority`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/badge.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/badge.tsx)
+Source: [registry/brax/ui/badge.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/ui/badge.tsx)

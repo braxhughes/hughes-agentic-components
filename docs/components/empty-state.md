@@ -8,7 +8,7 @@ Use when a view has no content yet: icon, title, one line of guidance and one ac
 npx shadcn@latest add @brax/empty-state
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -56,4 +56,4 @@ Figma: Empty State. What is missing, why, and one action. The dashed hairline ma
 - npm: none
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/components/empty-state.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/components/empty-state.tsx)
+Source: [registry/brax/components/empty-state.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/components/empty-state.tsx)

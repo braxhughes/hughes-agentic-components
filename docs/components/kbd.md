@@ -8,7 +8,7 @@ Use to show a keyboard key or shortcut such as Cmd+K inline in text, menus or bu
 npx shadcn@latest add @brax/kbd
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -39,4 +39,4 @@ Figma: Kbd. Key -> children.
 - npm: none
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/kbd.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/kbd.tsx)
+Source: [registry/brax/ui/kbd.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/ui/kbd.tsx)

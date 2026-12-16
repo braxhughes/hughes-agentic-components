@@ -8,7 +8,7 @@ Use for single-line text entry. Wrap it in Field for the label and error.
 npx shadcn@latest add @brax/input
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -41,4 +41,4 @@ Figma: Input. Wrap in <Field label="Goal"> for the label and error hint.
 - npm: `@base-ui/react`
 - registry: `@brax/tokens`, `@brax/field`, `@brax/utils`
 
-Source: [registry/brax/ui/input.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/input.tsx)
+Source: [registry/brax/ui/input.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/ui/input.tsx)
