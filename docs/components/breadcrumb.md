@@ -8,7 +8,7 @@ Use to show where the current view sits in a hierarchy, from an array of labels.
 npx shadcn@latest add @brax/breadcrumb
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -39,4 +39,4 @@ Figma: Breadcrumb. The last crumb is the current page (foreground, Label/Base).
 - npm: `lucide-react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/breadcrumb.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/ui/breadcrumb.tsx)
+Source: [registry/brax/ui/breadcrumb.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/breadcrumb.tsx)

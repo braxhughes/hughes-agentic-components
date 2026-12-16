@@ -8,7 +8,7 @@ Use for one task in a list: title, meta line (branch, worker, SHA) and a StatusB
 npx shadcn@latest add @brax/task-row
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -53,4 +53,4 @@ Figma: Task Row. Title (Body/Strong), meta line in mono, status badge on the rig
 - npm: none
 - registry: `@brax/tokens`, `@brax/status-badge`, `@brax/utils`
 
-Source: [registry/brax/components/task-row.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/components/task-row.tsx)
+Source: [registry/brax/components/task-row.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/components/task-row.tsx)

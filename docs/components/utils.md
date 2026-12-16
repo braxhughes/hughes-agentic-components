@@ -8,7 +8,7 @@ cn() helper that merges Brax theme classes correctly, plus shared class helpers 
 npx shadcn@latest add @brax/utils
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -25,4 +25,4 @@ tailwind-merge needs to know the Brax theme keys, or it can't dedupe classes lik
 - npm: `clsx`, `tailwind-merge`
 - registry: `@brax/tokens`
 
-Source: [registry/brax/lib/utils.ts](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/lib/utils.ts)
+Source: [registry/brax/lib/utils.ts](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/lib/utils.ts)

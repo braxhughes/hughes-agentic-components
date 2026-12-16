@@ -8,7 +8,7 @@ Use for an inline message inside a page or panel: info, success, warning or erro
 npx shadcn@latest add @brax/alert
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -57,4 +57,4 @@ Figma: Alert. Inline and persistent (unlike Toast). Error is the Blocked state: 
 - npm: `class-variance-authority`, `lucide-react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/alert.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/ui/alert.tsx)
+Source: [registry/brax/ui/alert.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/alert.tsx)

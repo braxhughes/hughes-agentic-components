@@ -8,7 +8,7 @@ Use when an agent needs a human decision: what is being asked, the evidence, two
 npx shadcn@latest add @brax/decision-card
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -61,4 +61,4 @@ Figma: Decision Card. What is being asked, the evidence (mono), options with one
 - npm: `@base-ui/react`
 - registry: `@brax/tokens`, `@brax/button`, `@brax/status-badge`, `@brax/utils`
 
-Source: [registry/brax/components/decision-card.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/components/decision-card.tsx)
+Source: [registry/brax/components/decision-card.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/components/decision-card.tsx)

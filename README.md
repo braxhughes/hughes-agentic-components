@@ -3,7 +3,7 @@
 The Brax Design System as code, built so coding agents can use it. A shadcn registry of 38 React components (Tailwind v4, Base UI) plus one token layer, and the same tokens for SwiftUI and Jetpack Compose. Figma is the source of truth; this repo turns it into code and CI checks every change.
 
 - **Gallery:** every component in every mode, with install commands. [Open the gallery](https://claude.ai/artifact/J85zBT8Y44YczTLc1wdDmK), or run `npm ci && npm run gallery`.
-- **For agents:** [`llms.txt`](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/llms.txt) (index), [`docs/components/`](docs/components) (one page per component), [`figma/figma-map.json`](figma/figma-map.json) (Figma component to code), and an installable skill (`@brax/agent-skill`).
+- **For agents:** [`llms.txt`](https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/llms.txt) (index), [`docs/components/`](docs/components) (one page per component), [`figma/figma-map.json`](figma/figma-map.json) (Figma component to code), and an installable skill (`@brax/agent-skill`).
 - **Figma library:** [Brax Design System](https://www.figma.com/design/DrhKpTvm61wOCmS26pJDN4) (42 components, 80 icons, 168 variables).
 - **Decisions record:** `docs/Brax-Design-System-Decisions.pdf`.
 
@@ -12,7 +12,7 @@ The Brax Design System as code, built so coding agents can use it. A shadcn regi
 In a project with a `components.json` (run `npx shadcn@latest init` first if it has none):
 
 ```bash
-npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json
+npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json
 npx shadcn@latest add @brax/button
 ```
 
@@ -26,7 +26,7 @@ npx shadcn@latest add @brax/agent-skill   # teaches Claude Code and Codex the ru
 npx shadcn@latest view @brax/decision-card # read an item before installing it
 ```
 
-Pin the tag in the URL (`v1.4.0`) so an update never changes a project by surprise. The shadcn MCP server (`npx shadcn@latest mcp init --client claude`) lets an agent list, search and install `@brax` items by name.
+Pin the tag in the URL (`v1.4.1`) so an update never changes a project by surprise. The shadcn MCP server (`npx shadcn@latest mcp init --client claude`) lets an agent list, search and install `@brax` items by name.
 
 ## The five switches
 
@@ -82,7 +82,7 @@ Props match the Figma properties: `Style=Accent` is `variant="accent"`, `Tone=Er
 For plain CSS or a non-shadcn Tailwind v4 app, install the package and import the two files:
 
 ```bash
-npm i github:braxhughes/hughes-agentic-components#v1.4.0
+npm i github:braxhughes/hughes-agentic-components#v1.4.1
 ```
 
 ```css
@@ -100,7 +100,7 @@ import { motionPrecise } from "@brax/design-system/js/tokens";
 
 ### SwiftUI
 
-In Xcode: File, Add Package Dependencies, enter `https://github.com/braxhughes/hughes-agentic-components`, pick the version rule "Up to Next Major" from `1.4.0`, add the `BraxTokens` library. 
+In Xcode: File, Add Package Dependencies, enter `https://github.com/braxhughes/hughes-agentic-components`, pick the version rule "Up to Next Major" from `1.4.1`, add the `BraxTokens` library. 
 
 ```swift
 import BraxTokens
@@ -140,6 +140,8 @@ Fonts: put the font files in `res/font` and build a `FontFamily` for each name i
 | `r/` | Built registry files that projects install from (`npm run registry`) |
 | `figma/figma-map.json` | Every Figma component mapped to its web, SwiftUI and Compose counterpart and props |
 | `site/` | The gallery and the CI scripts that render it and install the registry into a stock shadcn project |
+| `PRODUCT.md`, `DESIGN.md`, `.impeccable/` | Impeccable context: who the system is for, and the Brax look as agents should read it |
+| `docs/profiles-brief.md`, `HANDOFF.md` | Plan for profiles (swappable whole looks) and where work stands. Not started |
 
 ## Code Connect substitute
 

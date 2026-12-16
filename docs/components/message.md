@@ -8,7 +8,7 @@ Use for one chat message from you, the manager agent or the system. Plain text o
 npx shadcn@latest add @brax/message
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -51,4 +51,4 @@ Figma: Message. Chat is a transcript, not bubbles: You block, Manager with a mon
 - npm: `lucide-react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/components/message.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/components/message.tsx)
+Source: [registry/brax/components/message.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/components/message.tsx)

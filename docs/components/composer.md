@@ -8,7 +8,7 @@ Use for the chat input where a person messages an agent. Grows to 8 lines then s
 npx shadcn@latest add @brax/composer
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -46,4 +46,4 @@ Figma: Composer. Grows to 8 lines, then scrolls. Enter sends, Shift+Enter adds a
 - npm: `lucide-react`
 - registry: `@brax/tokens`, `@brax/button`, `@brax/utils`
 
-Source: [registry/brax/components/composer.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/components/composer.tsx)
+Source: [registry/brax/components/composer.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/components/composer.tsx)

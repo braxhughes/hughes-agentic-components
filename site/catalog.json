@@ -1,12 +1,12 @@
 {
-  "version": "v1.4.0",
+  "version": "v1.4.1",
   "repo": "braxhughes/hughes-agentic-components",
   "setup": [
-    "npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json",
+    "npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json",
     "npx shadcn@latest add @brax/button",
     "npx shadcn@latest add @brax/agent-skill"
   ],
-  "llms": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/llms.txt",
+  "llms": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/llms.txt",
   "items": [
     {
       "name": "alert-dialog",

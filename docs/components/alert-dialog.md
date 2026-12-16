@@ -8,7 +8,7 @@ Use for a blocking yes/no confirmation before an action that is hard to undo (me
 npx shadcn@latest add @brax/alert-dialog
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -59,4 +59,4 @@ Figma: Dialog. Only for irreversible or blocking decisions. Softest radius (cont
 - npm: `@base-ui/react`
 - registry: `@brax/tokens`, `@brax/button`, `@brax/utils`
 
-Source: [registry/brax/ui/alert-dialog.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/ui/alert-dialog.tsx)
+Source: [registry/brax/ui/alert-dialog.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/alert-dialog.tsx)

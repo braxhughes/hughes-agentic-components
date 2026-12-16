@@ -8,7 +8,7 @@ Use to label an icon-only control or show its shortcut on hover and focus. Wrap 
 npx shadcn@latest add @brax/tooltip
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -51,4 +51,4 @@ Figma: Tooltip. <Tooltip content="Copy SHA" shortcut="⌘⇧C"><Button .../></To
 - npm: `@base-ui/react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/tooltip.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/ui/tooltip.tsx)
+Source: [registry/brax/ui/tooltip.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/tooltip.tsx)

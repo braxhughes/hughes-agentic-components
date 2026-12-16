@@ -8,7 +8,7 @@ Use to show who did something: a person (initials) or an agent (robot mark), in 
 npx shadcn@latest add @brax/avatar
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -58,4 +58,4 @@ Figma: Avatar. People are circles with initials; agents are squircles with a gly
 - npm: `@base-ui/react`, `lucide-react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/avatar.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/ui/avatar.tsx)
+Source: [registry/brax/ui/avatar.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/avatar.tsx)

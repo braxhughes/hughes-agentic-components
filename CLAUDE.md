@@ -11,3 +11,4 @@
 - Component props mirror Figma properties (`Style=Accent` is `variant="accent"`). A new component needs: the file, a `registry/items.json` item (description written as "Use for...", a category, rules), `npm run registry`, a gallery entry, a `figma-map.json` entry and the Figma `[code]` block.
 - Registry metadata lives in `registry/items.json`; `npm run registry` regenerates the registry, the agent docs and the gallery catalog. Every component depends on `@brax/tokens`, which carries the whole token layer as a shadcn `registry:theme` item.
 - CI's consumer test installs every item into a stock shadcn project with no Brax imports and compares it to the gallery pixel by pixel. If it fails, the tokens item or a component is not self-contained.
+- UI work reads `PRODUCT.md` and `DESIGN.md` first. The next project is profiles: plan in `docs/profiles-brief.md`, tracked in Linear project "Brax Design System: Profiles". Not started until Brax starts a coordinator.

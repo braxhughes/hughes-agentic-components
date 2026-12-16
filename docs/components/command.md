@@ -8,7 +8,7 @@ Use for a keyboard command palette (Cmd+K): a searchable list of actions grouped
 npx shadcn@latest add @brax/command
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -54,4 +54,4 @@ Figma: Command Palette. Filtering and keyboard navigation come from cmdk; the di
 - npm: `@base-ui/react`, `cmdk`, `lucide-react`
 - registry: `@brax/tokens`, `@brax/kbd`, `@brax/utils`
 
-Source: [registry/brax/ui/command.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/ui/command.tsx)
+Source: [registry/brax/ui/command.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/command.tsx)

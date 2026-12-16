@@ -8,7 +8,7 @@ Use to pick exactly one option from a short visible list. For a compact choice o
 npx shadcn@latest add @brax/radio-group
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -46,4 +46,4 @@ Figma: Radio. <RadioGroup value="codex"><RadioGroupItem value="codex">Codex impl
 - npm: `@base-ui/react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/radio-group.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/ui/radio-group.tsx)
+Source: [registry/brax/ui/radio-group.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/radio-group.tsx)

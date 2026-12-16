@@ -8,7 +8,7 @@ Use as a segmented control: a compact choice between two to four options, such a
 npx shadcn@latest add @brax/toggle-group
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -49,4 +49,4 @@ Figma: Segmented Control. Selected -> value. Single selection by default (type="
 - npm: `@base-ui/react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/toggle-group.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/ui/toggle-group.tsx)
+Source: [registry/brax/ui/toggle-group.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/toggle-group.tsx)

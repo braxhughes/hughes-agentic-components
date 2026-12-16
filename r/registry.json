@@ -644,7 +644,7 @@
         },
         "@custom-variant dark (&:where(.dark, .dark *, [data-theme=\"dark\"], [data-theme=\"dark\"] *))": {}
       },
-      "docs": "Brax tokens were added to your CSS file. Switch modes with attributes on <html> (or any element): data-theme=\"light|dark\", data-accent=\"orange|canary|racing-green|baby-blue\", data-density=\"comfortable|compact\", data-motion=\"precise|fluid\", data-expression=\"tactile|expressive\". Docs for agents: https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/llms.txt"
+      "docs": "Brax tokens were added to your CSS file. Switch modes with attributes on <html> (or any element): data-theme=\"light|dark\", data-accent=\"orange|canary|racing-green|baby-blue\", data-density=\"comfortable|compact\", data-motion=\"precise|fluid\", data-expression=\"tactile|expressive\". Docs for agents: https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/llms.txt"
     },
     {
       "name": "utils",
@@ -668,7 +668,7 @@
         "@brax/tokens"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/utils.md"
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/utils.md"
       }
     },
     {
@@ -694,7 +694,7 @@
         "overlays"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/alert-dialog.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/alert-dialog.md",
         "figma": [
           "Dialog"
         ]
@@ -723,7 +723,7 @@
         "feedback"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/alert.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/alert.md",
         "figma": [
           "Alert"
         ]
@@ -752,7 +752,7 @@
         "data-display"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/avatar.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/avatar.md",
         "figma": [
           "Avatar"
         ]
@@ -780,7 +780,7 @@
         "data-display"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/badge.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/badge.md",
         "figma": [
           "Badge"
         ]
@@ -808,7 +808,7 @@
         "navigation"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/breadcrumb.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/breadcrumb.md",
         "figma": [
           "Breadcrumb"
         ]
@@ -837,7 +837,7 @@
         "actions"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/button.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/button.md",
         "figma": [
           "Button",
           "Button · Small",
@@ -865,7 +865,7 @@
         "layout"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/card.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/card.md",
         "figma": [
           "Card"
         ]
@@ -894,7 +894,7 @@
         "forms"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/checkbox.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/checkbox.md",
         "figma": [
           "Checkbox"
         ]
@@ -923,7 +923,7 @@
         "layout"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/collapsible.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/collapsible.md",
         "figma": [
           "Disclosure"
         ]
@@ -954,7 +954,7 @@
         "overlays"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/command.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/command.md",
         "figma": [
           "Command Palette"
         ]
@@ -982,7 +982,7 @@
         "overlays"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/dropdown-menu.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/dropdown-menu.md",
         "figma": [
           "Menu Item",
           "Menu"
@@ -1011,7 +1011,7 @@
         "forms"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/field.md"
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/field.md"
       }
     },
     {
@@ -1037,7 +1037,7 @@
         "forms"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/input.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/input.md",
         "figma": [
           "Input"
         ]
@@ -1063,7 +1063,7 @@
         "data-display"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/kbd.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/kbd.md",
         "figma": [
           "Kbd"
         ]
@@ -1091,7 +1091,7 @@
         "feedback"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/progress.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/progress.md",
         "figma": [
           "Progress Bar"
         ]
@@ -1119,7 +1119,7 @@
         "forms"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/radio-group.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/radio-group.md",
         "figma": [
           "Radio"
         ]
@@ -1149,7 +1149,7 @@
         "forms"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/select.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/select.md",
         "figma": [
           "Select"
         ]
@@ -1178,7 +1178,7 @@
         "overlays"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/sheet.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/sheet.md",
         "figma": [
           "Sheet"
         ]
@@ -1206,7 +1206,7 @@
         "navigation"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/sidebar.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/sidebar.md",
         "figma": [
           "Sidebar Item"
         ]
@@ -1232,7 +1232,7 @@
         "feedback"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/skeleton.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/skeleton.md",
         "figma": [
           "Skeleton"
         ]
@@ -1260,7 +1260,7 @@
         "forms"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/slider.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/slider.md",
         "figma": [
           "Slider"
         ]
@@ -1288,7 +1288,7 @@
         "feedback"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/spinner.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/spinner.md",
         "figma": [
           "Spinner"
         ]
@@ -1316,7 +1316,7 @@
         "forms"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/switch.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/switch.md",
         "figma": [
           "Switch"
         ]
@@ -1342,7 +1342,7 @@
         "data-display"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/table.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/table.md",
         "figma": [
           "Table Row",
           "Table"
@@ -1371,7 +1371,7 @@
         "navigation"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/tabs.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/tabs.md",
         "figma": [
           "Tab",
           "Tabs"
@@ -1401,7 +1401,7 @@
         "forms"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/textarea.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/textarea.md",
         "figma": [
           "Textarea"
         ]
@@ -1430,7 +1430,7 @@
         "feedback"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/toast.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/toast.md",
         "figma": [
           "Toast"
         ]
@@ -1458,7 +1458,7 @@
         "forms"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/toggle-group.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/toggle-group.md",
         "figma": [
           "Segmented Control"
         ]
@@ -1486,7 +1486,7 @@
         "overlays"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/tooltip.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/tooltip.md",
         "figma": [
           "Tooltip"
         ]
@@ -1514,7 +1514,7 @@
         "agent-ui"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/code-block.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/code-block.md",
         "figma": [
           "Code Block"
         ]
@@ -1543,7 +1543,7 @@
         "agent-ui"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/composer.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/composer.md",
         "figma": [
           "Composer"
         ]
@@ -1573,7 +1573,7 @@
         "agent-ui"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/decision-card.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/decision-card.md",
         "figma": [
           "Decision Card"
         ]
@@ -1600,7 +1600,7 @@
         "agent-ui"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/diff-block.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/diff-block.md",
         "figma": [
           "Diff Block"
         ]
@@ -1626,7 +1626,7 @@
         "feedback"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/empty-state.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/empty-state.md",
         "figma": [
           "Empty State"
         ]
@@ -1654,7 +1654,7 @@
         "agent-ui"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/message.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/message.md",
         "figma": [
           "Message"
         ]
@@ -1680,7 +1680,7 @@
         "data-display"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/meter.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/meter.md",
         "figma": [
           "Meter"
         ]
@@ -1706,7 +1706,7 @@
         "agent-ui"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/status-badge.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/status-badge.md",
         "figma": [
           "Status Badge"
         ]
@@ -1733,7 +1733,7 @@
         "agent-ui"
       ],
       "meta": {
-        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/task-row.md",
+        "docs": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/task-row.md",
         "figma": [
           "Task Row"
         ]

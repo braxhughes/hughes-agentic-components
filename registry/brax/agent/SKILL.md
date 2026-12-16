@@ -5,14 +5,14 @@ description: Use for any UI work in a project that installs components from the 
 
 # Brax UI
 
-This project uses the Brax Design System from the @brax shadcn registry (v1.4.0). Components are installed into the project as source; tokens live in the project's main CSS file.
+This project uses the Brax Design System from the @brax shadcn registry (v1.4.1). Components are installed into the project as source; tokens live in the project's main CSS file.
 
 ## Before you write UI
 
 1. Check what is already installed: `components/ui/` and `components/`.
 2. Pick from the list below. Read a component's doc before using it for the first time (URL pattern below).
 3. Install what is missing: `npx shadcn@latest add @brax/<name>` (add several at once). If the CLI says the namespace is unknown, run:
-   `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`
+   `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`
 
 ## Rules
 
@@ -69,7 +69,7 @@ This project uses the Brax Design System from the @brax shadcn registry (v1.4.0)
 | @brax/status-badge | Use for the lifecycle state of a task or agent run: queued, working, checking, in-review, needs-you, done, failed, cancelled. |
 | @brax/task-row | Use for one task in a list: title, meta line (branch, worker, SHA) and a StatusBadge, with selected and hover states. |
 
-Docs: https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/docs/components/<name>.md. Full index: https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/llms.txt
+Docs: https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/docs/components/<name>.md. Full index: https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/llms.txt
 
 ## Done means
 

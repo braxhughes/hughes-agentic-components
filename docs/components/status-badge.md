@@ -8,7 +8,7 @@ Use for the lifecycle state of a task or agent run: queued, working, checking, i
 npx shadcn@latest add @brax/status-badge
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -53,4 +53,4 @@ Figma: Status Badge. State -> state. The label always carries the meaning; the d
 - npm: none
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/components/status-badge.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/components/status-badge.tsx)
+Source: [registry/brax/components/status-badge.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/components/status-badge.tsx)

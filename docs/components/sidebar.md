@@ -8,7 +8,7 @@ Use for the app's left navigation: groups with a label and menu buttons that sho
 npx shadcn@latest add @brax/sidebar
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.0/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -52,4 +52,4 @@ Figma: Sidebar Item. A light sidebar: Sidebar > SidebarGroup > SidebarMenu > Sid
 - npm: `@base-ui/react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/sidebar.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.0/registry/brax/ui/sidebar.tsx)
+Source: [registry/brax/ui/sidebar.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/sidebar.tsx)
