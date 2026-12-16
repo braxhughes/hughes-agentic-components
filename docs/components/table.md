@@ -8,7 +8,7 @@ Use for rows of structured data with a header. TableCell has a mono option for I
 npx shadcn@latest add @brax/table
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -49,4 +49,4 @@ Figma: Table + Table Row. Header row is muted mono labels; a selected row gets a
 - npm: none
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/table.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/table.tsx)
+Source: [registry/brax/ui/table.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/ui/table.tsx)

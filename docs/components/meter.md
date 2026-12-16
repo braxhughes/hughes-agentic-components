@@ -8,7 +8,7 @@ Use to show a level out of 10 as segments, such as quota or load. Segments fill 
 npx shadcn@latest add @brax/meter
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -50,4 +50,4 @@ Figma: Meter. TE-style segments for levels like quota or load (0-10). Full = war
 - npm: none
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/components/meter.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/components/meter.tsx)
+Source: [registry/brax/components/meter.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/components/meter.tsx)

@@ -8,7 +8,7 @@ Use for a setting that takes effect as soon as it is flipped. For a choice submi
 npx shadcn@latest add @brax/switch
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -46,4 +46,4 @@ Figma: Switch. On -> checked. Label -> children. Thumb travel uses the fast dura
 - npm: `@base-ui/react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/switch.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/switch.tsx)
+Source: [registry/brax/ui/switch.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/ui/switch.tsx)

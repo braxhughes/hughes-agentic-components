@@ -8,7 +8,7 @@ Use for a menu of actions on a trigger button: items with icons, shortcuts, sepa
 npx shadcn@latest add @brax/dropdown-menu
 ```
 
-Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.1/r/{name}.json`. Tokens and helpers install automatically.
+Needs the @brax namespace once per project: `npx shadcn@latest registry add @brax=https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.4.2/r/{name}.json`. Tokens and helpers install automatically.
 
 ## Import
 
@@ -58,4 +58,4 @@ Figma: Menu + Menu Item. Destructive items go last, after a separator.
 - npm: `@base-ui/react`
 - registry: `@brax/tokens`, `@brax/utils`
 
-Source: [registry/brax/ui/dropdown-menu.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.1/registry/brax/ui/dropdown-menu.tsx)
+Source: [registry/brax/ui/dropdown-menu.tsx](https://github.com/braxhughes/hughes-agentic-components/blob/v1.4.2/registry/brax/ui/dropdown-menu.tsx)
