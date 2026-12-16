@@ -9,3 +9,4 @@
 - Plain language in docs, no em dashes.
 - Components live in `registry/brax/` (React, Tailwind v4, Base UI). Classes use Brax tokens only: `bg-accent`, `p-brax-4`, `rounded-control-lg`, `type-label-mono`, `shadow-brax-overlay`, `duration-(--duration-fast)`. No raw hex, px spacing or ms. After editing, run `npm run typecheck`, `npm run registry`, and check `npm run gallery`.
 - Component props mirror Figma properties (`Style=Accent` is `variant="accent"`). A new component needs: the file, a `registry.json` item, an `r/` rebuild, a gallery entry, a `figma-map.json` entry and the Figma `[code]` block.
+- UI work reads `PRODUCT.md` and `DESIGN.md` first. The next project is profiles: plan in `docs/profiles-brief.md`, tracked in Linear project "Brax Design System: Profiles". Not started until Brax starts a coordinator.

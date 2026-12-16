@@ -25,6 +25,8 @@ One design system for every project. Figma is the source of truth; this repo tur
 | `registry/brax/` | Source of the 42 components (React, Tailwind v4, Base UI) |
 | `registry.json`, `r/` | shadcn registry manifest and the built item files projects install from |
 | `site/` | Gallery of every component in every mode (`npm run gallery`) |
+| `PRODUCT.md`, `DESIGN.md`, `.impeccable/` | Impeccable context: who the system is for, and the current Brax look as agents should read it |
+| `docs/profiles-brief.md` | Plan for profiles (whole swappable looks). Not started |
 
 ## The five switches
 
@@ -42,12 +44,12 @@ Products follow the OS theme by default and offer a Light / Dark / System toggle
 
 ## Use it
 
-Pin a release tag (for example `v1.3.0`) so an update to the system never changes a project by surprise.
+Pin a release tag (for example `v1.3.2`) so an update to the system never changes a project by surprise.
 
 ### Web (React + Tailwind v4 + shadcn)
 
 ```bash
-npm i github:braxhughes/brax-design-system#v1.3.0
+npm i github:braxhughes/hughes-agentic-components#v1.3.2
 ```
 
 ```css
@@ -75,7 +77,7 @@ Text styles and shadows from Figma are utilities too: `type-heading-h3`, `type-b
 
 ### SwiftUI
 
-In Xcode: File, Add Package Dependencies, enter `https://github.com/braxhughes/brax-design-system`, pick the version rule "Up to Next Major" from `1.3.0`, add the `BraxTokens` library. While the repo is private, Xcode needs your GitHub account (Xcode Settings, Accounts).
+In Xcode: File, Add Package Dependencies, enter `https://github.com/braxhughes/hughes-agentic-components`, pick the version rule "Up to Next Major" from `1.3.2`, add the `BraxTokens` library. While the repo is private, Xcode needs your GitHub account (Xcode Settings, Accounts).
 
 ```swift
 import BraxTokens
@@ -112,7 +114,7 @@ All 42 Figma components exist as React components built on Base UI and the Brax 
 
    ```json
    "registries": {
-     "@brax": "https://raw.githubusercontent.com/braxhughes/brax-design-system/v1.3.0/r/{name}.json"
+     "@brax": "https://raw.githubusercontent.com/braxhughes/hughes-agentic-components/v1.3.2/r/{name}.json"
    }
    ```
 

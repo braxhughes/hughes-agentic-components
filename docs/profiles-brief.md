@@ -1,6 +1,6 @@
 # Profiles: planning brief
 
-Status: planned, not started (2026-12-15). Made with `/impeccable shape profiles`. Product context is in `PRODUCT.md`; the current look is in `DESIGN.md`.
+Status: planned, not started (2026-12-15). Linear project: "Brax Design System: Profiles". Made with `/impeccable shape profiles`. Product context is in `PRODUCT.md`; the current look is in `DESIGN.md`.
 
 ## 1. Job and audience
 
@@ -26,14 +26,14 @@ Status: planned, not started (2026-12-15). Made with `/impeccable shape profiles
 
 ## 4. Cards for the first round
 
-1. **Profile format and contract.** Spec the folder layout, required tokens, accent fallback and naming. High tier: needs Brax's OK.
-2. **Multi-profile build.** `build.py` reads every profile and outputs web CSS, Tailwind, TypeScript, Swift and Kotlin. CI checks the contract.
-3. **Gallery profile switcher.** A Profile control and `?profile=` in the URL. CI screenshots cover each profile.
-4. **Core components review.** An Impeccable critique of the gallery, plus a review of the component set (gaps, overlaps, what agent apps really need), then fixes. Runs side by side with cards 1 and 2. Starting point: the detect results below.
-5. **Second profile.** Hand-written, deliberately far from Brax. Its look is chosen when it is built (Impeccable new-work). It stress-tests every component; whatever it breaks gets fixed in the core.
-6. **Agent docs.** README, `figma-map.json` and per-profile DESIGN.md explain how to pick and use a profile. DESIGN.md gets compacted into a map per profile here (doctor flagged it at 16 KB).
+1. **STA-175: Profile format and contract.** Spec the folder layout, required tokens, accent fallback and naming. High tier: needs Brax's OK.
+2. **STA-176: Multi-profile build.** `build.py` reads every profile and outputs web CSS, Tailwind, TypeScript, Swift and Kotlin. CI checks the contract.
+3. **STA-177: Gallery profile switcher.** A Profile control and `?profile=` in the URL. CI screenshots cover each profile.
+4. **STA-178: Core components review.** An Impeccable critique of the gallery, plus a review of the component set (gaps, overlaps, what agent apps really need), then fixes. Runs side by side with cards 1 and 2. Starting point: the detect results below.
+5. **STA-179: Second profile.** Hand-written, deliberately far from Brax. Its look is chosen when it is built (Impeccable new-work). It stress-tests every component; whatever it breaks gets fixed in the core.
+6. **STA-180: Agent docs.** README, `figma-map.json` and per-profile DESIGN.md explain how to pick and use a profile. DESIGN.md gets compacted into a map per profile here (doctor flagged it at 16 KB).
 
-Native components run as their own track, side by side. Later rounds: Figma import, screenshot or live-site import, going public (after profiles and native components are both done).
+Native components run as their own track, side by side (STA-181). Later cards: STA-182, STA-183, STA-184. Later rounds: Figma import, screenshot or live-site import, going public (after profiles and native components are both done).
 
 ## 5. States and edge cases
 
